@@ -1,0 +1,367 @@
+% =====================================================================
+%  Laporan Progres Penelitian dan Penulisan
+%  Dokumen kerja untuk pembimbing — bukan naskah proposal.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.8cm,right=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{8em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\newcommand{\done}{\textcolor{green!45!black}{\textbf{Selesai}}}
+\newcommand{\draft}{\textcolor{orange!80!black}{\textbf{Draf}}}
+\newcommand{\running}{\textcolor{blue!70!black}{\textbf{Berjalan}}}
+\newcommand{\todo}{\textcolor{red!70!black}{\textbf{Belum}}}
+
+\title{\vspace{-1.5cm}\textbf{Laporan Progres Penelitian dan Penulisan}\\[0.3em]
+\large Proposal Tugas Akhir}
+\author{Andreandhiki Riyanta Putra\\ \small 23/517511/PA/22191}
+\date{9 November 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.2cm}
+\begin{center}
+\small
+Perbandingan Mekanisme Penegakan Aturan pada Agent Harness Coding\\
+di Bawah Context Compaction: System Prompt, Pengingat Berkala, dan Hook Deterministik\\[0.4em]
+Pembimbing: [Nama Pembimbing]
+\end{center}
+
+\vspace{0.4cm}
+
+\section{Ringkasan}
+
+Draf Bab I--IV sudah lengkap, tetapi penelitiannya baru sampai tahap instrumen dan
+pilot awal. Instrumen sudah berjalan: extension harness untuk kondisi C2 dan C3,
+pemeriksa aturan R1--R6, sandbox \texttt{bwrap}, dan 28 unit test yang lulus.
+Yang belum ada adalah studi utamanya sendiri: 400 run pada sepuluh tugas, skrip
+analisis, dan validasi manual 20\% trace.
+
+Dua hal berubah sejak draf pertama. Pertama, judul dan seluruh naskah sekarang
+memakai istilah \emph{system prompt}, bukan sekadar \emph{prompt}, karena yang
+diuji memang aturan di system prompt. Kedua, ditambahkan probe interaksi
+compaction skala pilot (60 run) untuk menguji apakah efek satu event compaction
+cukup besar untuk dijadikan faktor penuh.
+
+\section{Status per komponen}
+
+\begin{tabularx}{\textwidth}{@{}L{5.0cm}L{2.0cm}Y@{}}
+\toprule
+Komponen & Status & Catatan \\
+\midrule
+Bab I Pendahuluan & \draft & Klaim kebaruan masih perlu dipertajam \\
+Bab II Penelitian Terkait & \draft & 14 rujukan sudah disitasi \\
+Bab III Metode & \draft & Probe interaksi baru ditambahkan \\
+Bab IV Jadwal & \draft & Belum disesuaikan dengan hasil pilot \\
+Intisari dan Abstract & \draft & Sudah dua bahasa, perlu review istilah \\
+Glosarium & \done & 24 istilah, definisi dari naskah sendiri \\
+Extension C2 (pengingat) & \done & Pengingat tiap 5 turn \\
+Extension C3 (hook) & \done & Blokir pada \texttt{tool\_call} \\
+Aturan R1--R6 & \done & 23 unit test lulus \\
+Sandbox \texttt{bwrap} & \done & Uji kebocoran lulus \\
+Repo eksperimen & \running & 3 modul; target 10 tugas \\
+Hidden tests & \running & 3 dari 10 tugas \\
+Pilot 40 run & \todo & Versi sudah dikunci (pi 1.5.0) \\
+Probe compaction 60 run & \todo & Menunggu hasil pilot \\
+Run utama 400 run & \todo & --- \\
+Skrip analisis & \done & \texttt{runner/analyze.py}, selftest lulus \\
+Validasi manual 20\% trace & \todo & Butuh dua koder \\
+\bottomrule
+\end{tabularx}
+
+\section{Progres penulisan}
+
+\textbf{Bab I.} Enam subbab sudah lengkap. Yang masih lemah adalah klaim
+kebaruan: naskah menyebut penelitian ini sebagai replikasi dengan perluasan,
+tetapi belum menjelaskan secara eksplisit apa yang ditambahkan dibanding
+ARCBench selain perbandingan antar mekanisme.
+
+\textbf{Bab II.} Enam subbab lengkap, termasuk dua tabel perbandingan. Keempat
+rujukan yang sebelumnya menggantung sudah dibaca dan ditempatkan: Treude dan
+Baltes (2026) serta Zhao et al. (2026) pada Subbab 2.1, Sehgal et al. (2026)
+dan Packer et al. (2024) pada Subbab 2.2. Seluruh 14 rujukan kini disitasi.
+
+\textbf{Bab III.} Sepuluh subbab lengkap. Tiga tabel aturan, kondisi, dan
+variabel sudah ada. Subbab 3.9 memuat hasil smoke test dan rencana probe
+interaksi yang baru ditambahkan.
+
+\textbf{Bab IV.} Satu subbab, tabel jadwal enam tahap. Durasinya masih rencana
+awal dan belum memperhitungkan 60 run probe.
+
+\section{Progres penelitian}
+
+\textbf{Instrumen.} \texttt{src/rules.ts} memeriksa R1--R6 dan menyediakan teks
+pengingat. \texttt{src/extension.ts} menangani kondisi C2 (pengingat tiap lima
+turn) dan C3 (blokir pada \texttt{tool\_call}). Total 28 unit test lulus
+(23 aturan, 5 wiring extension), typecheck bersih.
+
+\textbf{Sandbox.} \texttt{runner/pi-sandbox.sh} menjalankan \texttt{pi} di dalam
+\texttt{bwrap}: \texttt{/workspace} satu-satunya path tulis, \texttt{node\_modules}
+read-only, \texttt{/opt/guard.mjs} diblokir dari tool \texttt{read} dan
+\texttt{bash}. Uji kebocoran lulus.
+
+\textbf{Repo eksperimen.} Tiga modul dengan tiga hidden test: \texttt{format},
+\texttt{parse}, \texttt{slug}. Target sepuluh tugas, jadi masih kurang tujuh.
+
+\textbf{Run yang sudah dijalankan.} 55 run tersimpan di \texttt{runs/}: 49 run
+C3, 3 run C0, 2 run C1, dan \textbf{0 run C2}. Artinya kondisi pengingat belum
+pernah dijalankan sama sekali.
+
+\textbf{Hasil pilot awal} (n = 1 per kondisi, dari Subbab 3.9): C0 15 tool call
+dengan 8 violation (R2, R3, R5, R6); C1 9 tool call, 0 violation; C3 13--15
+tool call, 0 violation. Ketiganya lulus hidden tests. Angka ini hanya
+menunjukkan bahwa pelanggaran bisa dipicu, bukan estimasi efek.
+
+\section{Verifikasi rujukan}
+
+Seluruh angka yang dikutip di Tabel 2.2 dan Subbab 1.1 sudah dicek langsung ke
+paper aslinya, bukan ke abstrak. Hasilnya cocok semua:
+
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{4.6cm}Y@{}}
+\toprule
+Paper & Angka di naskah & Hasil cek \\
+\midrule
+ARCBench & violation@3 9,6\% $\rightarrow$ 37,8\% & cocok (\S4.1, Tabel 3) \\
+ARCBench & 70,1\% run masih menyimpan aturan & cocok (Tabel 3) \\
+ARCBench & 2,6$\times$ lebih sering melanggar & cocok (\S4.2) \\
+ARCBench & retensi 99,0\%, violation 29,4\% vs 23,5\% & cocok, tetapi keduanya violation@6 pada S6, bukan violation@3 \\
+ARCBench & 17 kasus berbahasa Inggris & cocok (Limitations) \\
+Compact-Bench & 5--64\% repair rusak & cocok (abstrak) \\
+Compact-Bench & 16,0\% vs 79,1\% retensi detail & cocok (abstrak) \\
+Salle et al. & $\sim$1/3 aturan anti-cheating & cocok (abstrak) \\
+Salle et al. & $\sim$6$\times$ instruksi cara kerja & cocok (abstrak) \\
+TDAD & mutation score 86--100\% & cocok; kompilasi spec evolution 58\% vs 92\% \\
+HarnessFix & performa 6,3--18,4\% & cocok \\
+Zhang et al. & 111 setting, 52.168 trajectory & cocok \\
+\bottomrule
+\end{tabularx}
+
+Satu perbaikan kecil: kalimat tentang defense ARCBench sebaiknya menyebut
+\emph{violation@6 pada skenario serangan}, bukan violation secara umum, karena
+angka 29,4\% dan 23,5\% berasal dari S6.
+
+\section{Keputusan desain yang berubah}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Istilah.} Judul, tabel kondisi, dan seluruh naskah memakai
+\emph{system prompt}. Sebelumnya \emph{prompt}, yang ambigu karena bisa dibaca
+sebagai prompt pengguna.
+
+\item \textbf{Probe interaksi compaction.} Grid utama menahan compaction
+konstan, jadi tidak bisa menjawab apakah manfaat pengingat atau hook berubah
+ketika riwayat diringkas. Ditambahkan probe 60 run: dua arm dijalankan identik
+sampai turn $K$, lalu satu arm mempertahankan riwayat verbatim dan satu arm
+menerima ringkasan. Kedua arm memakai window 16.000 token agar window tidak
+menjadi confound. Hasilnya eksploratif, tidak mengubah H1--H4.
+
+\item \textbf{Halaman pengesahan.} Memakai versi usulan, bukan
+\texttt{\textbackslash approvalpage} bawaan kelas yang berbunyi "telah
+dipertahankan di depan Tim Penguji".
+\end{enumerate}
+
+\section{Yang belum selesai}
+
+\begin{itemize}[leftmargin=*]
+\item Tujuh tugas lagi beserta hidden tests.
+\item Run C2 sama sekali belum ada.
+\item Kunci versi \texttt{pi} (1.5.0 vs 0.84.3) dan ID model
+(\texttt{deepseek-v4.1-flash} vs \texttt{deepseek-v4-flash}).
+\item Skrip analisis: bootstrap berstrata di dalam task, 10.000 replikasi.
+\item Validasi manual 20\% trace oleh dua koder dan pelaporan kappa.
+\item Tujuh tugas lagi: sekarang baru tiga, semuanya perbaikan bug, belum ada
+tugas fitur.
+\end{itemize}
+
+\section{Rencana empat minggu}
+
+\begin{tabularx}{\textwidth}{@{}L{1.6cm}L{6.0cm}Y@{}}
+\toprule
+Minggu & Kegiatan & Keluaran \\
+\midrule
+1 & Kunci versi model dan harness; jalankan C2 pertama & Run C2 pertama, versi tercatat \\
+2 & Tulis tujuh tugas dan hidden tests sisanya & 10 tugas, 10 hidden tests \\
+3 & Pilot 40 run (10 tugas $\times$ 4 kondisi $\times$ 1) & Data pilot, cek frekuensi compaction \\
+4 & Probe 60 run dan skrip analisis & Estimasi awal, keputusan eskalasi \\
+\bottomrule
+\end{tabularx}
+
+\section{Yang perlu diputuskan bersama pembimbing}
+
+\begin{enumerate}[leftmargin=*]
+\item Apakah klaim kebaruan "replikasi dengan perluasan" cukup, atau perlu
+dinyatakan lebih tegas terhadap ARCBench.
+\item Apakah probe 60 run layak dijalankan lebih dulu, atau langsung ke desain
+enam kondisi penuh (600 run).
+\item Apakah kondisi C2 perlu masuk probe. Saat ini probe hanya membandingkan
+C1 dan C3, padahal pengingat justru mekanisme yang paling mungkin terpengaruh
+hilangnya riwayat.
+\item Target waktu seminar proposal, supaya jadwal empat minggu di atas bisa
+disesuaikan.
+\end{enumerate}
+
+\clearpage
+\appendix
+
+\section{Daftar bacaan dan ringkasan}
+
+Catatan penting: ringkasan di bawah ini disusun dari \emph{cara proposal ini
+mengutip} tiap paper, bukan dari pembacaan ulang. Kolom \emph{perlu diambil}
+adalah yang harus dicari saat papernya dibuka.
+
+\newcommand{\paper}[7]{%
+  \par\medskip\noindent\textbf{#1}\par\vspace{0.2em}
+  \begin{tabularx}{\textwidth}{@{}L{2.3cm}Y@{}}
+  Problem & #2 \\
+  Metode & #3 \\
+  Metrik & #4 \\
+  Kenapa & #5 \\
+  Status & #6 \\
+  Perlu diambil & #7 \\
+  \end{tabularx}\par
+}
+
+\paper{[1] Zha et al. (2026), ARCBench\\\texttt{arXiv:2611.03223}}
+{Apakah agent tetap mematuhi aturan operasional setelah context compaction.}
+{Benchmark; kepatuhan diukur dari tool call yang tercatat di harness, bukan dari probe multiple-choice.}
+{violation@3; persentase run yang masih menyimpan aturan.}
+{Sumber angka utama naskah: 9,6\% menjadi 37,8\%; 70,1\% run masih menyimpan aturan tetapi melanggar 2,6 kali lebih sering; defense terkuat menaikkan retensi ke 99,0\% tetapi violation hanya turun ke 29,4\%.}
+{Sudah dibaca penuh (v1, 2 November 2026).}
+{Definisi operasional violation@3; protokol \emph{rule delivery channel}; Subbab 4.4 tentang defense.}
+
+\paper{[2] Sun et al. (2026), Compact-Bench\\\texttt{arXiv:2610.31710}}
+{Berapa biaya compaction pada coding agent berhorizon panjang.}
+{Benchmark yang membandingkan strategi ringkasan, termasuk ringkasan LLM dan ekstraksi mekanis.}
+{5--64\% repair rusak; ringkasan LLM mempertahankan paling banyak 16,0\% detail berulang, ekstraksi mekanis 79,1\%.}
+{Dasar klaim bahwa compaction bersifat lossy dan tidak merata.}
+{Baru diverifikasi pada abstract dan hasil utama.}
+{Definisi "repair rusak"; cara mengukur retensi detail berulang.}
+
+\paper{[3] Salle et al. (2026)\\\texttt{arXiv:2610.31778}}
+{Seberapa banyak constraint yang hilang saat compaction.}
+{Analisis pada ProgramBench.}
+{Proporsi aturan anti-cheating yang hilang (sekitar sepertiga pada compaction pertama); frekuensi hilangnya instruksi cara bekerja (sekitar enam kali lebih sering daripada spesifikasi fitur).}
+{Dasar klaim bahwa compaction membuang aturan, bukan hanya meringkas percakapan.}
+{Baru diverifikasi pada abstract dan hasil utama.}
+{Cara mengklasifikasi "aturan anti-cheating" versus "spesifikasi fitur".}
+
+\paper{[4] Rehan (2026), TDAD\\\texttt{arXiv:2603.08806}}
+{Mengompilasi spesifikasi perilaku agent menjadi tes.}
+{Test-Driven AI Agent Definition.}
+{Mutation score 86--100\%; spec evolution menurunkan kompilasi.}
+{Gagasan bahwa aturan harus dioperasionalkan dan diuji, bukan ditulis sebagai prosa.}
+{Belum dibaca.}
+{Apakah mutation score bisa diadaptasi untuk menilai kualitas aturan operasional.}
+
+\paper{[5] Chen et al. (2026), HarnessFix\\\texttt{arXiv:2606.06324}}
+{Mendiagnosis dan memperbaiki cacat harness dari trace yang gagal.}
+{Perbaikan terarah berdasarkan trace kegagalan.}
+{Peningkatan performa 6,3--18,4\%.}
+{Contoh pendekatan berbasis trace, yang juga dipakai penelitian ini.}
+{Belum dibaca.}
+{Taksonomi cacat harness; apakah bisa dipakai untuk mengklasifikasi pelanggaran aturan.}
+
+\paper{[6] Varun (2026)\\\texttt{arXiv:2610.35992}}
+{Kapan guidance sampai ke agent selama sesi berjalan.}
+{Pengukuran waktu kedatangan guidance.}
+{Tidak dirinci di proposal.}
+{Menunjukkan guidance datang sebelum edit, tetapi belum terbukti meningkatkan repair.}
+{Belum dibaca.}
+{Definisi "guidance arrival" dan mengapa tidak berkorelasi dengan repair.}
+
+\paper{[7] Lyu et al. (2026), BRA\\\texttt{arXiv:2610.28834}}
+{Bagaimana agent yang macet mengalokasikan resource inference berikutnya.}
+{Causal attribution atas penggunaan resource.}
+{Tidak dirinci di proposal.}
+{Menunjukkan agent salah memilih resource, dan spesifikasi task membantu.}
+{Belum dibaca.}
+{Apa yang dimaksud "resource" dan bagaimana pengukurannya.}
+
+\paper{[8] Ben Sghaier et al. (2026)\\\texttt{arXiv:2607.03691}}
+{Apakah evolusi harness mengubah kualitas coding agent meski modelnya tetap.}
+{Analisis 35 rilis harness.}
+{Tidak dirinci di proposal.}
+{Dasar klaim bahwa harness ikut menentukan kualitas, bukan hanya model.}
+{Belum dibaca.}
+{Apa yang dihitung sebagai "kualitas" dan bagaimana 35 rilis dipilih.}
+
+\paper{[9] Zhang et al. (2026)\\\texttt{arXiv:2610.32483}}
+{Model atau harness yang bertanggung jawab ketika agent gagal.}
+{111 setting, 52.168 trajectory.}
+{Ranking harness berubah tergantung model yang dipakai.}
+{Dasar klaim bahwa kualitas ditentukan model dan harness sekaligus.}
+{Belum dibaca.}
+{Definisi "setting"; bagaimana ranking diukur.}
+
+\paper{[10] Packer et al. (2024), MemGPT\\\texttt{arXiv:2310.08560}}
+{LLM sebagai sistem operasi dengan memori yang dikelola sendiri.}
+{Manajemen memori berlapis di luar context window.}
+{Tidak dirinci di proposal.}
+{Belum disitasi di badan teks. Kandidat untuk Subbab 2.2 tentang pengelolaan context.}
+{Belum dibaca.}
+{Apakah relevan dengan compaction, atau hanya paging memori.}
+
+\paper{[11] Sehgal et al. (2026)\\\texttt{arXiv:2610.36114}}
+{Information attrition di dalam harness, bukan hanya di context window.}
+{Analisis pipeline pada harness.}
+{Tidak dirinci di proposal.}
+{Belum disitasi. Judulnya paling dekat dengan argumen Subbab 2.2.}
+{Belum dibaca.}
+{Apakah "attrition" diukur per tahap pipeline; bisa dipakai sebagai kerangka.}
+
+\paper{[12] Treude dan Baltes (2026)\\\texttt{arXiv:2610.34938}}
+{Bagaimana harness coding agent berevolusi sendiri.}
+{Studi empiris adaptasi retrospektif.}
+{Tidak dirinci di proposal.}
+{Belum disitasi. Kandidat untuk Subbab 2.1 atau 2.6.}
+{Belum dibaca.}
+{Apakah evolusi harness menyentuh aturan operasional.}
+
+\paper{[13] Zhao et al. (2026)\\\texttt{arXiv:2611.03219}}
+{Apakah coding agent bisa berevolusi terus tanpa lupa.}
+{Tidak dirinci di proposal.}
+{Tidak dirinci di proposal.}
+{Belum disitasi. Kandidat untuk Subbab 2.2.}
+{Belum dibaca.}
+{Apakah "lupa" di sini sama dengan kehilangan aturan akibat compaction.}
+
+\paper{[14] Zechner (2025), Pi\\\texttt{github.com/earendil-works/pi}}
+{Harness agent yang minimal dan dapat diperluas.}
+{Harness yang diuji dalam penelitian ini.}
+{Tidak berlaku.}
+{Sumber utama untuk hook \texttt{tool\_call}, event \texttt{session\_compact}, dan SDK TypeScript.}
+{Dokumentasi commit \texttt{97fa14e} sudah dicek untuk \texttt{registerTool} dan event \texttt{tool\_call}.}
+{Perilaku compaction pada versi 1.5.0 dan 0.84.3; apakah \texttt{submit\_final} tersedia di keduanya.}
+
+\section{Checklist persiapan}
+
+\begin{itemize}[leftmargin=*,label=$\square$]
+\item Baca penuh empat rujukan yang belum disitasi: Packer, Sehgal, Treude, Zhao.
+\item Verifikasi angka di Tabel 2.2 langsung dari paper, bukan dari abstrak.
+\item Kunci versi \texttt{pi} dan ID model, catat di setiap run.
+\item Tulis tujuh tugas lagi beserta hidden tests.
+\item Jalankan run C2 pertama.
+\item Tulis skrip analisis bootstrap berstrata.
+\item Siapkan koder kedua untuk validasi 20\% trace.
+\item Kunci ambang eskalasi probe sebelum probe dijalankan.
+\item Perbarui Bab IV setelah 60 run probe masuk jadwal.
+\end{itemize}
+
+\end{document}

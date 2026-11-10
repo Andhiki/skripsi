@@ -1,0 +1,174 @@
+\documentclass[proposal,satusetengahspasi,indonesia]{../../template/cls/template-ta-2025}
+
+\graphicspath{{../../template/assets/}}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+% Rapatkan jarak antar kolom tabel
+\setlength{\tabcolsep}{4pt}
+
+% Hindari baris melebihi margin karena token \texttt{} yang tak dapat dipotong
+\setlength{\emergencystretch}{3em}
+
+% Kolom tabel rata kiri
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ---------------------------------------------------------------
+% Identitas dokumen
+% ---------------------------------------------------------------
+\newcommand{\proposalTitle}{Perbandingan Mekanisme Penegakan Aturan pada Agent Harness Coding di Bawah Context Compaction: System Prompt, Pengingat Berkala, dan Hook Deterministik}
+\newcommand{\proposalTitleEnglish}{A Comparison of Rule Enforcement Mechanisms in Coding Agent Harnesses under Context Compaction: System Prompt, Periodic Reminders, and Deterministic Hooks}
+\newcommand{\proposalAuthor}{Andreandhiki Riyanta Putra}
+\newcommand{\proposalNim}{23/517511/PA/22191}
+\newcommand{\proposalSupervisor}{Dr.techn. Guntur Budi Herwanto, S.Kom., M.Cs.}
+\newcommand{\proposalField}{Rekayasa Perangkat Lunak}
+\newcommand{\proposalProgram}{Ilmu Komputer}
+\newcommand{\proposalDept}{Ilmu Komputer dan Elektronika}
+\newcommand{\proposalYear}{2026}
+
+\titleind{\proposalTitle}
+\titleeng{\proposalTitleEnglish}
+\fullname{\proposalAuthor}
+\idnum{\proposalNim}
+\program{\proposalProgram}
+\dept{\proposalDept}
+\yearsubmit{\proposalYear}
+\firstsupervisor{\proposalSupervisor}
+
+% ---------------------------------------------------------------
+% Gaya blok kode (JSON pada Lampiran C dan D)
+% ---------------------------------------------------------------
+\lstdefinestyle{json}{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  showstringspaces=false,
+  tabsize=2,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+}
+
+% ---------------------------------------------------------------
+% Halaman Pengesahan versi usulan
+% Dipakai \proposalapprovalpage, bukan \approvalpage bawaan kelas, karena
+% \approvalpage berbunyi "Telah dipertahankan di depan Tim Penguji" dan
+% mencetak tanggal kompilasi - tidak sesuai untuk usulan yang belum diuji.
+% ---------------------------------------------------------------
+\newcommand{\proposalapprovalpage}{%
+  \clearpage
+  \thispagestyle{empty}%
+  \begin{center}
+  \begin{singlespace}
+  \phantomsection
+  \addcontentsline{toc}{chapter}{Halaman Pengesahan}
+  {\normalfont\large\bfseries HALAMAN PENGESAHAN\par}
+  \vspace{1.0cm}
+  {\normalfont\large\bfseries USULAN PENELITIAN\par}
+  \vspace{0.5cm}
+  \begin{minipage}{0.95\textwidth}\centering
+    \sloppy\normalfont\bfseries\MakeUppercase{\proposalTitle}\par
+  \end{minipage}
+  \vspace{1.0cm}
+  Disusun oleh\par
+  \vspace{0.4cm}
+  {\normalfont\MakeUppercase{\proposalAuthor}\par}
+  \proposalNim\par
+  \vspace{1.0cm}
+  Usulan penelitian ini telah diperiksa dan disetujui untuk diajukan.\par
+  \vspace{1.5cm}
+  Yogyakarta, \rule{3.5cm}{0.4pt}\par
+  \vspace{1.0cm}
+  \begin{tabular}{@{}>{\centering\arraybackslash}p{5.6cm}@{\hspace{0.8cm}}>{\centering\arraybackslash}p{5.6cm}@{}}
+    \textbf{Pembimbing} & \textbf{Penguji} \\[2.5cm]
+    \rule{5.0cm}{0.4pt} & \rule{5.0cm}{0.4pt} \\
+    \proposalSupervisor & Nama dan gelar
+  \end{tabular}
+  \end{singlespace}
+  \end{center}
+}
+
+% ---------------------------------------------------------------
+% Intisari dan Kata Kunci
+% ---------------------------------------------------------------
+\newcommand{\proposalabstract}{%
+  \abstractind
+  Coding agent berbasis large language model bekerja dalam sesi panjang yang menuntut \emph{context compaction}, sementara aturan operasionalnya umumnya hanya ditulis sebagai \emph{soft constraint} di \emph{system prompt}. Tiga mekanisme penegakannya, yaitu aturan di \emph{system prompt}, pengingat berkala, dan \emph{hook} deterministik, memiliki biaya dan risiko yang berbeda, tetapi belum dibandingkan secara terkontrol pada konfigurasi compaction yang sama. Penelitian ini membandingkan ketiganya pada satu repositori TypeScript dengan sepuluh tugas, enam aturan, empat kondisi, serta ulangan stokastik pada setiap tugas-kondisi. Seluruh kondisi studi utama menggunakan konfigurasi \emph{context compaction} yang sama; karena aturan pada \emph{system prompt} tetap tersedia, studi utama tidak mengestimasi efek kausal compaction. Sebagai pelengkap eksploratif, probe skala pilot membandingkan riwayat verbatim dengan riwayat terringkas pada satu titik compaction untuk C1 dan C3, untuk menilai apakah interaksinya layak dijadikan faktor penuh. Outcome primer adalah \emph{per-run rule violation burden}, yaitu proporsi aturan dengan setidaknya satu pelanggaran teramati per run. Outcome sekunder mencakup keberhasilan tugas, biaya token dan latensi, pemulihan setelah blokir, serta risiko khusus hook. Estimasi dan interval kepercayaan akan dilaporkan dengan bobot yang sama untuk sepuluh tugas tetap. Penelitian ini diposisikan sebagai replikasi dengan perluasan pada pekerjaan repositori multi-langkah dengan efek file dan umpan balik tes yang dapat diaudit; kebaruan relatif terhadap seluruh literatur terkait masih perlu ditetapkan.
+
+  \par\vspace{1.0cm}
+  \noindent\textbf{Kata kunci:} coding agent, agent harness, kepatuhan aturan, context compaction, hook deterministik
+  \endabstractind
+}
+
+% ---------------------------------------------------------------
+% Abstract (Inggris)
+% \endabstracteng bawaan kelas mengakhiri bagian awal: \clearpage,
+% \pagenumbering{arabic}, \setcounter{page}{1}. Karena itu Abstract
+% ditempatkan paling akhir sebelum Bab I, sama seperti proposal pembanding.
+% ---------------------------------------------------------------
+\newcommand{\proposalabstracteng}{%
+  \abstracteng
+  Coding agents based on large language models operate in long sessions that require context compaction, while their operational rules are usually written only as soft constraints in the system prompt. The three enforcement mechanisms, namely rules in the system prompt, periodic reminders, and deterministic hooks, carry different costs and risks, but have not been compared under controlled conditions with the same compaction configuration. This study compares the three on a single TypeScript repository with ten tasks, six rules, four conditions, and stochastic repetitions for every task-condition. All conditions in the main study use the same context compaction configuration; because the rules remain available in the system prompt, the main study does not estimate a causal effect of compaction. As an exploratory complement, a pilot-scale probe compares verbatim history against summarized history at a single compaction point for C1 and C3, to assess whether the interaction warrants a full factorial design. The primary outcome is the per-run rule violation burden, that is, the proportion of rules with at least one observed violation in a run. Secondary outcomes cover task success, token cost and latency, recovery after blocking, and hook-specific risks. Estimates and confidence intervals will be reported with equal weight across the ten fixed tasks. The study is positioned as a replication with an extension to multi-step repository work with auditable file effects and test feedback; its novelty relative to the broader literature remains to be established.
+
+  \par\vspace{1.0cm}
+  \noindent\textbf{Keywords:} coding agent, agent harness, rule compliance, context compaction, deterministic hook
+  \endabstracteng
+}
+
+\begin{document}
+
+% ---------------------------------------------------------------
+% Sampul (i) dan halaman judul (ii)
+% \cover dan \titlepageind sama-sama mereset nomor halaman ke 1.
+% Selama \titlepageind, reset itu dinonaktifkan agar sampul = i dan
+% halaman judul = ii (seperti proposal pembanding).
+% ---------------------------------------------------------------
+\cover
+\clearpage
+\begingroup
+\let\origsetcounter\setcounter
+\renewcommand{\setcounter}[2]{%
+  \def\sctmpa{#1}\def\sctmpb{page}%
+  \ifx\sctmpa\sctmpb\else\origsetcounter{#1}{#2}\fi}
+\let\origpagenumbering\pagenumbering
+\renewcommand{\pagenumbering}[1]{%
+  \gdef\thepage{\csname @#1\endcsname\csname c@page\endcsname}}
+\titlepageind
+\endgroup
+
+% ---------------------------------------------------------------
+% Halaman Pengesahan (iii)
+% ---------------------------------------------------------------
+\proposalapprovalpage
+
+% ---------------------------------------------------------------
+% Daftar Isi (iv), lalu Intisari (v) dan Abstract (vi)
+% ---------------------------------------------------------------
+\tableofcontents
+\proposalabstract
+\proposalabstracteng
+
+\input{chapters/bab1-pendahuluan}
+\input{chapters/bab2-penelitian-terkait}
+\input{chapters/bab3-metodologi}
+\input{chapters/bab4-jadwal-penelitian}
+\input{chapters/glosarium}
+\input{chapters/daftar-pustaka}
+\input{chapters/lampiran}
+
+\end{document}

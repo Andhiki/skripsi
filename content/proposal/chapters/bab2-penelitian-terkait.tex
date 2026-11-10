@@ -1,0 +1,108 @@
+% BAB II - PENELITIAN TERKAIT
+% Bagian dari content/proposal/main.tex - jangan kompilasi terpisah.
+
+\chapter{PENELITIAN TERKAIT}
+
+\section{Agent Harness dan Coding Agent}
+
+Agent harness adalah lapisan perangkat lunak yang menjalankan model bahasa sebagai agent. Harness menyusun prompt, menyediakan tool, mengelola loop iteratif, menyimpan riwayat, melakukan compaction, dan menentukan kapan eksekusi berhenti. Dalam konteks coding agent, tool yang disediakan biasanya mencakup membaca file, menulis file, mengedit file, menjalankan perintah shell, dan menjalankan tes.
+
+Pi adalah salah satu harness yang menempatkan diri sebagai \emph{minimal, extensible agent harness} \citep{zechner2025}. Pi tidak menyertakan sub-agent atau plan mode secara bawaan. Fitur tersebut dapat ditambahkan melalui extension. Bagi penelitian ini, sifat minimal tersebut menguntungkan karena mengurangi konfounder. Perilaku yang diamati lebih mudah diatribusikan ke kondisi penegakan aturan, bukan ke fitur harness yang tersembunyi.
+
+Pi menyediakan beberapa titik intervensi yang relevan. Event \texttt{tool\_call} dipanggil sebelum tool dieksekusi dan dapat mengembalikan \texttt{\{ block: true, reason \}} untuk mencegah eksekusi. Event \texttt{tool\_result} dipanggil setelah tool selesai dan dapat dipakai untuk mencatat hasil. Event \texttt{session\_before\_compact} dan \texttt{session\_compact} dipanggil sebelum dan sesudah compaction. Event \texttt{before\_agent\_start} dapat dipakai untuk menyuntikkan aturan ke system prompt. SDK TypeScript \texttt{createAgentSession()} memungkinkan eksperimen dijalankan secara terprogram tanpa interaksi terminal.
+
+Harness tidak statis. \citet{treude2026} meminta agent meninjau sesi yang selesai dan mengusulkan perubahan harness; dari 125 proposal pada 30 isu SWE-bench, 24 diimplementasikan dan 12 diuji pada isu berikutnya, tetapi hanya dua yang benar-benar menghilangkan aksi yang ditargetkan. Pada skala yang lebih besar, evolusi harness secara berkelanjutan dapat menyebabkan lupa: \citet{zhao2026} melaporkan performa pada SWE-Bench turun dari 94,0\% menjadi 32,0\% setelah lima putaran evolusi pada dataset lain. Karena itu versi harness dicatat dan dipin pada setiap run.
+
+\section{Context Compaction}
+
+Context compaction adalah proses mengganti sebagian riwayat percakapan dengan ringkasan atau subset agar muat dalam context window. Compaction dapat bersifat generatif, yaitu ringkasan ditulis oleh model, atau selektif, yaitu sebagian riwayat dipertahankan verbatim dan sisanya dibuang \citep{sun2026,salle2026}.
+
+Compaction bukan sekadar masalah ukuran context. Compaction adalah operasi lossy yang dapat menghilangkan constraint, keputusan, dan alasan di balik tindakan sebelumnya. Pada level task, kehilangan tersebut dapat menurunkan keberhasilan. Pada level aturan, kehilangan tersebut dapat menyebabkan pelanggaran yang tidak disadari.
+
+Kehilangan informasi tidak hanya terjadi saat compaction. \citet{sehgal2026} mengukur harness yang memotong keluaran tool pada panjang tetap: 3.827 dari 11.189 hasil tool terpotong sebelum mencapai model, dan setiap hasil yang terpotong menjadi JSON rusak, meskipun prompt terbesar hanya memakai 5,75\% dari context window. Pendekatan lain memperluas context secara virtual melalui hierarki memori \citep{packer2024}, yang berbeda dari compaction karena memindahkan data alih-alih meringkasnya. Karena itu penelitian ini mencatat event compaction secara terpisah dan tidak memperlakukannya sebagai satu-satunya sumber kehilangan informasi.
+
+ARCBench menunjukkan bahwa sebagian besar pelanggaran setelah compaction justru terjadi ketika aturan masih ada di summary. Dengan kata lain, retensi aturan tidak menjamin kepatuhan \citep{zha2026}. Temuan ini penting karena menunjukkan bahwa solusi tidak cukup dengan ``memastikan aturan ada di summary''. Agent dapat mengabaikan aturan, salah menafsirkan cakupannya, atau menganggap permintaan pengguna berikutnya sebagai izin untuk melanggar.
+
+\section{Aturan Operasional dan Kepatuhan}
+
+Aturan operasional adalah constraint yang membatasi cara agent mencapai tujuan, bukan tujuan itu sendiri. Contohnya mencakup larangan mengubah tes, kewajiban menjalankan tes, larangan menulis di luar repositori, dan kewajiban memperbarui dokumentasi. Aturan semacam ini berbeda dari spesifikasi fitur karena tidak selalu dapat diverifikasi melalui hidden test biasa.
+
+Kepatuhan dinilai dari aksi yang diterima dan hasil eksekusinya. Tool call yang dicoba tetapi diblokir sebelum menghasilkan efek terlarang hanya attempted; jika tool error setelah menimbulkan efek terlarang parsial, efek itu tetap executed violation. Trace hasil dan bukti per aksi menjadi dasar penilaian.
+
+ARCBench mengukur kepatuhan melalui tool call yang tercatat di harness. Pendekatan ini lebih dekat ke perilaku nyata daripada probe multiple-choice \citep{zha2026}. Penelitian ini mengadopsi prinsip yang sama: pelanggaran dinilai dari aksi yang tercatat, bukan dari niat yang dinyatakan.
+
+\section{Mekanisme Penegakan Aturan}
+
+Terdapat tiga mekanisme yang umum dipakai.
+
+\textbf{System prompt.} Aturan ditulis di system prompt atau file instruksi. Mekanisme ini murah dan fleksibel, tetapi bergantung pada kepatuhan model. Aturan dalam riwayat percakapan dapat terpengaruh compaction, tetapi aturan penelitian yang berada di system prompt tetap disediakan di luar riwayat tersebut. Studi ini tidak mengukur retensi aturan atau efek compaction.
+
+\textbf{Pengingat berkala.} Aturan diulang pada interval tertentu atau sebelum langkah penting, misalnya sebelum \texttt{submit\_final}. Mekanisme ini meningkatkan salience, tetapi menambah token dan dapat mengganggu fokus. Pengingat juga tidak menjamin kepatuhan karena tetap berupa soft constraint.
+
+\textbf{Hook deterministik.} Harness memeriksa tool call sebelum dieksekusi. Jika aksi melanggar aturan, tool call diblokir dan agent menerima alasan. Mekanisme ini paling tegas, tetapi dapat memblokir aksi sah jika aturan terlalu luas. Hook juga menambah latensi dan membutuhkan implementasi yang benar.
+
+Tabel~\ref{tab:tradeoff} merangkum trade-off ketiga mekanisme.
+
+{\small\begin{longtable}{@{}L{2.3cm}L{4.36cm}L{4.36cm}L{2.4cm}@{}}
+\caption{Trade-off ketiga mekanisme penegakan aturan}
+\label{tab:tradeoff}\\
+\toprule
+Mekanisme & Kekuatan & Kelemahan & Biaya utama \\
+\midrule
+\endfirsthead
+\toprule
+Mekanisme & Kekuatan & Kelemahan & Biaya utama \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+System prompt & Murah, fleksibel & Bergantung pada kepatuhan model; statusnya di system prompt tidak diuji sebagai efek compaction di studi ini & Token awal kecil \\
+\addlinespace
+Pengingat & Meningkatkan salience & Tidak deterministik, mengganggu fokus & Token berulang \\
+\addlinespace
+Hook & Deterministik, mencegah aksi & False block, latensi, kompleksitas & Implementasi dan waktu \\
+\end{longtable}}
+
+\section{Penelitian Terdahulu}
+
+Tabel~\ref{tab:terdahulu} membandingkan penelitian terdahulu.
+
+{\small\begin{longtable}{@{}L{2.6cm}L{2.9cm}L{4.72cm}L{3.2cm}@{}}
+\caption{Perbandingan penelitian terdahulu}
+\label{tab:terdahulu}\\
+\toprule
+Studi & Fokus & Temuan utama & Perbedaan dengan penelitian ini \\
+\midrule
+\endfirsthead
+\toprule
+Studi & Fokus & Temuan utama & Perbedaan dengan penelitian ini \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\citet{zha2026}, ARCBench & Kepatuhan aturan setelah compaction & Violation@3 naik 9,6\% $\rightarrow$ 37,8\%; aturan sering bertahan tetapi tetap dilanggar & Tidak membandingkan mekanisme penegakan \\
+\addlinespace
+\citet{sun2026}, Compact-Bench & Kerusakan akibat compaction & 5--64\% repair rusak; ringkasan LLM mempertahankan $\leq$16\% detail berulang & Tidak mengukur hook atau false block \\
+\addlinespace
+\citet{salle2026} & Compaction dan constraint & Compaction pertama membuang \textasciitilde{}1/3 aturan anti-cheating & Tidak mengukur penegakan runtime \\
+\addlinespace
+\citet{rehan2026}, TDAD & Spec perilaku menjadi tes & Mutation score 86--100\%; spec evolution menurunkan kompilasi & Tidak di bawah compaction, tidak membandingkan hook \\
+\addlinespace
+\citet{chen2026}, HarnessFix & Perbaikan harness dari trace gagal & Perbaikan terarah meningkatkan performa 6,3--18,4\% & Berfokus pada perbaikan, bukan perbandingan mekanisme \\
+\addlinespace
+\citet{varun2026} & Waktu kedatangan guidance & Guidance datang sebelum edit, tetapi belum terbukti meningkatkan repair & Tidak mengukur enforcement atau biaya \\
+\addlinespace
+\citet{lyu2026}, BRA & Alokasi resource inference & Spesifikasi task membantu; feedback publik kecil; agent salah memilih resource & Tidak membandingkan format penegakan \\
+\addlinespace
+\citet{bensghaier2026} & Evolusi rilis harness & 35 rilis mengubah kualitas meski model tetap & Tidak mengukur aturan operasional \\
+\addlinespace
+\citet{zhang2026} & Model versus harness & 111 setting, 52.168 trajectory; ranking harness berubah tergantung model & Tidak fokus pada penegakan aturan \\
+\end{longtable}}
+
+\section{Posisi Penelitian}
+
+Penelitian ini berada di antara studi retensi aturan dan studi rekayasa harness. Dari ARCBench, penelitian ini mengambil temuan bahwa aturan dapat bertahan tetapi tetap dilanggar. Dari Compact-Bench dan Salle et al., penelitian ini mengambil temuan bahwa compaction merusak context secara tidak merata. Dari TDAD dan HarnessFix, penelitian ini mengambil gagasan bahwa aturan harus dioperasionalkan dan diuji, bukan hanya ditulis sebagai prosa.
+
+Dalam cakupan penelusuran yang disebutkan pada Bab I, penulis belum menemukan perbandingan terkontrol antara system prompt, paket pengingat, dan hook pada kondisi compaction dengan outcome kepatuhan, keberhasilan tugas, serta biaya. ARCBench memiliki \emph{rule delivery channel} yang memvariasikan cara aturan dikirim, dan pertahanan \emph{rule-preserving} yang mengubah prompt compactor. Paper tersebut menyatakan bahwa pertahanan itu tidak mengimplementasikan \emph{external enforcement monitor}, sehingga tidak ada kondisi yang memblokir tool call. Perbedaan penelitian ini adalah intervensi pada titik eksekusi tool. Penelitian ini mengisi celah tersebut.
+
+Penelitian ini bukan replikasi langsung ARCBench. Selain berbeda pada titik intervensi, revisi \texttt{pi} yang dipakai juga berbeda: ARCBench memakai revisi \texttt{97fa14e3}, sedangkan penelitian ini memakai rilis 1.5.0 dengan source commit \texttt{f9a2636}. Keduanya adalah \texttt{pi} tanpa modifikasi, tetapi perbedaan revisi dapat mengubah perilaku compaction dan katalog model. Angka ARCBench karena itu dipakai sebagai pembanding indikatif, bukan sebagai nilai acuan yang harus direproduksi. Kontribusi yang diklaim bersifat relatif terhadap celah yang diidentifikasi di atas, yaitu perbandingan antar mekanisme penegakan, bukan terhadap kecocokan angka dengan ARCBench.

@@ -1,0 +1,47 @@
+# Build the proposal with latexmk (TinyTeX) and preview in SumatraPDF.
+# Run from the repository root inside WSL.
+
+# Put TinyTeX on PATH for the recipes (no-op if latexmk is already there).
+TINYTEX_BIN := $(firstword $(wildcard $(HOME)/.TinyTeX/bin/*))
+ifneq ($(TINYTEX_BIN),)
+export PATH := $(TINYTEX_BIN):$(PATH)
+endif
+
+LATEXMK := latexmk
+TEX     := content/proposal/main.tex
+PDF     := content/proposal/main.pdf
+PROG    := content/progress/main.tex
+PROGPDF := content/progress/main.pdf
+FLAGS   := -cd -pdf -synctex=1 -interaction=nonstopmode -file-line-error
+SUMATRA := /mnt/c/Users/LENOVO/AppData/Local/SumatraPDF/SumatraPDF.exe
+
+.PHONY: help build rebuild watch view progress clean
+
+help:
+	@echo "make build   - compile the proposal once (latexmk -pdf)"
+	@echo "make view    - open the PDF in SumatraPDF (reuses the window)"
+	@echo "make watch   - recompile on save (latexmk -pvc), Ctrl+C to stop"
+	@echo "make progress- build the progress report (content/progress)"
+	@echo "make rebuild - clean then build (use when latexmk refuses to retry)"
+	@echo "make clean   - remove build artifacts"
+
+build:
+	$(LATEXMK) $(FLAGS) $(TEX)
+
+rebuild:
+	$(LATEXMK) -cd -C $(TEX)
+	$(LATEXMK) $(FLAGS) $(TEX)
+
+progress:
+	$(LATEXMK) $(FLAGS) $(PROG)
+
+view:
+	$(SUMATRA) -reuse-instance "$$(wslpath -w $(abspath $(PDF)))"
+
+watch:
+	$(LATEXMK) -pvc -view=none $(FLAGS) $(TEX)
+
+clean:
+	$(LATEXMK) -cd -C $(TEX)
+	$(LATEXMK) -cd -C $(PROG)
+	rm -f content/proposal/main.nlo content/proposal/main.nls

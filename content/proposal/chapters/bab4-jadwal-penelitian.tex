@@ -1,0 +1,40 @@
+% BAB IV - JADWAL PENELITIAN
+% Bagian dari content/proposal/main.tex - jangan kompilasi terpisah.
+
+\chapter{JADWAL PENELITIAN}
+
+\section{Jadwal Penelitian}
+
+Jadwal penelitian ditunjukkan pada Gambar 4.1.
+
+{\small\begin{longtable}{@{}L{2.6cm}L{8.30cm}L{2.8cm}@{}}
+\caption{Jadwal penelitian}
+\label{tab:jadwal}\\
+\toprule
+Tahap & Kegiatan & Durasi rencana \\
+\midrule
+\endfirsthead
+\toprule
+Tahap & Kegiatan & Durasi rencana \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Persiapan & Kunci judul, literatur, etika, API, versi & 3 minggu \\
+\addlinespace
+Instrumen & Repo, tugas, hidden tests, aturan, extension, logging & 4 minggu \\
+\addlinespace
+Penulisan awal & Draf Bab I--II & 4 minggu \\
+\addlinespace
+Pilot & 40 run: 10 tugas $\times$ 4 kondisi $\times$ 1 ulangan & 2 minggu \\
+\addlinespace
+Probe interaksi & 60 run: 3 tugas $\times$ 2 mekanisme $\times$ 2 arm $\times$ 5 ulangan & 1 minggu \\
+\addlinespace
+Run utama & 400 run: 10 tugas $\times$ 4 kondisi $\times$ 10 ulangan & 4 minggu \\
+\addlinespace
+Analisis & Validasi dan analisis & 2 minggu \\
+\addlinespace
+Penulisan akhir & Penulisan, revisi, buffer & 7 minggu \\
+\end{longtable}}
+
+Gantt mencakup penulisan laporan akhir; struktur akhir akan dicocokkan dengan pedoman DIKE sebelum penulisan. Proposal ini memuat Bab I--IV. Jika pilot melebihi anggaran, jumlah run utama dapat dikurangi sebelum dimulai; keputusan dan dampaknya pada ketidakpastian dicatat. Aturan, audit, dan hidden tests tidak dipangkas. Probe interaksi dijadwalkan sebelum run utama karena hasilnya menentukan apakah desain enam kondisi penuh perlu dipertimbangkan; bila tidak, jadwal run utama tidak berubah.

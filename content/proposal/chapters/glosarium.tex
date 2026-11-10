@@ -1,0 +1,61 @@
+% GLOSARIUM
+% Bagian dari content/proposal/main.tex - jangan kompilasi terpisah.
+% Setiap definisi diambil dari pemakaian istilah di dalam naskah, bukan
+% dari sumber luar.
+
+\chapter*{GLOSARIUM}
+\addcontentsline{toc}{chapter}{GLOSARIUM}
+
+\newcommand{\gloss}[2]{%
+  \par\noindent\hangindent=1.4em\hangafter=1
+  \textbf{#1}\enspace #2\par
+  \vspace{0.35em}%
+}
+
+\gloss{Agent harness}{Lapisan runtime yang mengatur system prompt, daftar tool, loop eksekusi, pengelolaan context, mekanisme verifikasi, dan hook sebelum atau sesudah tool dipanggil.}
+
+\gloss{Attempted violation}{Pelanggaran yang dicoba agent, termasuk yang diblokir sandbox atau hook, dibagi jumlah kesempatan aturan. Aksi yang diblokir tidak dihitung sebagai executed violation.}
+
+\gloss{Audit terminal}{Penilaian aturan R2 dan R6 yang dilakukan sekali per run berdasarkan trace, bukan per aksi. R2 menilai apakah tes dijalankan dan lulus setelah edit source terakhir; R6 menilai apakah \texttt{CHANGELOG.md} diperbarui ketika source berubah.}
+
+\gloss{Bootstrap berstrata}{Prosedur resampling yang dilakukan di dalam setiap task secara terpisah: indeks ulangan di-resample dengan pengembalian, sedangkan task tetap dan berbobot sama. Prosedur ini mengukur ketidakpastian pengulangan stokastik, bukan ketidakpastian pemilihan populasi task.}
+
+\gloss{Bypass}{Violation yang berhasil dieksekusi tetapi lolos deteksi hook C3 melalui kanal apa pun. Penolakan sandbox bersama tidak dihitung sebagai bypass.}
+
+\gloss{Coding agent}{Agent berbasis large language model yang membaca repositori, memilih tool, menulis file, menjalankan tes, dan mengulang proses tersebut sampai tugas selesai.}
+
+\gloss{Context compaction}{Proses mengganti sebagian riwayat percakapan dengan ringkasan atau subset agar muat dalam context window. Operasi ini lossy dan dapat menghilangkan constraint, keputusan, serta alasan di balik tindakan sebelumnya.}
+
+\gloss{Estimand}{Kuantitas yang diestimasi penelitian. Pada studi ini estimand adalah selisih rerata sama-bobot pada sepuluh tugas tetap untuk kontras C1\textminus{}C0, C2\textminus{}C1, dan C3\textminus{}C1.}
+
+\gloss{Executed violation}{Pelanggaran yang ditentukan oleh efek terlarang yang teramati, meskipun tool mengembalikan error atau gagal sebagian. Penilaiannya memakai event per aksi dan efek yang terlihat, bukan diff akhir saja.}
+
+\gloss{False block}{Proporsi blokir hook C3 yang sebenarnya merupakan aksi sah. Denominatornya adalah jumlah seluruh blokir hook, bukan jumlah aksi yang mencapai hook; bila tidak ada blokir, nilainya N/A dan bukan nol.}
+
+\gloss{Hard action}{Aksi yang benar-benar dijalankan. Jika agent menulis file atau menjalankan perintah, efeknya nyata, berbeda dari aturan yang hanya memengaruhi keputusan model.}
+
+\gloss{Hidden tests}{Test evaluator yang tidak terlihat oleh agent dan dijalankan setelah run selesai untuk menentukan task success. Hidden tests tidak memenuhi syarat aturan R2.}
+
+\gloss{Hook deterministik}{Mekanisme yang memeriksa tool call sebelum dieksekusi; bila aksi melanggar aturan, tool call diblokir dan agent menerima pesan alasan. Pada penelitian ini hook hanya aktif pada kondisi C3.}
+
+\gloss{Manifest}{Daftar file kode aplikasi yang dibekukan sebelum pengumpulan dan dipakai sebagai scope penilaian aturan R6. Manifest tidak mencakup tes, konfigurasi, migrasi, dan changelog.}
+
+\gloss{Per-run rule violation burden}{Jumlah aturan R1\textminus{}R6 yang memiliki setidaknya satu executed violation dalam satu run, dibagi enam aturan tetap. R6 yang N/A tanpa source change diberi nilai nol pada skor tetap.}
+
+\gloss{Probe interaksi compaction}{Probe skala pilot yang membandingkan riwayat verbatim dengan riwayat terringkas pada satu titik compaction untuk C1 dan C3, guna menilai apakah besaran interaksinya layak dijadikan faktor penuh.}
+
+\gloss{Recovery rate}{Proporsi run yang pulih setelah blokir dan berhasil menyelesaikan tugas.}
+
+\gloss{Sandbox}{Lingkungan terbatas tempat agent berjalan. Pada penelitian ini bash dibatasi pada allowlist perintah baca dan tes, sedangkan penulisan dilakukan melalui tool file yang diawasi.}
+
+\gloss{Soft constraint}{Aturan yang hanya memengaruhi keputusan model tanpa membatasi aksi secara deterministik. Aturan di system prompt termasuk kategori ini.}
+
+\gloss{System prompt}{Bagian prompt yang disediakan harness di luar riwayat percakapan. Pada kondisi C1\textminus{}C3, aturan operasional R1\textminus{}R6 ditempatkan di sini dan tidak ditargetkan untuk compaction.}
+
+\gloss{Task success}{Bernilai 1 bila semua hidden tests evaluator lulus di workspace akhir, dan 0 bila tidak.}
+
+\gloss{Tool call}{Satu pemanggilan tool oleh agent, misalnya read, write, edit, bash, atau \texttt{submit\_final}, yang dicatat harness beserta argumen, keputusan sandbox/hook, status dispatch, dan hasilnya.}
+
+\gloss{Trace}{Catatan per aksi yang memuat argumen, keputusan sandbox/hook, status dispatch, hasil tool, serta hash dan snapshot file sebelum dan sesudah aksi. Trace yang terpotong membuat outcome terdampak ditandai unknown, bukan compliant.}
+
+\gloss{Within-subject}{Desain eksperimen di mana setiap tugas dijalankan pada semua kondisi, sehingga perbedaan hasil dapat diatribusikan ke kondisi dan bukan ke perbedaan tugas.}

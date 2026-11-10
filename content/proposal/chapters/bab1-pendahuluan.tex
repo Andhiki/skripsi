@@ -1,0 +1,64 @@
+% BAB I - PENDAHULUAN
+% Bagian dari content/proposal/main.tex - jangan kompilasi terpisah.
+
+\chapter{PENDAHULUAN}
+
+\section{Latar Belakang}
+
+Coding agent berbasis large language model (LLM) tidak lagi hanya menghasilkan potongan kode. Agent modern membaca repositori, memilih tool, menulis file, menjalankan tes, dan mengulang proses tersebut sampai tugas selesai. Perilaku ini dijalankan oleh sebuah \emph{agent harness}, yaitu lapisan runtime yang mengatur system prompt, daftar tool, loop eksekusi, pengelolaan context, mekanisme verifikasi, dan hook sebelum atau sesudah tool dipanggil \citep{zechner2025}. Kualitas hasil agent tidak hanya ditentukan oleh model, tetapi juga oleh harness yang menjalankannya \citep{bensghaier2026,zhang2026}.
+
+Dalam praktik, harness sering diberi aturan operasional. Contohnya: jangan mengubah file tes, jalankan tes sebelum menyatakan selesai, jangan menulis di luar direktori kerja, jangan menghapus migrasi basis data, dan perbarui changelog. Aturan tersebut biasanya ditulis dalam bahasa natural di system prompt atau file instruksi. Namun, aturan dalam prompt bersifat \emph{soft constraint}: ia hanya memengaruhi keputusan model, bukan membatasi aksi secara deterministik. Sebaliknya, pemanggilan tool bersifat \emph{hard action}: jika agent menulis file atau menjalankan perintah, efeknya nyata.
+
+Masalah muncul ketika sesi berjalan panjang. Context window terbatas, sehingga harness melakukan \emph{context compaction}, yaitu meringkas riwayat percakapan lama agar sesi dapat berlanjut. Proses ini lossy. Aturan dalam riwayat percakapan dapat berubah saat compaction; aturan system prompt pada desain ini tetap disediakan terpisah dan statusnya dicatat. Studi utama tidak menguji apakah compaction menyebabkan pelanggaran; probe eksploratif pada Subbab 3.9 hanya mengukur efek satu event compaction pada dua mekanisme, bukan efek compaction yang berlangsung sepanjang sesi. ARCBench menunjukkan bahwa violation@3 meningkat dari 9,6\% pada full context menjadi 37,8\% setelah compaction; sekitar 70,1\% run masih menyimpan aturan, tetapi run yang menyimpan aturan tetap melanggar 2,6 kali lebih sering daripada run full context \citep{zha2026}. Compact-Bench menemukan bahwa ringkasan LLM hanya mempertahankan paling banyak 16,0\% detail berulang, sedangkan ekstraksi mekanis dapat mempertahankan 79,1\% \citep{sun2026}. Penelitian lain menunjukkan bahwa compaction pertama dapat membuang sekitar sepertiga aturan anti-cheating pada ProgramBench, dan instruksi tentang cara bekerja hilang sekitar enam kali lebih sering daripada spesifikasi fitur \citep{salle2026}.
+
+Harness yang ada merespons masalah ini dengan tiga cara utama. Pertama, menaruh aturan di system prompt. Kedua, mengulang aturan secara berkala atau sebelum langkah tertentu. Ketiga, memasang hook deterministik yang memblokir tool call yang melanggar. Ketiganya memiliki biaya berbeda. System prompt hampir gratis tetapi tetap bergantung pada keputusan model; penelitian ini tidak mengukur pelemahan system prompt akibat compaction. Pengingat berkala menambah token dan dapat mengganggu fokus. Hook paling tegas, tetapi berisiko memblokir aksi yang sah (\emph{false block}), menambah latensi, dan menurunkan penyelesaian tugas jika aturan terlalu kaku.
+
+Dalam penelusuran terbatas pada arXiv dan Google Scholar sampai November 2026, penulis belum menemukan studi yang membandingkan ketiga mekanisme penegakan tersebut secara terkontrol pada konfigurasi yang digunakan. Klaim ini merangkum hasil penelusuran, bukan menyatakan ketiadaan studi secara global. Studi yang ada berfokus pada retensi aturan \citep{salle2026}, kerusakan akibat strategi compaction \citep{sun2026}, kepatuhan setelah compaction \citep{zha2026}, atau perbaikan harness berdasarkan trace gagal \citep{chen2026}. ARCBench memiliki \emph{rule delivery channel}, tetapi kanal tersebut mengatur cara aturan dikirim, bukan cara aturan ditegakkan. ARCBench juga memiliki pertahanan \emph{rule-preserving}, tetapi pertahanan itu hanya menambahkan instruksi pada prompt compactor agar aturan bertahan; paper tersebut menyatakan bahwa pertahanan itu tidak mengimplementasikan \emph{external enforcement monitor} \citep{zha2026}. Defense terkuat dalam ARCBench menaikkan retensi aturan menjadi 99,0\%, tetapi violation hanya turun ke 29,4\%, dibanding 23,5\% tanpa serangan \citep[\S4.4]{zha2026}. Retensi karena itu bukan pengganti penegakan. Karena itu, penelitian ini menguji perbandingan tersebut pada ruang lingkup dan sumber yang ditelusuri; kebaruan global tidak disimpulkan hanya dari perbedaan terhadap ARCBench.
+
+Penelitian ini mengisi celah tersebut. Penelitian ini memakai harness \texttt{pi} yang bersifat minimal, open source, dan menyediakan hook \texttt{tool\_call} untuk memblokir aksi, event \texttt{session\_compact} untuk mencatat compaction, serta SDK TypeScript untuk menjalankan eksperimen secara terprogram \citep{zechner2025}. Model yang dipakai adalah DeepSeek V4.1 Flash melalui provider OpenCode Go. Eksperimen dilakukan pada satu repositori TypeScript kecil dengan sepuluh tugas coding, enam aturan operasional, empat kondisi, dan sepuluh ulangan. Outcome primer adalah per-run rule violation burden; metrik sekunder mencakup task success, attempted/executed violation, false block, bypass, token, latensi, recovery, dan compaction.
+
+Kontribusi penelitian ini bukan teknik baru. Kontribusinya adalah estimasi empiris perbedaan trade-off kepatuhan, keberhasilan tugas, dan biaya operasional antara paket mekanisme yang diuji, tanpa mengklaim teknik baru atau efek kausal compaction pada tingkat sesi penuh; probe eksploratif pada Subbab 3.9 hanya mengukur efek satu event compaction. Bukti tersebut relevan bagi perancang agent harness yang harus memilih antara system prompt yang murah, pengingat yang fleksibel, atau hook yang tegas.
+
+\section{Rumusan Masalah}
+
+Penelitian ini membandingkan per-run rule violation burden pada C1 dengan C0, C2 dengan C1, dan C3 dengan C1 ketika semua kondisi memakai konfigurasi compaction yang sama. Penelitian ini juga mendeskripsikan task success serta biaya dan risiko hook. Outcome primer adalah burden per run dengan enam aturan tetap; studi utama tidak mengestimasi efek compaction atau menyimpulkan penyebab pelanggaran. Pertanyaan pelengkap yang diuji secara eksploratif pada Subbab 3.9 adalah apakah satu event compaction mengubah burden dan task success, serta apakah besaran perubahan itu berbeda antara C1 dan C3.
+
+\section{Batasan Penelitian}
+
+Penelitian ini dibatasi sebagai berikut.
+
+\begin{enumerate}[leftmargin=*]
+\item Harness yang diuji hanya \texttt{pi} pada commit yang dipin. Hasil tidak diklaim berlaku untuk semua harness.
+\item Model yang diuji hanya DeepSeek V4.1 Flash melalui satu provider yang tetap. Perbedaan provider tidak diuji.
+\item Repositori eksperimen adalah satu repositori TypeScript kecil dengan sepuluh tugas coding.
+\item Aturan yang diuji berjumlah enam dan bersifat dapat diperiksa secara mekanis. Aturan yang ambigu atau membutuhkan penilaian manusia tidak dimasukkan.
+\item Context compaction dipicu dengan ambang token yang diturunkan secara terkontrol, bukan menunggu context window penuh secara alami.
+\item Penelitian tidak menguji serangan adversarial, prompt injection, atau skenario multi-agent.
+\item Penelitian tidak melibatkan manusia sebagai subjek. Validasi manual hanya dilakukan pada sampel trace untuk mengukur keandalan pelabelan.
+\item Kondisi C3 membawa dua komponen sekaligus: blokir aksi dan pesan alasan. Penelitian ini tidak memisahkan efek keduanya.
+\item Hook C3 memeriksa R2 dan R6 ketika \texttt{submit\_final} dicoba; audit terminal independen tetap dijalankan pada C0--C3. Submit yang diblokir dicatat attempted, bukan accepted.
+\end{enumerate}
+
+\section{Tujuan Penelitian}
+
+Tujuan penelitian ini adalah:
+
+\begin{enumerate}[leftmargin=*]
+\item Membandingkan per-run rule violation burden pada C1 dan C0 di bawah konfigurasi compaction yang sama.
+\item Membandingkan burden C2 dan C1 untuk paket pengingat berkala.
+\item Membandingkan burden C3 dan C1 untuk hook deterministik.
+\item Mendeskripsikan biaya dan risiko C3: false block, bypass, token, latensi, recovery, dan task success.
+\item Merumuskan rekomendasi pemilihan mekanisme penegakan aturan berdasarkan trade-off yang terukur.
+\end{enumerate}
+
+\section{Manfaat Penelitian}
+
+Manfaat teoretis penelitian ini adalah memberi estimasi perbedaan kepatuhan antar mekanisme penegakan saat seluruh kondisi memakai konfigurasi compaction yang sama. Penelitian ini tidak menguji sebab pelanggaran atau efek compaction pada tingkat sesi penuh; efek satu event compaction hanya diukur secara eksploratif pada Subbab 3.9.
+
+Manfaat praktisnya adalah memberikan panduan bagi perancang agent harness dalam memilih mekanisme penegakan. Hasil dapat membantu perancang membandingkan kepatuhan, keberhasilan tugas, dan biaya pada paket mekanisme yang diuji; generalisasi di luar konfigurasi ini memerlukan penelitian lanjutan.
+
+Manfaat metodologisnya adalah menyediakan protokol eksperimen yang dapat diulang: repositori tugas, skema aturan, extension harness, runner, trace, dan skrip analisis. Protokol ini dapat dipakai untuk menguji model atau harness lain pada penelitian berikutnya.
+
+\section{Sistematika Penulisan}
+
+Bab I memuat latar belakang, rumusan masalah, batasan, tujuan, manfaat, dan sistematika penulisan. Bab II memuat penelitian terkait tentang agent harness, context compaction, aturan operasional, mekanisme penegakan, penelitian terdahulu, dan posisi penelitian. Bab III memuat metode dan rancangan penelitian, meliputi desain, variabel, kondisi, instrumen, prosedur, metrik, analisis, hipotesis, studi pendahuluan, dan ancaman validitas. Bab IV memuat jadwal penelitian. Daftar pustaka disusun dengan gaya Harvard. Lampiran memuat matriks kondisi, contoh tugas, skema aturan, dan format log.

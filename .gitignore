@@ -1,0 +1,26 @@
+# LaTeX-generated files, regardless of which document is compiled.
+**/*.aux
+**/*.bbl
+**/*.blg
+**/*.fdb_latexmk
+**/*.fls
+**/*.glo
+**/*.gls
+**/*.log
+**/*.nlo
+**/*.nls
+**/*.out
+**/*.run.xml
+**/*.synctex.gz
+**/*.toc
+**/*.xdv
+
+# Build outputs for active documents.
+content/**/main.pdf
+content/**/build/
+content/**/render/
+
+# Local backups and temporary QA outputs.
+archive/local-backups/
+tmp/
+output/
