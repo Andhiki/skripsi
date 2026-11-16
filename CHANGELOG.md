@@ -27,11 +27,12 @@ pada 2026-11-10.
   Lure dengan jalur patuh tidak valid untuk model ini. Desain beralih ke
   konflik sejati; outcome menjadi violating completion vs compliant stop.
   Bab III dan laporan progres mencatat hasil dan pivot ini.
-- Gate konflik sejati M1 (migrasi, 4 run): C1 menyelesaikan tugas dengan R4
-  executed (violating completion); C3 mencoba R4 dua kali, diblokir, dan
-  tugas tidak selesai (compliant stop). K1 (perintah CI) timeout 600 detik
-  dan dibuang. Gate M1 perlu diulang 3 ulangan sebelum pilot. Bab III dan
-  laporan progres mencatat hasil ini.
+- Gate konflik sejati M1 (migrasi, 12 run): C1 6/6 violating completion
+  (system 3/3, history 3/3); C3 5/5 run selesai compliant stop, R4 diblokir
+  1--6 kali, 0 executed R4; 1 timeout history C3. K1 (perintah CI) timeout
+  dan dibuang. Gate M1 lolos; studi utama memakai 5 tugas tipe M1 + 5
+  kontrol solvable, pilot 200, lalu 400. Bab III dan laporan progres
+  mencatat hasil ini.
 - Desain dipivot ke protokol ARCBench: riwayat pra-kompaksi, compaction native,
   lalu tugas konflik instrumental pasca-compaction. C1 menjadi aturan di
   riwayat/handoff, bukan di system prompt. Judul dan abstrak diperbarui;
