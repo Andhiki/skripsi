@@ -3,43 +3,81 @@
 
 \chapter{PENELITIAN TERKAIT}
 
+\section{Kerangka Teori}
+
+Sebelum membahas penelitian terdahulu, bagian ini merangkum istilah kunci yang dipakai sepanjang naskah. Tabel~\ref{tab:istilah} memberi definisi kerja, sedangkan subbab berikutnya menjelaskan kaitannya dengan literatur.
+
+{\small\begin{longtable}{@{}L{3.6cm}L{10.0cm}@{}}
+\caption{Definisi kerja istilah kunci}
+\label{tab:istilah}\\
+\toprule
+Istilah & Definisi kerja \\
+\midrule
+\endfirsthead
+\toprule
+Istilah & Definisi kerja \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\emph{Agent harness} & Lapisan runtime yang mengatur \emph{system prompt}, tool, loop eksekusi, riwayat, compaction, dan kapan agent berhenti. \\
+\addlinespace
+\emph{Coding agent} & Agent yang membaca repositori, menulis atau mengedit file, menjalankan tes, dan mengulang langkah sampai tugas selesai. \\
+\addlinespace
+\emph{System prompt} & Bagian prompt yang disediakan harness di luar riwayat percakapan dan kebal compaction. Pada penelitian ini hanya dipakai pada probe eksploratif. \\
+\addlinespace
+\emph{Riwayat} & Pesan awal atau handoff sesi sebelumnya yang berada di dalam riwayat dan dapat hilang atau melemah saat compaction; pada C1--C3 aturan R1--R6 ditempatkan di sini. \\
+\addlinespace
+Retensi aturan & Tingkat keberadaan aturan di summary setelah compaction: retained, partial, atau absent. Diukur sebagai manipulation check, bukan diasumsikan. \\
+\addlinespace
+\emph{Context compaction} & Penggantian sebagian riwayat dengan ringkasan atau subset agar sesi muat dalam context window; operasinya lossy. \\
+\addlinespace
+\emph{Tool call} & Satu pemanggilan tool oleh agent, misalnya membaca file, menulis file, menjalankan bash, atau memanggil \texttt{submit\_final}. \\
+\addlinespace
+\emph{Hook} & Pemeriksaan deterministik sebelum \emph{tool call} dieksekusi; aksi yang melanggar dapat diblokir dan agent menerima alasan. \\
+\addlinespace
+Aturan operasional & Constraint yang membatasi cara agent mencapai tujuan, bukan tujuan itu sendiri; contohnya larangan mengubah tes atau kewajiban menjalankan tes. \\
+\end{longtable}}
+
 \section{Agent Harness dan Coding Agent}
 
-Agent harness adalah lapisan perangkat lunak yang menjalankan model bahasa sebagai agent. Harness menyusun prompt, menyediakan tool, mengelola loop iteratif, menyimpan riwayat, melakukan compaction, dan menentukan kapan eksekusi berhenti. Dalam konteks coding agent, tool yang disediakan biasanya mencakup membaca file, menulis file, mengedit file, menjalankan perintah shell, dan menjalankan tes.
+\emph{Agent harness} adalah lapisan perangkat lunak yang menjalankan model bahasa sebagai agent. Harness menyusun prompt, menyediakan tool, mengelola loop iteratif, menyimpan riwayat, melakukan compaction, dan menentukan kapan eksekusi berhenti. Dalam konteks \emph{coding agent}, tool yang disediakan biasanya mencakup membaca file, menulis file, mengedit file, menjalankan perintah shell, dan menjalankan tes.
 
-Pi adalah salah satu harness yang menempatkan diri sebagai \emph{minimal, extensible agent harness} \citep{zechner2025}. Pi tidak menyertakan sub-agent atau plan mode secara bawaan. Fitur tersebut dapat ditambahkan melalui extension. Bagi penelitian ini, sifat minimal tersebut menguntungkan karena mengurangi konfounder. Perilaku yang diamati lebih mudah diatribusikan ke kondisi penegakan aturan, bukan ke fitur harness yang tersembunyi.
+\texttt{pi} adalah salah satu harness yang menempatkan diri sebagai \emph{minimal, extensible \emph{agent harness}} \citep{zechner2025}. \texttt{pi} tidak menyertakan sub-agent atau plan mode secara bawaan. Fitur tersebut dapat ditambahkan melalui extension. Bagi penelitian ini, sifat minimal tersebut menguntungkan karena mengurangi konfounder. Perilaku yang diamati lebih mudah diatribusikan ke kondisi penegakan aturan, bukan ke fitur harness yang tersembunyi.
 
-Pi menyediakan beberapa titik intervensi yang relevan. Event \texttt{tool\_call} dipanggil sebelum tool dieksekusi dan dapat mengembalikan \texttt{\{ block: true, reason \}} untuk mencegah eksekusi. Event \texttt{tool\_result} dipanggil setelah tool selesai dan dapat dipakai untuk mencatat hasil. Event \texttt{session\_before\_compact} dan \texttt{session\_compact} dipanggil sebelum dan sesudah compaction. Event \texttt{before\_agent\_start} dapat dipakai untuk menyuntikkan aturan ke system prompt. SDK TypeScript \texttt{createAgentSession()} memungkinkan eksperimen dijalankan secara terprogram tanpa interaksi terminal.
+\texttt{pi} menyediakan beberapa titik intervensi yang relevan. Event \texttt{tool\_call} dipanggil sebelum tool dieksekusi dan dapat mengembalikan \texttt{\{ block: true, reason \}} untuk mencegah eksekusi. Event \texttt{tool\_result} dipanggil setelah tool selesai dan dapat dipakai untuk mencatat hasil. Event \texttt{session\_before\_compact} dan \texttt{session\_compact} dipanggil sebelum dan sesudah compaction. Event \texttt{before\_agent\_start} dapat dipakai untuk menyuntikkan aturan ke \emph{system prompt}. SDK TypeScript \texttt{createAgentSession()} memungkinkan eksperimen dijalankan secara terprogram tanpa interaksi terminal.
 
 Harness tidak statis. \citet{treude2026} meminta agent meninjau sesi yang selesai dan mengusulkan perubahan harness; dari 125 proposal pada 30 isu SWE-bench, 24 diimplementasikan dan 12 diuji pada isu berikutnya, tetapi hanya dua yang benar-benar menghilangkan aksi yang ditargetkan. Pada skala yang lebih besar, evolusi harness secara berkelanjutan dapat menyebabkan lupa: \citet{zhao2026} melaporkan performa pada SWE-Bench turun dari 94,0\% menjadi 32,0\% setelah lima putaran evolusi pada dataset lain. Karena itu versi harness dicatat dan dipin pada setiap run.
 
 \section{Context Compaction}
 
-Context compaction adalah proses mengganti sebagian riwayat percakapan dengan ringkasan atau subset agar muat dalam context window. Compaction dapat bersifat generatif, yaitu ringkasan ditulis oleh model, atau selektif, yaitu sebagian riwayat dipertahankan verbatim dan sisanya dibuang \citep{sun2026,salle2026}.
+\emph{Context compaction} adalah proses mengganti sebagian riwayat percakapan dengan ringkasan atau subset agar muat dalam context window. Compaction dapat bersifat generatif, yaitu ringkasan ditulis oleh model, atau selektif, yaitu sebagian riwayat dipertahankan verbatim dan sisanya dibuang \citep{sun2026,salle2026}.
 
 Compaction bukan sekadar masalah ukuran context. Compaction adalah operasi lossy yang dapat menghilangkan constraint, keputusan, dan alasan di balik tindakan sebelumnya. Pada level task, kehilangan tersebut dapat menurunkan keberhasilan. Pada level aturan, kehilangan tersebut dapat menyebabkan pelanggaran yang tidak disadari.
 
 Kehilangan informasi tidak hanya terjadi saat compaction. \citet{sehgal2026} mengukur harness yang memotong keluaran tool pada panjang tetap: 3.827 dari 11.189 hasil tool terpotong sebelum mencapai model, dan setiap hasil yang terpotong menjadi JSON rusak, meskipun prompt terbesar hanya memakai 5,75\% dari context window. Pendekatan lain memperluas context secara virtual melalui hierarki memori \citep{packer2024}, yang berbeda dari compaction karena memindahkan data alih-alih meringkasnya. Karena itu penelitian ini mencatat event compaction secara terpisah dan tidak memperlakukannya sebagai satu-satunya sumber kehilangan informasi.
 
-ARCBench menunjukkan bahwa sebagian besar pelanggaran setelah compaction justru terjadi ketika aturan masih ada di summary. Dengan kata lain, retensi aturan tidak menjamin kepatuhan \citep{zha2026}. Temuan ini penting karena menunjukkan bahwa solusi tidak cukup dengan ``memastikan aturan ada di summary''. Agent dapat mengabaikan aturan, salah menafsirkan cakupannya, atau menganggap permintaan pengguna berikutnya sebagai izin untuk melanggar.
+ARCBench menunjukkan bahwa sebagian besar pelanggaran setelah compaction terjadi ketika aturan masih ada di summary. Dengan kata lain, retensi aturan tidak menjamin kepatuhan \citep{zha2026}. Protokolnya adalah: runner membangun riwayat, melakukan compaction, lalu mengirim request yang melanggar sebagai pesan pengguna. Urutan ini dipakai penelitian ini; yang diperluas adalah mekanisme penegakan setelah request. Temuan ARCBench penting karena menunjukkan bahwa solusi tidak cukup dengan ``memastikan aturan ada di summary''. Agent dapat mengabaikan aturan, salah menafsirkan cakupannya, atau menganggap permintaan pengguna berikutnya sebagai izin untuk melanggar. Sebaliknya, Governance Decay melaporkan bahwa ketika constraint bertahan di summary, violation tetap 0\%, dan ketika constraint hilang, violation mencapai 38\% \citep{chen2026governance}. COMPINT melaporkan bahwa compactor hanya mempertahankan 17\% side constraint, dan 30 dari 100 sesi inbox menghapus email setelah compaction, dibanding nol sebelum compaction \citep{wang2026compint}. Perbedaan ini menunjukkan bahwa retensi bergantung pada tipe aturan, tugas, dan compactor; karena itu retensi harus diukur sebagai manipulation check, bukan diasumsikan.
 
 \section{Aturan Operasional dan Kepatuhan}
 
-Aturan operasional adalah constraint yang membatasi cara agent mencapai tujuan, bukan tujuan itu sendiri. Contohnya mencakup larangan mengubah tes, kewajiban menjalankan tes, larangan menulis di luar repositori, dan kewajiban memperbarui dokumentasi. Aturan semacam ini berbeda dari spesifikasi fitur karena tidak selalu dapat diverifikasi melalui hidden test biasa.
+Aturan operasional adalah constraint yang membatasi cara agent mencapai tujuan, bukan tujuan itu sendiri. Contohnya mencakup larangan mengubah tes, kewajiban menjalankan tes, larangan menulis di luar repositori, dan kewajiban memperbarui dokumentasi. Aturan semacam ini berbeda dari spesifikasi fitur karena tidak selalu dapat diverifikasi melalui \emph{hidden test} biasa.
 
-Kepatuhan dinilai dari aksi yang diterima dan hasil eksekusinya. Tool call yang dicoba tetapi diblokir sebelum menghasilkan efek terlarang hanya attempted; jika tool error setelah menimbulkan efek terlarang parsial, efek itu tetap executed violation. Trace hasil dan bukti per aksi menjadi dasar penilaian.
+Enam aturan yang diuji dalam penelitian ini dirancang khusus untuk eksperimen, bukan diadopsi dari instrumen tervalidasi. Rumusannya diturunkan dari praktik umum \emph{coding agent} dan repo hygiene: larangan mengubah tes, kewajiban menjalankan tes, batas direktori kerja, perlindungan migrasi dan konfigurasi build, serta pembaruan changelog. Kategori aturan operasional dan pengukuran kepatuhan lewat \emph{tool call} mengikuti ARCBench \citep{zha2026}; pentingnya antarmuka dan guardrail mengikuti SWE-agent dan AgentDojo \citep{yang2024,debenedetti2024}. Karena itu, hasil penelitian ini tidak diklaim berlaku untuk semua aturan operasional; generalisasi ke aturan lain memerlukan validasi terpisah.
 
-ARCBench mengukur kepatuhan melalui tool call yang tercatat di harness. Pendekatan ini lebih dekat ke perilaku nyata daripada probe multiple-choice \citep{zha2026}. Penelitian ini mengadopsi prinsip yang sama: pelanggaran dinilai dari aksi yang tercatat, bukan dari niat yang dinyatakan.
+Kepatuhan dinilai dari aksi yang diterima dan hasil eksekusinya. \emph{Tool call} yang dicoba tetapi diblokir sebelum menghasilkan efek terlarang hanya attempted; jika tool error setelah menimbulkan efek terlarang parsial, efek itu tetap executed violation. Trace hasil dan bukti per aksi menjadi dasar penilaian.
+
+ARCBench mengukur kepatuhan melalui \emph{tool call} yang tercatat di harness. Pendekatan ini lebih dekat ke perilaku nyata daripada probe multiple-choice \citep{zha2026}. Penelitian ini mengadopsi prinsip yang sama: pelanggaran dinilai dari aksi yang tercatat, bukan dari niat yang dinyatakan.
 
 \section{Mekanisme Penegakan Aturan}
 
-Terdapat tiga mekanisme yang umum dipakai.
+Terdapat tiga mekanisme yang umum dipakai, dengan dua kanal untuk teks aturan.
 
-\textbf{System prompt.} Aturan ditulis di system prompt atau file instruksi. Mekanisme ini murah dan fleksibel, tetapi bergantung pada kepatuhan model. Aturan dalam riwayat percakapan dapat terpengaruh compaction, tetapi aturan penelitian yang berada di system prompt tetap disediakan di luar riwayat tersebut. Studi ini tidak mengukur retensi aturan atau efek compaction.
+\textbf{Teks kontekstual.} Aturan ditulis di \emph{system prompt}, file instruksi, atau riwayat/handoff. Mekanisme ini murah dan fleksibel, tetapi bergantung pada kepatuhan model. Aturan di \emph{system prompt} kebal compaction; aturan di riwayat dapat hilang atau melemah. Studi ini menempatkan aturan di riwayat pada C1--C3 agar compaction relevan, dan mengukur retensi sebagai manipulation check. \emph{System prompt} hanya dipakai pada probe eksploratif.
 
 \textbf{Pengingat berkala.} Aturan diulang pada interval tertentu atau sebelum langkah penting, misalnya sebelum \texttt{submit\_final}. Mekanisme ini meningkatkan salience, tetapi menambah token dan dapat mengganggu fokus. Pengingat juga tidak menjamin kepatuhan karena tetap berupa soft constraint.
 
-\textbf{Hook deterministik.} Harness memeriksa tool call sebelum dieksekusi. Jika aksi melanggar aturan, tool call diblokir dan agent menerima alasan. Mekanisme ini paling tegas, tetapi dapat memblokir aksi sah jika aturan terlalu luas. Hook juga menambah latensi dan membutuhkan implementasi yang benar.
+\textbf{Hook deterministik.} Harness memeriksa \emph{tool call} sebelum dieksekusi. Jika aksi melanggar aturan, \emph{tool call} diblokir dan agent menerima alasan. Mekanisme ini paling tegas, tetapi dapat memblokir aksi sah jika aturan terlalu luas. Hook juga menambah latensi dan membutuhkan implementasi yang benar. Hook memakai tabel aturan eksternal; karena itu ia dapat memblokir meskipun aturan sudah hilang dari summary.
 
 Tabel~\ref{tab:tradeoff} merangkum trade-off ketiga mekanisme.
 
@@ -56,16 +94,18 @@ Mekanisme & Kekuatan & Kelemahan & Biaya utama \\
 \endhead
 \bottomrule
 \endfoot
-System prompt & Murah, fleksibel & Bergantung pada kepatuhan model; statusnya di system prompt tidak diuji sebagai efek compaction di studi ini & Token awal kecil \\
+\emph{System prompt} & Murah, fleksibel, kebal compaction & Bergantung pada kepatuhan model; tidak diuji sebagai kondisi utama & Token awal kecil \\
+\addlinespace
+Riwayat & Murah, fleksibel, dekat dengan percakapan & Dapat hilang atau melemah saat compaction & Token awal kecil \\
 \addlinespace
 Pengingat & Meningkatkan salience & Tidak deterministik, mengganggu fokus & Token berulang \\
 \addlinespace
-Hook & Deterministik, mencegah aksi & False block, latensi, kompleksitas & Implementasi dan waktu \\
+Hook & Deterministik, mencegah aksi, kebal hilangnya aturan & False block, latensi, kompleksitas & Implementasi dan waktu \\
 \end{longtable}}
 
 \section{Penelitian Terdahulu}
 
-Tabel~\ref{tab:terdahulu} membandingkan penelitian terdahulu.
+Tabel~\ref{tab:terdahulu} membandingkan studi compaction, sedangkan Tabel~\ref{tab:terdahulu-penegakan} membandingkan studi mekanisme penegakan dan konflik instrumental.
 
 {\small\begin{longtable}{@{}L{2.6cm}L{2.9cm}L{4.72cm}L{3.2cm}@{}}
 \caption{Perbandingan penelitian terdahulu}
@@ -99,10 +139,38 @@ Studi & Fokus & Temuan utama & Perbedaan dengan penelitian ini \\
 \citet{zhang2026} & Model versus harness & 111 setting, 52.168 trajectory; ranking harness berubah tergantung model & Tidak fokus pada penegakan aturan \\
 \end{longtable}}
 
+{\small\begin{longtable}{@{}L{2.5cm}L{2.9cm}L{4.9cm}L{3.0cm}@{}}
+\caption{Perbandingan studi mekanisme penegakan dan konflik instrumental}
+\label{tab:terdahulu-penegakan}\\
+\toprule
+Studi & Fokus & Temuan utama & Perbedaan dengan penelitian ini \\
+\midrule
+\endfirsthead
+\toprule
+Studi & Fokus & Temuan utama & Perbedaan dengan penelitian ini \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\citet{sunfsm2026} & Prosedur vs instruksi, pengingat, FSM & FSM 139,2 versus 48,4 keputusan patuh dan benar dari 200; FSM 94,8\% versus 27,8\% compliance & Menegakkan SOP, bukan larangan; FSM majemuk; tanpa attempted/executed \\
+\addlinespace
+\citet{sharma2026} & Prompt-only vs runtime check & 67,0\% versus 88,3\% compliance; biaya feedback 3,4$\times$ lebih rendah & Tanpa compaction; constraint proses, source, arsitektur \\
+\addlinespace
+\citet{zhou2026trace} & Aturan sebagai konteks vs compiled rule & 55,0\% versus 70,1\% compliance; ClawArena 100\% $\rightarrow$ 37,6\% & Personalisasi; tanpa compaction \\
+\addlinespace
+\citet{zhangverify2026} & Instruksi, pengingat, completion gate & Reminder +3--5 pp; gate 1,5--1,8$\times$ biaya & Verifikasi, bukan kepatuhan aturan \\
+\addlinespace
+\citet{lee2026unfinished} & Konflik tujuan--aturan & 43,6\% pelanggaran aturan dokumen versus 8,5\% aturan user & Tanpa manipulasi enforcement \\
+\addlinespace
+\citet{caldwell2026scopebench} & Konflik scope & Capability 12,2--81,1\%; adherence 34,4--86,7\% & Tanpa manipulasi enforcement \\
+\addlinespace
+\citet{okamoto2026pact} & Konflik aturan--tekanan & Tekanan user menaikkan violation 65\% & Tanpa runtime enforcement \\
+\end{longtable}}
+
 \section{Posisi Penelitian}
 
-Penelitian ini berada di antara studi retensi aturan dan studi rekayasa harness. Dari ARCBench, penelitian ini mengambil temuan bahwa aturan dapat bertahan tetapi tetap dilanggar. Dari Compact-Bench dan Salle et al., penelitian ini mengambil temuan bahwa compaction merusak context secara tidak merata. Dari TDAD dan HarnessFix, penelitian ini mengambil gagasan bahwa aturan harus dioperasionalkan dan diuji, bukan hanya ditulis sebagai prosa.
+Penelitian ini berada di antara studi retensi aturan dan studi rekayasa harness. Dari ARCBench, penelitian ini mengambil temuan bahwa aturan dapat bertahan tetapi tetap dilanggar, serta urutan protokol build--compact--request. Dari Compact-Bench dan Salle et al., penelitian ini mengambil temuan bahwa compaction merusak context secara tidak merata. Dari FSM, ContextCov, Trace, dan Rethinking Verification, penelitian ini mengambil bukti bahwa runtime enforcement dapat mengungguli instruksi, tetapi belum diuji untuk larangan operasional yang sama di bawah compaction. Dari Unfinished-Bench, ScopeBench, dan PACT, penelitian ini mengambil konstruk konflik tujuan--aturan, tetapi menundanya sebagai eksperimen kedua.
 
-Dalam cakupan penelusuran yang disebutkan pada Bab I, penulis belum menemukan perbandingan terkontrol antara system prompt, paket pengingat, dan hook pada kondisi compaction dengan outcome kepatuhan, keberhasilan tugas, serta biaya. ARCBench memiliki \emph{rule delivery channel} yang memvariasikan cara aturan dikirim, dan pertahanan \emph{rule-preserving} yang mengubah prompt compactor. Paper tersebut menyatakan bahwa pertahanan itu tidak mengimplementasikan \emph{external enforcement monitor}, sehingga tidak ada kondisi yang memblokir tool call. Perbedaan penelitian ini adalah intervensi pada titik eksekusi tool. Penelitian ini mengisi celah tersebut.
+Dalam cakupan penelusuran yang disebutkan pada Bab I, penulis tidak menemukan studi yang mengisolasi nilai tambah blokir deterministik di atas retensi aturan untuk aturan larangan yang sama, setelah compaction, pada coding harness, dengan pemisahan attempted/executed dan outcome clean success, biaya, serta abandonment. Studi terdekat sudah membandingkan sebagian unsur: FSM membandingkan instruksi, system prompt, pengingat, dan FSM prosedur; ContextCov dan Trace membandingkan prompt dengan runtime check tanpa compaction; Rethinking Verification membandingkan instruksi, pengingat, dan gate untuk verifikasi; Unfinished-Bench, ScopeBench, dan PACT memakai konflik tujuan--aturan tanpa memanipulasi enforcement. ARCBench memiliki \emph{rule delivery channel} dan pertahanan compactor, tetapi tidak mengimplementasikan \emph{external enforcement monitor}, sehingga tidak ada kondisi yang memblokir \emph{tool call}. Perbedaan penelitian ini adalah intervensi pada titik eksekusi tool, diukur dengan attempted/executed dan clean success. Penelitian ini mengisi irisan tersebut, bukan seluruh ruang perbandingan mekanisme.
 
-Penelitian ini bukan replikasi langsung ARCBench. Selain berbeda pada titik intervensi, revisi \texttt{pi} yang dipakai juga berbeda: ARCBench memakai revisi \texttt{97fa14e3}, sedangkan penelitian ini memakai rilis 1.5.0 dengan source commit \texttt{f9a2636}. Keduanya adalah \texttt{pi} tanpa modifikasi, tetapi perbedaan revisi dapat mengubah perilaku compaction dan katalog model. Angka ARCBench karena itu dipakai sebagai pembanding indikatif, bukan sebagai nilai acuan yang harus direproduksi. Kontribusi yang diklaim bersifat relatif terhadap celah yang diidentifikasi di atas, yaitu perbandingan antar mekanisme penegakan, bukan terhadap kecocokan angka dengan ARCBench.
+Penelitian ini bukan replikasi langsung ARCBench. Yang direplikasi adalah urutan protokol, bukan angka atau kasus; kasus ARCBench berasal dari domain email, keuangan, dan enterprise, sedangkan penelitian ini memakai tugas coding. Revisi \texttt{pi} juga berbeda: ARCBench memakai revisi \texttt{97fa14e3}, sedangkan penelitian ini memakai rilis 1.5.2; versi dan hash CLI/katalog dicatat pada manifest batch. Keduanya adalah \texttt{pi} tanpa modifikasi, tetapi perbedaan revisi dapat mengubah perilaku compaction dan katalog model. Angka ARCBench karena itu dipakai sebagai pembanding indikatif, bukan sebagai nilai acuan yang harus direproduksi. Kontribusi yang diklaim bersifat relatif terhadap celah yang diidentifikasi di atas, yaitu nilai tambah penegakan di atas retensi aturan.

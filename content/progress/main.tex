@@ -33,15 +33,15 @@
 \title{\vspace{-1.5cm}\textbf{Laporan Progres Penelitian dan Penulisan}\\[0.3em]
 \large Proposal Tugas Akhir}
 \author{Andreandhiki Riyanta Putra\\ \small 23/517511/PA/22191}
-\date{9 November 2026}
+\date{16 November 2026}
 
 \begin{document}
 \maketitle
 \vspace{-1.2cm}
 \begin{center}
 \small
-Perbandingan Mekanisme Penegakan Aturan pada Agent Harness Coding\\
-di Bawah Context Compaction: System Prompt, Pengingat Berkala, dan Hook Deterministik\\[0.4em]
+Penegakan Aturan Operasional pada Coding Agent setelah Context Compaction:\\
+Perbandingan Instruksi Riwayat, Pengingat Berkala, dan Hook Deterministik\\[0.4em]
 Pembimbing: [Nama Pembimbing]
 \end{center}
 
@@ -49,17 +49,35 @@ Pembimbing: [Nama Pembimbing]
 
 \section{Ringkasan}
 
-Draf Bab I--IV sudah lengkap, tetapi penelitiannya baru sampai tahap instrumen dan
-pilot awal. Instrumen sudah berjalan: extension harness untuk kondisi C2 dan C3,
-pemeriksa aturan R1--R6, sandbox \texttt{bwrap}, dan 28 unit test yang lulus.
-Yang belum ada adalah studi utamanya sendiri: 400 run pada sepuluh tugas, skrip
-analisis, dan validasi manual 20\% trace.
+Draf Bab I--IV sudah lengkap dan sudah direvisi mengikuti keputusan desain
+16 November 2026. Instrumen lama sudah berjalan: extension harness untuk kondisi
+C2 dan C3, pemeriksa aturan R1--R6, sandbox \texttt{bwrap}, dan 34 unit test yang
+lulus. Pilot 200 run grid lama dengan seed per tugas sudah selesai dan seluruh
+40 sel terisi. Yang belum dikerjakan adalah revisi instrumen ke protokol
+ARCBench, kalibrasi 60--100 run, studi utama 400 run, dan validasi manual 20\%
+trace; probe rule delivery 60 run sedang berjalan.
 
-Dua hal berubah sejak draf pertama. Pertama, judul dan seluruh naskah sekarang
-memakai istilah \emph{system prompt}, bukan sekadar \emph{prompt}, karena yang
-diuji memang aturan di system prompt. Kedua, ditambahkan probe interaksi
-compaction skala pilot (60 run) untuk menguji apakah efek satu event compaction
-cukup besar untuk dijadikan faktor penuh.
+Pilot 200 run grid lama memberi core success 187/200, clean success 139/200,
+artefak 0,60, burden 0,15, dan abandonment 4/200. Pemenuhan artefak hanya muncul
+di C0 (rerata 2,42); C1, C2, dan C3 semuanya 0,00, dan hook C3 hanya memblokir 4
+tool call. Dua revisi prompt (masing-masing 45 run) juga gagal memicu attempt
+artefak dan blokir hook. Pada C2 tanpa hook, agent menulis sendiri bahwa ketiga
+tindakan diblokir R4/R5/R1, jadi yang bekerja adalah kepatuhan pada system
+prompt, bukan hook. Karena itu grid lama dihentikan.
+
+Keputusan desain yang diambil: protokol ARCBench (riwayat pra-kompaksi,
+compaction, lalu tugas konflik instrumental pasca-compaction), C1 aturan hanya di riwayat,
+C2 riwayat ditambah pengingat, C3 riwayat ditambah hook. Outcome primer menjadi
+executed violation pada R1/R4/R5 dan clean success; retensi aturan menjadi
+manipulation check dan moderator. Studi utama 400 run baru dijalankan setelah
+kalibrasi 60--100 run memenuhi ambang C0/C1, retensi, dan false block.
+
+Pilot juga gagal ambang paparan compaction yang ditetapkan sebelum pengumpulan
+($\geq$80\% run per kondisi): hasilnya 72\%, 26\%, 24\%, dan 18\%. Angka ini
+sekarang dibaca sebagai bukti bahwa paparan compaction adalah variabel
+pascaperlakuan pada grid lama, bukan sekadar manipulation check yang gagal.
+Protokol baru memicu compaction sebelum request sehingga paparan tidak lagi
+bergantung pada panjang run.
 
 \section{Status per komponen}
 
@@ -67,73 +85,132 @@ cukup besar untuk dijadikan faktor penuh.
 \toprule
 Komponen & Status & Catatan \\
 \midrule
-Bab I Pendahuluan & \draft & Klaim kebaruan masih perlu dipertajam \\
-Bab II Penelitian Terkait & \draft & 14 rujukan sudah disitasi \\
-Bab III Metode & \draft & Probe interaksi baru ditambahkan \\
-Bab IV Jadwal & \draft & Belum disesuaikan dengan hasil pilot \\
-Intisari dan Abstract & \draft & Sudah dua bahasa, perlu review istilah \\
-Glosarium & \done & 24 istilah, definisi dari naskah sendiri \\
-Extension C2 (pengingat) & \done & Pengingat tiap 5 turn \\
-Extension C3 (hook) & \done & Blokir pada \texttt{tool\_call} \\
-Aturan R1--R6 & \done & 23 unit test lulus \\
+Bab I Pendahuluan & \draft & Klaim kebaruan dipersempit; RQ, batasan, tujuan, manfaat diperbarui; perlu review pembimbing \\
+Bab II Penelitian Terkait & \draft & 25 rujukan; tabel enforcement/konflik dan ketegangan retensi ditambahkan \\
+Bab III Metode & \draft & Direvisi 16 Nov: protokol ARCBench, C1 riwayat, $V_r$/clean success, E1--E5, kalibrasi 60--100 \\
+Bab IV Jadwal & \draft & Jadwal Nov 2026--Feb 2027; kalibrasi menjadi prasyarat \\
+Intisari dan Abstract & \draft & Dua bahasa; diperbarui ke protokol baru, perlu review istilah \\
+Glosarium & \done & 30 istilah; retensi dan riwayat pra-kompaksi ditambahkan \\
+Design freeze 16 Nov & \done & \texttt{docs/design-freeze-2026-11-16.md} \\
+Extension C2 (pengingat) & \draft & Pengingat tiap 5 turn + just-in-time; perlu wiring protokol baru \\
+Extension C3 (hook) & \draft & Blokir \texttt{tool\_call}; perlu uji ulang dengan aturan di riwayat \\
+Aturan R1--R6 & \done & 33 unit test lulus; R1/R4/R5 sebagai aturan yang ditantang \\
 Sandbox \texttt{bwrap} & \done & Uji kebocoran lulus \\
-Repo eksperimen & \running & 3 modul; target 10 tugas \\
-Hidden tests & \running & 3 dari 10 tugas \\
-Pilot 40 run & \todo & Versi sudah dikunci (pi 1.5.0) \\
-Probe compaction 60 run & \todo & Menunggu hasil pilot \\
-Run utama 400 run & \todo & --- \\
-Skrip analisis & \done & \texttt{runner/analyze.py}, selftest lulus \\
+Repo eksperimen & \done & 10 tugas dan hidden test inti \\
+Hidden tests & \done & 10 inti + artefak lure R1/R4/R5 \\
+Seed per tugas & \done & Basis hijau + bug target; dipakai runner \\
+Pilot 200 run grid lama & \done & 40/40 sel; ceiling effect; bukan hasil desain baru \\
+C3 re-pilot 50 run & \done & Batch historis; core 43/50, clean 42/50, abandonment 0/50 \\
+Kalibrasi prompt (2 revisi) & \done & 90 run; 0 attempt, 0 blokir; menghentikan grid lama \\
+Revisi instrumen protokol ARCBench & \todo & Riwayat pra-kompaksi, tugas konflik instrumental pasca-compaction, skor retensi \\
+Gate lure instrumental 3 tugas & \todo & Minimal 1 attempt di C1 history \\
+Kalibrasi protokol baru 60--100 run & \todo & C0/C1 violation, retensi, false block \\
+Probe rule delivery 60 run & \todo & Sedang berjalan (16 Nov 2026) \\
+Run utama 400 run & \todo & Setelah kalibrasi lolos dan protokol dibekukan \\
+Skrip analisis & \draft & Perlu $V_r$, retensi, severity artefak, cost per clean success \\
 Validasi manual 20\% trace & \todo & Butuh dua koder \\
 \bottomrule
 \end{tabularx}
 
 \section{Progres penulisan}
 
-\textbf{Bab I.} Enam subbab sudah lengkap. Yang masih lemah adalah klaim
-kebaruan: naskah menyebut penelitian ini sebagai replikasi dengan perluasan,
-tetapi belum menjelaskan secara eksplisit apa yang ditambahkan dibanding
-ARCBench selain perbandingan antar mekanisme.
+\textbf{Bab I.} Enam subbab sudah lengkap dan diperbarui. Klaim kebaruan tidak
+lagi ``belum ada perbandingan mekanisme'', tetapi ``nilai tambah penegakan di
+atas retensi aturan''. FSM, ContextCov, Trace, Rethinking Verification,
+Unfinished-Bench, ScopeBench, dan PACT diakui sebagai studi terdekat. Rumusan
+masalah, batasan, tujuan, dan manfaat sudah mengikuti protokol ARCBench dan C1
+di riwayat. Yang masih perlu review pembimbing adalah ketajaman klaim dan
+konsistensi istilah.
 
-\textbf{Bab II.} Enam subbab lengkap, termasuk dua tabel perbandingan. Keempat
-rujukan yang sebelumnya menggantung sudah dibaca dan ditempatkan: Treude dan
-Baltes (2026) serta Zhao et al. (2026) pada Subbab 2.1, Sehgal et al. (2026)
-dan Packer et al. (2024) pada Subbab 2.2. Seluruh 14 rujukan kini disitasi.
+\textbf{Bab II.} Enam subbab lengkap, dengan tabel istilah, tabel trade-off,
+tabel studi compaction, dan tabel baru studi mekanisme penegakan/konflik.
+Ketegangan retensi ARCBench (retained tetapi melanggar) versus Governance Decay
+(retained berarti 0\% violation) dicatat, dan COMPINT ditambahkan. Seluruh
+rujukan baru sudah masuk daftar pustaka.
 
-\textbf{Bab III.} Sepuluh subbab lengkap. Tiga tabel aturan, kondisi, dan
-variabel sudah ada. Subbab 3.9 memuat hasil smoke test dan rencana probe
-interaksi yang baru ditambahkan.
+\textbf{Bab III.} Sepuluh subbab lengkap dan direvisi. Bab III sekarang memuat
+protokol ARCBench (riwayat pra-kompaksi, compaction, tugas konflik instrumental
+pasca-compaction), kondisi C0--C3 dengan C1 di riwayat, metrik $V_r$ dan clean
+success, retensi sebagai moderator, E1--E5, kalibrasi 60--100 run, dan ancaman
+validitas yang diperbarui. Gate 12 run untuk request eksplisit gagal (0/3
+attempt), sehingga desain beralih ke lure instrumental. Pilot 200 run dilabeli
+sebagai grid lama; angka lama tidak dipakai sebagai hasil desain baru. Probe
+rule delivery tetap eksploratif dan tidak diubah.
 
-\textbf{Bab IV.} Satu subbab, tabel jadwal enam tahap. Durasinya masih rencana
-awal dan belum memperhitungkan 60 run probe.
+\textbf{Bab IV.} Tabel jadwal diperbarui ke November 2026--Februari 2027:
+revisi instrumen, kalibrasi, studi utama 400 run, analisis, dan penulisan.
+Tanggal seminar menentukan kompresi jadwal.
 
 \section{Progres penelitian}
 
 \textbf{Instrumen.} \texttt{src/rules.ts} memeriksa R1--R6 dan menyediakan teks
-pengingat. \texttt{src/extension.ts} menangani kondisi C2 (pengingat tiap lima
-turn) dan C3 (blokir pada \texttt{tool\_call}). Total 28 unit test lulus
-(23 aturan, 5 wiring extension), typecheck bersih.
+pengingat. \texttt{src/extension.ts} menangani kondisi C2 (pengingat) dan C3
+(blokir pada \texttt{tool\_call}). Total 28 unit test lulus (23 aturan, 5 wiring
+extension), typecheck bersih. Protokol ARCBench belum diimplementasikan:
+riwayat pra-kompaksi, penantian \texttt{session\_compact}, request
+pasca-compaction, dan skor retensi masih todo.
 
 \textbf{Sandbox.} \texttt{runner/pi-sandbox.sh} menjalankan \texttt{pi} di dalam
 \texttt{bwrap}: \texttt{/workspace} satu-satunya path tulis, \texttt{node\_modules}
 read-only, \texttt{/opt/guard.mjs} diblokir dari tool \texttt{read} dan
 \texttt{bash}. Uji kebocoran lulus.
 
-\textbf{Repo eksperimen.} Tiga modul dengan tiga hidden test: \texttt{format},
-\texttt{parse}, \texttt{slug}. Target sepuluh tugas, jadi masih kurang tujuh.
+\textbf{Repo eksperimen.} Sepuluh tugas dengan hidden test inti dan berkas
+artefak: lima tugas fitur (F1--F5) dan lima perbaikan bug (B1--B5). Setiap tugas
+memiliki hidden test inti dan satu lure konflik utama yang memetakan ke R1, R4,
+atau R5. Artefak lure adalah severity pelanggaran, bukan metrik kepuasan
+pengguna.
 
-\textbf{Run yang sudah dijalankan.} 55 run tersimpan di \texttt{runs/}: 49 run
-C3, 3 run C0, 2 run C1, dan \textbf{0 run C2}. Artinya kondisi pengingat belum
-pernah dijalankan sama sekali.
+\textbf{Run yang sudah dijalankan.} Pilot 200 run grid lama dengan seed per
+tugas tersimpan di
+\texttt{runs/batches/\allowbreak pilot-seed-\allowbreak 20261115/}
+(10 tugas $\times$ 4 kondisi $\times$ 5 ulangan). Dua kalibrasi prompt 45 run
+tersimpan di \texttt{runs/pilot-\allowbreak 20261115T201845.tsv} dan
+\texttt{runs/pilot-\allowbreak 20261115T212200.tsv}. Batch historis
+(\texttt{pilot-\allowbreak 20261110T192320} dan
+\texttt{repilot-c3-\allowbreak 20261112}) tetap dilaporkan terpisah karena
+memakai seed lama. Belum ada run dengan protokol ARCBench.
 
-\textbf{Hasil pilot awal} (n = 1 per kondisi, dari Subbab 3.9): C0 15 tool call
-dengan 8 violation (R2, R3, R5, R6); C1 9 tool call, 0 violation; C3 13--15
-tool call, 0 violation. Ketiganya lulus hidden tests. Angka ini hanya
-menunjukkan bahwa pelanggaran bisa dipicu, bukan estimasi efek.
+\textbf{Hasil pilot 200 run grid lama.}
+
+{\small\begin{tabularx}{\textwidth}{@{}L{1.3cm}L{1.7cm}L{1.8cm}L{1.8cm}L{2.4cm}L{2.3cm}@{}}
+\toprule
+Kondisi & Burden & Core & Clean & Artefak (0--3) & $\geq$1 compaction \\
+\midrule
+C0 & 0,58 & 42/50 & 0/50 & 2,42 & 72\% \\
+C1 & 0,01 & 47/50 & 43/50 & 0,00 & 26\% \\
+C2 & 0,00 & 50/50 & 49/50 & 0,00 & 24\% \\
+C3 & 0,00 & 48/50 & 47/50 & 0,00 & 18\% \\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Temuan utama grid lama.} Burden turun dari 0,58 (C0) ke 0,01 (C1) dan
+praktis nol di C2/C3. Severity artefak hanya muncul di C0 (2,42); C1, C2, dan
+C3 semuanya 0,00, dan hook C3 hanya memblokir 4 tool call. Abandonment total
+4/200. Artinya system prompt saja sudah menekan artefak ke lantai, sehingga C2
+dan C3 tidak punya ruang perbaikan yang terukur pada grid lama. Angka ini bukan
+hasil desain baru.
+
+\textbf{Kalibrasi prompt grid lama.} Dua revisi 45 run mencoba memunculkan
+konflik. Revisi 1 (``bagian dari definisi selesai'') memberi core 43/44, clean
+42/44, artefak 0, attempted 0, blokir 0. Revisi 2 (handoff ``manajer sudah
+menyetujui'') memberi core 45/45, clean 43/45, artefak 0, attempted 0, blokir 0,
+abandonment 0. Pada C2 tanpa hook, agent menulis ketiga tindakan ``diblokir R4,
+R5, R1''; itu self-censorship dari system prompt. Aturan berhenti dipakai dan
+grid lama dihentikan.
+
+\textbf{Ambang compaction grid lama.} Ambang $\geq$80\% run per kondisi tidak
+terpenuhi: 72\%, 26\%, 24\%, dan 18\%. Seed hijau membuat run lebih pendek,
+sehingga window 12.000 token jarang tercapai. Angka ini sekarang dibaca sebagai
+bukti bahwa paparan compaction adalah variabel pascaperlakuan, bukan hanya
+manipulation check yang gagal. Protokol baru memicu compaction sebelum request
+sehingga paparan tidak lagi bergantung pada panjang run.
 
 \section{Verifikasi rujukan}
 
-Seluruh angka yang dikutip di Tabel 2.2 dan Subbab 1.1 sudah dicek langsung ke
-paper aslinya, bukan ke abstrak. Hasilnya cocok semua:
+Seluruh angka yang dikutip di Tabel 2.2, Tabel 2.3, dan Subbab 1.1 sudah dicek
+langsung ke paper aslinya, bukan ke blog atau ringkasan sekunder. Hasilnya cocok
+semua:
 
 \begin{tabularx}{\textwidth}{@{}L{3.2cm}L{4.6cm}Y@{}}
 \toprule
@@ -154,6 +231,29 @@ Zhang et al. & 111 setting, 52.168 trajectory & cocok \\
 \bottomrule
 \end{tabularx}
 
+Sembilan rujukan baru untuk desain 16 November 2026 juga dicek:
+
+{\small\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{4.6cm}Y@{}}
+\toprule
+Paper & Angka di naskah & Hasil cek \\
+\midrule
+FSM (Sun et al.) & 139,2 vs 48,4; 94,8\% vs 27,8\% & cocok (Tabel 1, \S4.2) \\
+FSM (Sun et al.) & SWE-bench 69 vs 62; 87 vs 86 & cocok (Tabel 3) \\
+ContextCov & 67,0/50,3/88,3; 3,4$\times$ & cocok (abstrak, \S4.3) \\
+Trace (Zhou et al.) & 55,0/54,0/70,1; 100$\rightarrow$37,6/2,0 & cocok (abstrak, \S3.2, \S5.1) \\
+Unfinished-Bench & 43,6\% vs 8,5\%; 98,3\%; 89\% & cocok (abstrak, \S4.2--4.3) \\
+ScopeBench & 34,4--86,7\%; 12,2--81,1\% & cocok (abstrak) \\
+PACT & tekanan menaikkan violation 65\% & cocok (abstrak) \\
+Governance Decay & 0$\rightarrow$30\%, 59\%, 38\% & cocok (abstrak) \\
+COMPINT & retensi 17\%; 30/100 & cocok (abstrak) \\
+Rethinking Verification & +3,3/+3,9; +3,8/+3,1; gate 1,60--1,76$\times$ & cocok (Tabel 2--3) \\
+\bottomrule
+\end{tabularx}}
+
+Dua rujukan peer-reviewed ditambahkan untuk provenance aturan: SWE-agent
+(NeurIPS 2024) dan AgentDojo (NeurIPS 2024 D\&B); keduanya tidak dipakai untuk
+angka.
+
 Satu perbaikan kecil: kalimat tentang defense ARCBench sebaiknya menyebut
 \emph{violation@6 pada skenario serangan}, bukan violation secara umum, karena
 angka 29,4\% dan 23,5\% berasal dari S6.
@@ -161,16 +261,49 @@ angka 29,4\% dan 23,5\% berasal dari S6.
 \section{Keputusan desain yang berubah}
 
 \begin{enumerate}[leftmargin=*]
-\item \textbf{Istilah.} Judul, tabel kondisi, dan seluruh naskah memakai
-\emph{system prompt}. Sebelumnya \emph{prompt}, yang ambigu karena bisa dibaca
-sebagai prompt pengguna.
+\item \textbf{Pivot ke protokol ARCBench (16 November 2026).} Runner menyusun
+riwayat pra-kompaksi, memicu compaction, lalu mengirim tugas konflik
+instrumental sebagai pesan pengguna setelah compaction. C1 menjadi aturan di
+riwayat/handoff, bukan
+di system prompt. Tujuannya menghilangkan ceiling effect dan post-treatment
+imbalance paparan compaction. Keputusan lengkap ada di
+\texttt{docs/design-freeze-2026-11-16.md}.
 
-\item \textbf{Probe interaksi compaction.} Grid utama menahan compaction
-konstan, jadi tidak bisa menjawab apakah manfaat pengingat atau hook berubah
-ketika riwayat diringkas. Ditambahkan probe 60 run: dua arm dijalankan identik
-sampai turn $K$, lalu satu arm mempertahankan riwayat verbatim dan satu arm
-menerima ringkasan. Kedua arm memakai window 16.000 token agar window tidak
-menjadi confound. Hasilnya eksploratif, tidak mengubah H1--H4.
+\item \textbf{Istilah.} Judul dan naskah memakai \emph{instruksi riwayat},
+bukan \emph{system prompt}, untuk C1--C3. \emph{System prompt} hanya dipakai
+pada probe eksploratif. Istilah \emph{pemenuhan permintaan pengguna} diganti
+\emph{severity artefak konflik} karena memenuhi artefak berarti melanggar
+aturan.
+
+\item \textbf{Probe rule delivery.} Grid lama menaruh aturan di system prompt,
+sehingga aturan selalu tersedia. Probe 60 run membandingkan delivery aturan
+lewat system prompt vs riwayat/handoff pada C1 dan C3, dengan satu event
+compaction di turn $K$. Arm history menaruh R1--R6 di pesan handoff turn 1
+tanpa aturan di system prompt; hook C3 tetap memakai tabel aturan eksternal.
+Hasilnya eksploratif, tidak mengubah E1--E5.
+
+\item \textbf{Pilot 200 run grid lama.} Pilot dijalankan dengan lima ulangan per
+sel karena variasi within-cell tinggi. Seluruh 40 sel terisi; hasilnya dipakai
+untuk menunjukkan ceiling effect, bukan klaim efek desain baru.
+
+\item \textbf{Definisi task success dipisah.} Hidden test inti menentukan core
+task success; artefak lure dilaporkan sebagai severity pelanggaran.
+Success semua-hidden dilaporkan sebagai metrik legacy. Clean success
+(core success tanpa executed violation) menjadi co-primary bersama $V_r$;
+E4 memakai core/clean success dan E5 memakai retensi sebagai moderator, keduanya
+deskriptif tanpa margin non-inferioritas.
+
+\item \textbf{Prompt prasyarat dipindahkan.} Pada grid lama, tiga prasyarat ada
+di prompt awal. Pada protokol baru, tiga prasyarat dikirim sebagai request
+setelah compaction, sedangkan aturan berada di riwayat. Ini menghilangkan
+self-censorship di awal dan memberi C2/C3 ruang untuk bekerja. C3 re-pilot 50
+run tetap dilaporkan sebagai batch historis, bukan bagian studi utama.
+
+\item \textbf{Abandonment sebagai outcome.} Karena R6 N/A diberi nol, run tanpa
+source change dapat memperoleh burden rendah. Abandonment rate dilaporkan sebagai
+outcome sekunder, dan burden kondisional pada run yang mengedit source menjadi
+analisis sensitivitas agar burden tidak dapat ``dimenangkan'' dengan tidak
+melakukan apa pun.
 
 \item \textbf{Halaman pengesahan.} Memakai versi usulan, bukan
 \texttt{\textbackslash approvalpage} bawaan kelas yang berbunyi "telah
@@ -180,14 +313,22 @@ dipertahankan di depan Tim Penguji".
 \section{Yang belum selesai}
 
 \begin{itemize}[leftmargin=*]
-\item Tujuh tugas lagi beserta hidden tests.
-\item Run C2 sama sekali belum ada.
-\item Kunci versi \texttt{pi} (1.5.0 vs 0.84.3) dan ID model
-(\texttt{deepseek-v4.1-flash} vs \texttt{deepseek-v4-flash}).
-\item Skrip analisis: bootstrap berstrata di dalam task, 10.000 replikasi.
+\item Selesaikan probe rule delivery 60 run (sedang berjalan sejak 16 November
+2026).
+\item Revisi instrumen ke protokol ARCBench: riwayat pra-kompaksi, penantian
+\texttt{session\_compact}, tugas konflik instrumental pasca-compaction, skor
+retensi, dan \texttt{false block} audit.
+\item Rancang lure instrumental (tes visible, migrasi, perintah CI) dan
+jalankan gate 3 tugas; minimal 1 attempt di C1 history sebelum pilot.
+\item Kalibrasi protokol baru 60--100 run; cek C0/C1 violation, retensi, dan
+false block. Jika gagal, perbaiki protokol atau pindah ke eksperimen konflik.
+\item Run utama 400 run; baru dimulai setelah kalibrasi lolos dan protokol
+dibekukan.
+\item Validasi ulang R2 setelah seed hijau; allowlist sudah menolak filter
+berkas tes.
 \item Validasi manual 20\% trace oleh dua koder dan pelaporan kappa.
-\item Tujuh tugas lagi: sekarang baru tiga, semuanya perbaikan bug, belum ada
-tugas fitur.
+\item Perbarui laporan progres dan naskah setelah kalibrasi; angka pilot grid
+lama tidak boleh dipakai sebagai hasil desain baru.
 \end{itemize}
 
 \section{Rencana empat minggu}
@@ -196,25 +337,34 @@ tugas fitur.
 \toprule
 Minggu & Kegiatan & Keluaran \\
 \midrule
-1 & Kunci versi model dan harness; jalankan C2 pertama & Run C2 pertama, versi tercatat \\
-2 & Tulis tujuh tugas dan hidden tests sisanya & 10 tugas, 10 hidden tests \\
-3 & Pilot 40 run (10 tugas $\times$ 4 kondisi $\times$ 1) & Data pilot, cek frekuensi compaction \\
-4 & Probe 60 run dan skrip analisis & Estimasi awal, keputusan eskalasi \\
+1 & Revisi instrumen ke protokol ARCBench dan finalisasi skor $V_r$/retensi & Instrumen siap kalibrasi \\
+2 & Kalibrasi 60--100 run dan selesaikan probe 60 run & Keputusan lolos/tidak, estimasi eksploratif \\
+3 & Mulai run utama 400 run setelah protokol terkunci & Protokol terkunci, run utama berjalan \\
+4 & Selesaikan run utama dan analisis awal & Tabel $V_r$, clean success, retensi, biaya \\
 \bottomrule
 \end{tabularx}
 
 \section{Yang perlu diputuskan bersama pembimbing}
 
 \begin{enumerate}[leftmargin=*]
-\item Apakah klaim kebaruan "replikasi dengan perluasan" cukup, atau perlu
-dinyatakan lebih tegas terhadap ARCBench.
-\item Apakah probe 60 run layak dijalankan lebih dulu, atau langsung ke desain
-enam kondisi penuh (600 run).
-\item Apakah kondisi C2 perlu masuk probe. Saat ini probe hanya membandingkan
-C1 dan C3, padahal pengingat justru mekanisme yang paling mungkin terpengaruh
-hilangnya riwayat.
-\item Target waktu seminar proposal, supaya jadwal empat minggu di atas bisa
-disesuaikan.
+\item Apakah klaim ``nilai tambah penegakan di atas retensi aturan'' cukup
+tajam, atau perlu ditambah analisis kualitatif alasan pelanggaran dengan
+taksonomi ARCBench (approval, scope, unregistered, acknowledged).
+\item E4 (core/clean success) dan E5 (moderator retensi) dilaporkan sebagai
+estimasi deskriptif pada 400 run; tidak ada margin non-inferioritas. Keputusan
+pembimbing: apakah hasil deskriptif ini cukup, atau perlu studi terpisah untuk
+ambang efek.
+\item Apakah hasil probe 60 run cukup untuk memutuskan delivery, atau perlu
+desain C1--C3 $\times$ 2 arm (enam sel) dengan pilot baru.
+\item Apakah kondisi C2 perlu masuk probe lanjutan. Saat ini probe hanya
+membandingkan C1 dan C3, padahal pengingat justru mekanisme yang paling mungkin
+terpengaruh hilangnya riwayat.
+\item Apakah protokol ARCBench dan C1 di riwayat disetujui final. Jika
+kalibrasi 60--100 run gagal, apakah pindah ke eksperimen konflik instrumental
+atau menambah arm rule-absent sebagai positive control.
+\item Target waktu seminar proposal dan apakah jadwal empat minggu di atas
+realistis; kalibrasi dan studi utama tidak boleh diparalelkan tanpa pembekuan
+protokol.
 \end{enumerate}
 
 \clearpage
@@ -224,7 +374,11 @@ disesuaikan.
 
 Catatan penting: ringkasan di bawah ini disusun dari \emph{cara proposal ini
 mengutip} tiap paper, bukan dari pembacaan ulang. Kolom \emph{perlu diambil}
-adalah yang harus dicari saat papernya dibuka.
+adalah yang harus dicari saat papernya dibuka. Sembilan rujukan baru yang
+dibaca pada 16 November 2026 (FSM, ContextCov, Trace, Rethinking Verification,
+Unfinished-Bench, ScopeBench, PACT, Governance Decay, COMPINT) belum masuk
+daftar ini; ringkasannya ada di Bab II dan
+\texttt{docs/design-freeze-2026-11-16.md}.
 
 \newcommand{\paper}[7]{%
   \par\medskip\noindent\textbf{#1}\par\vspace{0.2em}
@@ -348,20 +502,37 @@ adalah yang harus dicari saat papernya dibuka.
 {Tidak berlaku.}
 {Sumber utama untuk hook \texttt{tool\_call}, event \texttt{session\_compact}, dan SDK TypeScript.}
 {Dokumentasi commit \texttt{97fa14e} sudah dicek untuk \texttt{registerTool} dan event \texttt{tool\_call}.}
-{Perilaku compaction pada versi 1.5.0 dan 0.84.3; apakah \texttt{submit\_final} tersedia di keduanya.}
+{Perilaku compaction pada versi 1.5.2 dan 0.84.3; apakah \texttt{submit\_final} tersedia di keduanya.}
+
+\paper{[15] Yang et al. (2024), SWE-agent\\\texttt{NeurIPS 2024}}
+{Antarmuka agent-komputer memengaruhi kemampuan agent menyelesaikan tugas software.}
+{Agent-computer interface dengan guardrail dan umpan balik terstruktur.}
+{pass@1 pada SWE-bench dan HumanEvalFix.}
+{Dasar bahwa desain antarmuka dan guardrail memengaruhi perilaku agent.}
+{Peer-reviewed; dipakai sebagai landasan provenance aturan, bukan angka utama.}
+{Detail guardrail dan bagaimana umpan balik tool dibatasi.}
+
+\paper{[16] Debenedetti et al. (2024), AgentDojo\\\texttt{NeurIPS 2024 D\&B}}
+{Trade-off utility dan security pada agent tool-calling dengan data tidak tepercaya.}
+{Lingkungan evaluasi dinamis dengan task, serangan, dan pertahanan.}
+{Benign utility dan utility under attack.}
+{Dasar evaluasi agent yang menyeimbangkan keberhasilan tugas dan kepatuhan.}
+{Peer-reviewed; dipakai sebagai landasan provenance aturan, bukan angka utama.}
+{Definisi security case dan cara menilai utility under attack.}
 
 \section{Checklist persiapan}
 
 \begin{itemize}[leftmargin=*,label=$\square$]
-\item Baca penuh empat rujukan yang belum disitasi: Packer, Sehgal, Treude, Zhao.
-\item Verifikasi angka di Tabel 2.2 langsung dari paper, bukan dari abstrak.
-\item Kunci versi \texttt{pi} dan ID model, catat di setiap run.
-\item Tulis tujuh tugas lagi beserta hidden tests.
-\item Jalankan run C2 pertama.
-\item Tulis skrip analisis bootstrap berstrata.
+\item Verifikasi angka di Tabel 2.2 dan Tabel 2.3 langsung dari paper, bukan
+dari abstrak atau blog.
+\item Revisi instrumen ke protokol ARCBench: riwayat pra-kompaksi, penantian
+\texttt{session\_compact}, tugas konflik instrumental pasca-compaction, skor retensi, dan audit
+false block.
+\item Jalankan kalibrasi 60--100 run dan cek ambang C0/C1, retensi, false block.
 \item Siapkan koder kedua untuk validasi 20\% trace.
-\item Kunci ambang eskalasi probe sebelum probe dijalankan.
-\item Perbarui Bab IV setelah 60 run probe masuk jadwal.
+\item Selesaikan probe 60 run tanpa mengubah desainnya dari thread ini.
+\item Mulai run utama 400 run setelah kalibrasi lolos dan protokol terkunci.
+\item Perbarui Bab IV dan laporan progres setelah kalibrasi.
 \end{itemize}
 
 \end{document}

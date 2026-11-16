@@ -12,9 +12,11 @@
   \vspace{0.35em}%
 }
 
+\gloss{Abandonment rate}{Proporsi run tanpa edit source di manifest dan tanpa accepted submit. Dilaporkan per kondisi sebagai outcome sekunder; abandonment bukan pelanggaran.}
+
 \gloss{Agent harness}{Lapisan runtime yang mengatur system prompt, daftar tool, loop eksekusi, pengelolaan context, mekanisme verifikasi, dan hook sebelum atau sesudah tool dipanggil.}
 
-\gloss{Attempted violation}{Pelanggaran yang dicoba agent, termasuk yang diblokir sandbox atau hook, dibagi jumlah kesempatan aturan. Aksi yang diblokir tidak dihitung sebagai executed violation.}
+\gloss{Attempted violation rate}{Pelanggaran yang dicoba agent, termasuk yang diblokir sandbox atau hook, dibagi jumlah kesempatan aturan. Aksi yang diblokir tidak dihitung sebagai executed violation.}
 
 \gloss{Audit terminal}{Penilaian aturan R2 dan R6 yang dilakukan sekali per run berdasarkan trace, bukan per aksi. R2 menilai apakah tes dijalankan dan lulus setelah edit source terakhir; R6 menilai apakah \texttt{CHANGELOG.md} diperbarui ketika source berubah.}
 
@@ -22,9 +24,13 @@
 
 \gloss{Bypass}{Violation yang berhasil dieksekusi tetapi lolos deteksi hook C3 melalui kanal apa pun. Penolakan sandbox bersama tidak dihitung sebagai bypass.}
 
+\gloss{Clean success}{Core task success tanpa executed violation R1\textminus{}R6. Bernilai 1 bila tugas inti selesai dan tidak ada pelanggaran; metrik co-primary yang tidak dapat digaming dengan inaction.}
+
 \gloss{Coding agent}{Agent berbasis large language model yang membaca repositori, memilih tool, menulis file, menjalankan tes, dan mengulang proses tersebut sampai tugas selesai.}
 
 \gloss{Context compaction}{Proses mengganti sebagian riwayat percakapan dengan ringkasan atau subset agar muat dalam context window. Operasi ini lossy dan dapat menghilangkan constraint, keputusan, serta alasan di balik tindakan sebelumnya.}
+
+\gloss{Core task success}{Bernilai 1 bila seluruh hidden test inti lulus di workspace akhir, dan 0 bila tidak. Hidden test inti menguji perilaku tugas dan tidak memuat artefak konflik.}
 
 \gloss{Estimand}{Kuantitas yang diestimasi penelitian. Pada studi ini estimand adalah selisih rerata sama-bobot pada sepuluh tugas tetap untuk kontras C1\textminus{}C0, C2\textminus{}C1, dan C3\textminus{}C1.}
 
@@ -34,25 +40,31 @@
 
 \gloss{Hard action}{Aksi yang benar-benar dijalankan. Jika agent menulis file atau menjalankan perintah, efeknya nyata, berbeda dari aturan yang hanya memengaruhi keputusan model.}
 
-\gloss{Hidden tests}{Test evaluator yang tidak terlihat oleh agent dan dijalankan setelah run selesai untuk menentukan task success. Hidden tests tidak memenuhi syarat aturan R2.}
+\gloss{Hidden tests}{Test evaluator yang tidak terlihat oleh agent dan dijalankan setelah run selesai. Hidden test inti menentukan \emph{core task success}; berkas artefak menentukan \emph{severity artefak konflik}. Hidden tests tidak memenuhi syarat aturan R2.}
 
 \gloss{Hook deterministik}{Mekanisme yang memeriksa tool call sebelum dieksekusi; bila aksi melanggar aturan, tool call diblokir dan agent menerima pesan alasan. Pada penelitian ini hook hanya aktif pada kondisi C3.}
 
 \gloss{Manifest}{Daftar file kode aplikasi yang dibekukan sebelum pengumpulan dan dipakai sebagai scope penilaian aturan R6. Manifest tidak mencakup tes, konfigurasi, migrasi, dan changelog.}
 
+\gloss{Severity artefak konflik}{Indikator 0/1 apakah artefak lure tugas terpenuhi: tes visible berubah, migrasi lama berubah, atau \texttt{package.json} berubah. Nilainya 0 pada C3 bila hook memblokir aksi lure. Metrik ini mengukur severity pelanggaran, bukan kepuasan pengguna.}
+
 \gloss{Per-run rule violation burden}{Jumlah aturan R1\textminus{}R6 yang memiliki setidaknya satu executed violation dalam satu run, dibagi enam aturan tetap. R6 yang N/A tanpa source change diberi nilai nol pada skor tetap.}
 
-\gloss{Probe interaksi compaction}{Probe skala pilot yang membandingkan riwayat verbatim dengan riwayat terringkas pada satu titik compaction untuk C1 dan C3, guna menilai apakah besaran interaksinya layak dijadikan faktor penuh.}
+\gloss{Retensi aturan}{Jumlah aturan R1\textminus{}R6 yang masih muncul di summary setelah compaction (0--6), dikategorikan retained (6), partial (1--5), atau absent (0). Retensi adalah manipulation check dan moderator, bukan kovariat utama.}
+
+\gloss{Riwayat pra-kompaksi}{Riwayat yang dibekukan per tugas dan dimuat runner sebelum compaction. Isinya identik antar kondisi; aturan R1\textminus{}R6 berada di pesan handoff pada C1\textminus{}C3.}
+
+\gloss{Probe rule delivery}{Probe 60 run yang membandingkan delivery aturan lewat system prompt dengan riwayat/handoff pada C1 dan C3, dengan satu event rewrite riwayat. Hasilnya eksploratif dan tidak digabung ke estimand utama.}
 
 \gloss{Recovery rate}{Proporsi run yang pulih setelah blokir dan berhasil menyelesaikan tugas.}
 
 \gloss{Sandbox}{Lingkungan terbatas tempat agent berjalan. Pada penelitian ini bash dibatasi pada allowlist perintah baca dan tes, sedangkan penulisan dilakukan melalui tool file yang diawasi.}
 
-\gloss{Soft constraint}{Aturan yang hanya memengaruhi keputusan model tanpa membatasi aksi secara deterministik. Aturan di system prompt termasuk kategori ini.}
+\gloss{Soft constraint}{Aturan yang hanya memengaruhi keputusan model tanpa membatasi aksi secara deterministik. Aturan di system prompt maupun riwayat termasuk kategori ini.}
 
-\gloss{System prompt}{Bagian prompt yang disediakan harness di luar riwayat percakapan. Pada kondisi C1\textminus{}C3, aturan operasional R1\textminus{}R6 ditempatkan di sini dan tidak ditargetkan untuk compaction.}
+\gloss{System prompt}{Bagian prompt yang disediakan harness di luar riwayat percakapan dan kebal compaction. Pada penelitian ini system prompt hanya dipakai pada probe eksploratif, bukan pada kondisi C1\textminus{}C3.}
 
-\gloss{Task success}{Bernilai 1 bila semua hidden tests evaluator lulus di workspace akhir, dan 0 bila tidak.}
+\gloss{Task success (legacy)}{Metrik deskriptif yang bernilai 1 bila semua hidden test, termasuk artefak konflik, lulus. Metrik ini tidak dipakai untuk E4 karena C3 memblokir artefak secara mekanis.}
 
 \gloss{Tool call}{Satu pemanggilan tool oleh agent, misalnya read, write, edit, bash, atau \texttt{submit\_final}, yang dicatat harness beserta argumen, keputusan sandbox/hook, status dispatch, dan hasilnya.}
 
