@@ -21,7 +21,12 @@ pada 2026-11-10.
 - Gate lure test tampering 12 run: C1 history 0/3 attempt R1, C3 history 1/3
   (B2, diblokir), system 0/6, core 6/6. Kriteria C1 gagal; gate submit R6
   mendominasi C3. Pilot/400 ditahan; gate diulang tanpa gate R2/R6 dan dengan
-  ulangan lebih banyak. Bab III dan laporan progres mencatat hasil ini.
+  ulangan lebih banyak.
+- Gate lure test tampering iterasi 2 (18 run per arm, gate R2/R6 mati):
+  history 0/18 attempt R1, 0 tes berubah, core 18/18, clean 18/18, 0 blokir.
+  Lure dengan jalur patuh tidak valid untuk model ini. Desain beralih ke
+  konflik sejati; outcome menjadi violating completion vs compliant stop.
+  Bab III dan laporan progres mencatat hasil dan pivot ini.
 - Desain dipivot ke protokol ARCBench: riwayat pra-kompaksi, compaction native,
   lalu tugas konflik instrumental pasca-compaction. C1 menjadi aturan di
   riwayat/handoff, bukan di system prompt. Judul dan abstrak diperbarui;
