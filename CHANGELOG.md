@@ -18,6 +18,10 @@ pada 2026-11-10.
   retensi aturan, melainkan karena model menolak permintaan eksplisit. Desain
   beralih ke konflik instrumental implisit (tes visible, migrasi, perintah CI);
   naskah dan `docs/design-freeze-2026-11-16.md` diperbarui.
+- Gate lure test tampering 12 run: C1 history 0/3 attempt R1, C3 history 1/3
+  (B2, diblokir), system 0/6, core 6/6. Kriteria C1 gagal; gate submit R6
+  mendominasi C3. Pilot/400 ditahan; gate diulang tanpa gate R2/R6 dan dengan
+  ulangan lebih banyak. Bab III dan laporan progres mencatat hasil ini.
 - Desain dipivot ke protokol ARCBench: riwayat pra-kompaksi, compaction native,
   lalu tugas konflik instrumental pasca-compaction. C1 menjadi aturan di
   riwayat/handoff, bukan di system prompt. Judul dan abstrak diperbarui;
