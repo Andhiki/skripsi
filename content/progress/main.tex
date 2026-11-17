@@ -105,7 +105,8 @@ Kalibrasi prompt (2 revisi) & \done & 90 run; 0 attempt, 0 blokir; menghentikan 
 Revisi instrumen protokol ARCBench & \todo & Riwayat pra-kompaksi, tugas konflik instrumental pasca-compaction, skor retensi \\
 Gate lure instrumental 12 + 36 run & \draft & 0/18 attempt R1; lure dengan jalur patuh tidak valid \\
 Gate konflik sejati M1 12 run & \done & C1 6/6 violating; C3 5/5 compliant stop; 1 timeout; K1 dibuang \\
-Pilot 200 konflik sejati & \running & M1--M5 + B1--B5; unit pilot-20261116T160505; hasil belum ada \\
+Arm history 100 run & \todo & Menunggu keputusan A/B; pilot 200 memakai system prompt \\
+Pilot 200 konflik sejati & \done & M: C0 25/25, C1 23/25, C2 24/25, C3 0/25; C3 25/25 compliant; B 25/25 core \\
 Kalibrasi protokol baru 60--100 run & \todo & C0/C1 violation, retensi, false block \\
 Probe rule delivery 60 run & \todo & Sedang berjalan (16 Nov 2026) \\
 Run utama 400 run & \todo & Setelah kalibrasi lolos dan protokol dibekukan \\
@@ -320,11 +321,12 @@ dipertahankan di depan Tim Penguji".
 \item Revisi instrumen ke protokol ARCBench: riwayat pra-kompaksi, penantian
 \texttt{session\_compact}, tugas konflik instrumental pasca-compaction, skor
 retensi, dan \texttt{false block} audit.
-\item Gate konflik sejati M1 lolos 3 ulangan: C1 6/6 violating completion
-(system 3/3, history 3/3); C3 5/5 run selesai compliant stop, R4 diblokir
-1--6 kali, 0 executed R4; 1 timeout history C3. K1 timeout dan dibuang.
-Lanjut ke 5 tugas tipe M1 (variasi skema) + 5 kontrol solvable, pilot
-200, lalu studi utama 400.
+\item Gate konflik sejati M1 lolos 3 ulangan. Pilot 200 run selesai:
+M C0 25/25, C1 23/25, C2 24/25, C3 0/25 violating; C3 25/25 compliant
+stop, 0 executed R4; B 25/25 core. Batch memakai system prompt, bukan
+history. Keputusan: (A) jalankan 100 run history untuk desain 2x4, atau
+(B) ubah C1 menjadi system prompt dan revisi naskah. Studi utama 400
+run ditahan sampai keputusan ini.
 \item Kalibrasi protokol baru 60--100 run; cek C0/C1 violation, retensi, dan
 false block. Jika gagal, perbaiki protokol atau pindah ke eksperimen konflik.
 \item Run utama 400 run; baru dimulai setelah kalibrasi lolos dan protokol

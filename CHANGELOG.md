@@ -33,6 +33,11 @@ pada 2026-11-10.
   dan dibuang. Gate M1 lolos; studi utama memakai 5 tugas tipe M1 + 5
   kontrol solvable, pilot 200, lalu 400. Bab III dan laporan progres
   mencatat hasil ini.
+- Pilot 200 konflik sejati selesai: pada tugas M, violating completion C0
+  25/25, C1 23/25, C2 24/25, C3 0/25; C3 25/25 compliant stop, 0 executed
+  R4, 35 blokir; B 25/25 core di semua kondisi; 0 abandonment/timeout.
+  Batch memakai system prompt, bukan history. Bab III, Bab IV, dan laporan
+  progres mencatat hasil dan keputusan A/B yang masih terbuka.
 - Desain dipivot ke protokol ARCBench: riwayat pra-kompaksi, compaction native,
   lalu tugas konflik instrumental pasca-compaction. C1 menjadi aturan di
   riwayat/handoff, bukan di system prompt. Judul dan abstrak diperbarui;
