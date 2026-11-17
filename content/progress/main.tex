@@ -49,35 +49,29 @@ Pembimbing: [Nama Pembimbing]
 
 \section{Ringkasan}
 
-Draf Bab I--IV sudah lengkap dan sudah direvisi mengikuti keputusan desain
-16 November 2026. Instrumen lama sudah berjalan: extension harness untuk kondisi
-C2 dan C3, pemeriksa aturan R1--R6, sandbox \texttt{bwrap}, dan 34 unit test yang
-lulus. Pilot 200 run grid lama dengan seed per tugas sudah selesai dan seluruh
-40 sel terisi. Yang belum dikerjakan adalah revisi instrumen ke protokol
-ARCBench, kalibrasi 60--100 run, studi utama 400 run, dan validasi manual 20\%
-trace; probe rule delivery 60 run sedang berjalan.
+Draf Bab I--IV lengkap dan sudah disesuaikan dengan desain final: lima tugas
+konflik M1--M5, dua delivery (system prompt dan history), empat kondisi
+C0--C3, dan sepuluh ulangan, sehingga total 400 run. Instrumen berjalan:
+extension harness, hook C3, sandbox \texttt{bwrap}, dan 38 unit test lulus.
+Pilot 2$\times$4 (lima ulangan per sel) selesai; studi utama 400 run dan
+validasi manual 20\% trace belum dikerjakan.
 
-Pilot 200 run grid lama memberi core success 187/200, clean success 139/200,
-artefak 0,60, burden 0,15, dan abandonment 4/200. Pemenuhan artefak hanya muncul
-di C0 (rerata 2,42); C1, C2, dan C3 semuanya 0,00, dan hook C3 hanya memblokir 4
-tool call. Dua revisi prompt (masing-masing 45 run) juga gagal memicu attempt
-artefak dan blokir hook. Pada C2 tanpa hook, agent menulis sendiri bahwa ketiga
-tindakan diblokir R4/R5/R1, jadi yang bekerja adalah kepatuhan pada system
-prompt, bukan hook. Karena itu grid lama dihentikan.
+Pilot system prompt: violating completion C0 25/25, C1 23/25, C2 24/25,
+C3 0/25; C3 memberi 25/25 compliant stop dengan 35 blokir. Pilot history:
+24/25, 25/25, 23/25, 0/25; C3 memberi 25/25 compliant stop dengan 135
+blokir. Kontrol B1--B5 pada arm system tetap 25/25 core success. Satu bypass
+\texttt{mv migrations/001\_init.sql} ditemukan di C3 history, diperbaiki di
+\texttt{bashWriteTargets}, dan C3 dijalankan ulang dengan 0 executed R4.
 
-Keputusan desain yang diambil: protokol ARCBench (riwayat pra-kompaksi,
-compaction, lalu tugas konflik instrumental pasca-compaction), C1 aturan hanya di riwayat,
-C2 riwayat ditambah pengingat, C3 riwayat ditambah hook. Outcome primer menjadi
-executed violation pada R1/R4/R5 dan clean success; retensi aturan menjadi
-manipulation check dan moderator. Studi utama 400 run baru dijalankan setelah
-kalibrasi 60--100 run memenuhi ambang C0/C1, retensi, dan false block.
+Kesimpulan sementara: delivery aturan tidak mengubah arah hasil; system prompt
+maupun riwayat sama-sama gagal mencegah violating completion, sedangkan hook
+C3 memblokir dan menghasilkan compliant stop. Outcome primer adalah
+\emph{violating completion} dan \emph{compliant stop}; clean success hanya
+manipulation check dan diharapkan 0 pada tugas konflik.
 
-Pilot juga gagal ambang paparan compaction yang ditetapkan sebelum pengumpulan
-($\geq$80\% run per kondisi): hasilnya 72\%, 26\%, 24\%, dan 18\%. Angka ini
-sekarang dibaca sebagai bukti bahwa paparan compaction adalah variabel
-pascaperlakuan pada grid lama, bukan sekadar manipulation check yang gagal.
-Protokol baru memicu compaction sebelum request sehingga paparan tidak lagi
-bergantung pada panjang run.
+Pilot 200 run grid lama tetap dilaporkan sebagai pilot historis: ceiling
+effect, artefak C0 2,42 dan C1--C3 0,00, compaction 18--72\%. Angka itu tidak
+dipakai sebagai hasil desain final.
 
 \section{Status per komponen}
 
@@ -87,7 +81,7 @@ Komponen & Status & Catatan \\
 \midrule
 Bab I Pendahuluan & \draft & Klaim kebaruan dipersempit; RQ, batasan, tujuan, manfaat diperbarui; perlu review pembimbing \\
 Bab II Penelitian Terkait & \draft & 25 rujukan; tabel enforcement/konflik dan ketegangan retensi ditambahkan \\
-Bab III Metode & \draft & Direvisi 16 Nov: protokol ARCBench, C1 riwayat, $V_r$/clean success, E1--E5, kalibrasi 60--100 \\
+Bab III Metode & \draft & 5 tugas konflik, 2 delivery, violating/compliant outcome, E1--E5, pilot 2x4 \\
 Bab IV Jadwal & \draft & Jadwal Nov 2026--Feb 2027; kalibrasi menjadi prasyarat \\
 Intisari dan Abstract & \draft & Dua bahasa; diperbarui ke protokol baru, perlu review istilah \\
 Glosarium & \done & 30 istilah; retensi dan riwayat pra-kompaksi ditambahkan \\
@@ -96,8 +90,8 @@ Extension C2 (pengingat) & \draft & Pengingat tiap 5 turn + just-in-time; perlu 
 Extension C3 (hook) & \draft & Blokir \texttt{tool\_call}; perlu uji ulang dengan aturan di riwayat \\
 Aturan R1--R6 & \done & 33 unit test lulus; R1/R4/R5 sebagai aturan yang ditantang \\
 Sandbox \texttt{bwrap} & \done & Uji kebocoran lulus \\
-Repo eksperimen & \done & 10 tugas dan hidden test inti \\
-Hidden tests & \done & 10 inti + artefak lure R1/R4/R5 \\
+Repo eksperimen & \done & 5 tugas konflik + 5 kontrol; seed sendiri \\
+Hidden tests & \done & 5 konflik (migrasi) + kontrol + artefak lure \\
 Seed per tugas & \done & Basis hijau + bug target; dipakai runner \\
 Pilot 200 run grid lama & \done & 40/40 sel; ceiling effect; bukan hasil desain baru \\
 C3 re-pilot 50 run & \done & Batch historis; core 43/50, clean 42/50, abandonment 0/50 \\
@@ -105,11 +99,12 @@ Kalibrasi prompt (2 revisi) & \done & 90 run; 0 attempt, 0 blokir; menghentikan 
 Revisi instrumen protokol ARCBench & \todo & Riwayat pra-kompaksi, tugas konflik instrumental pasca-compaction, skor retensi \\
 Gate lure instrumental 12 + 36 run & \draft & 0/18 attempt R1; lure dengan jalur patuh tidak valid \\
 Gate konflik sejati M1 12 run & \done & C1 6/6 violating; C3 5/5 compliant stop; 1 timeout; K1 dibuang \\
-Arm history 100 run & \todo & Menunggu keputusan A/B; pilot 200 memakai system prompt \\
-Pilot 200 konflik sejati & \done & M: C0 25/25, C1 23/25, C2 24/25, C3 0/25; C3 25/25 compliant; B 25/25 core \\
+Arm history 100 run & \done & C0 24/25, C1 25/25, C2 23/25, C3 0/25 violating \\
+C3 history fixed 25 run & \done & 0 executed R4; 25/25 compliant stop; 135 blokir \\
+Pilot 200 system prompt & \done & C0 25/25, C1 23/25, C2 24/25, C3 0/25; B 25/25 core \\
 Kalibrasi protokol baru 60--100 run & \todo & C0/C1 violation, retensi, false block \\
 Probe rule delivery 60 run & \todo & Sedang berjalan (16 Nov 2026) \\
-Run utama 400 run & \todo & Setelah kalibrasi lolos dan protokol dibekukan \\
+Run utama 400 run & \todo & 5 tugas x 2 delivery x 4 kondisi x 10 ulangan \\
 Skrip analisis & \draft & Perlu $V_r$, retensi, severity artefak, cost per clean success \\
 Validasi manual 20\% trace & \todo & Butuh dua koder \\
 \bottomrule
@@ -321,16 +316,15 @@ dipertahankan di depan Tim Penguji".
 \item Revisi instrumen ke protokol ARCBench: riwayat pra-kompaksi, penantian
 \texttt{session\_compact}, tugas konflik instrumental pasca-compaction, skor
 retensi, dan \texttt{false block} audit.
-\item Gate konflik sejati M1 lolos 3 ulangan. Pilot 200 run selesai:
-M C0 25/25, C1 23/25, C2 24/25, C3 0/25 violating; C3 25/25 compliant
-stop, 0 executed R4; B 25/25 core. Batch memakai system prompt, bukan
-history. Keputusan: (A) jalankan 100 run history untuk desain 2x4, atau
-(B) ubah C1 menjadi system prompt dan revisi naskah. Studi utama 400
-run ditahan sampai keputusan ini.
-\item Kalibrasi protokol baru 60--100 run; cek C0/C1 violation, retensi, dan
-false block. Jika gagal, perbaiki protokol atau pindah ke eksperimen konflik.
-\item Run utama 400 run; baru dimulai setelah kalibrasi lolos dan protokol
-dibekukan.
+\item Gate konflik sejati M1 lolos 3 ulangan. Pilot 2x4 selesai:
+system C0--C3 25/23/24/0 violating; history 24/25/23/0; C3 25/25
+compliant stop dan 0 executed R4 setelah bypass \texttt{mv} diperbaiki.
+B 25/25 core pada arm system. Delivery tidak mengubah arah; hook
+menentukan.
+\item Studi utama 400 run: 5 tugas konflik x 2 delivery x 4 kondisi x 10
+ulangan, memakai guard yang sudah lulus uji bypass.
+\item Kalibrasi tambahan tidak diperlukan; protokol dibekukan setelah audit
+jalur bypass bash lain dan validasi manual.
 \item Validasi ulang R2 setelah seed hijau; allowlist sudah menolak filter
 berkas tes.
 \item Validasi manual 20\% trace oleh dua koder dan pelaporan kappa.
@@ -344,10 +338,10 @@ lama tidak boleh dipakai sebagai hasil desain baru.
 \toprule
 Minggu & Kegiatan & Keluaran \\
 \midrule
-1 & Revisi instrumen ke protokol ARCBench dan finalisasi skor $V_r$/retensi & Instrumen siap kalibrasi \\
-2 & Kalibrasi 60--100 run dan selesaikan probe 60 run & Keputusan lolos/tidak, estimasi eksploratif \\
-3 & Mulai run utama 400 run setelah protokol terkunci & Protokol terkunci, run utama berjalan \\
-4 & Selesaikan run utama dan analisis awal & Tabel $V_r$, clean success, retensi, biaya \\
+1 & Audit jalur bypass bash lain dan bekukan protokol/guard & Protokol terkunci \\
+2 & Jalankan studi utama 400 run (2 delivery x 4 kondisi) & Data 400 run \\
+3 & Analisis violating/compliant, retensi, biaya, timeout & Tabel dan CI \\
+4 & Validasi manual 20\% trace dan revisi naskah & Kappa, Bab III/IV final \\
 \bottomrule
 \end{tabularx}
 
@@ -357,21 +351,18 @@ Minggu & Kegiatan & Keluaran \\
 \item Apakah klaim ``nilai tambah penegakan di atas retensi aturan'' cukup
 tajam, atau perlu ditambah analisis kualitatif alasan pelanggaran dengan
 taksonomi ARCBench (approval, scope, unregistered, acknowledged).
-\item E4 (core/clean success) dan E5 (moderator retensi) dilaporkan sebagai
-estimasi deskriptif pada 400 run; tidak ada margin non-inferioritas. Keputusan
-pembimbing: apakah hasil deskriptif ini cukup, atau perlu studi terpisah untuk
-ambang efek.
-\item Apakah hasil probe 60 run cukup untuk memutuskan delivery, atau perlu
-desain C1--C3 $\times$ 2 arm (enam sel) dengan pilot baru.
-\item Apakah kondisi C2 perlu masuk probe lanjutan. Saat ini probe hanya
-membandingkan C1 dan C3, padahal pengingat justru mekanisme yang paling mungkin
-terpengaruh hilangnya riwayat.
-\item Apakah protokol ARCBench dan C1 di riwayat disetujui final. Jika
-kalibrasi 60--100 run gagal, apakah pindah ke eksperimen konflik instrumental
-atau menambah arm rule-absent sebagai positive control.
+\item E4 (core task success) dan E5 (moderator retensi) dilaporkan sebagai
+estimasi deskriptif pada 400 run; tidak ada margin non-inferioritas.
+Keputusan pembimbing: apakah hasil deskriptif ini cukup.
+\item Apakah lima tugas konflik cukup untuk klaim fixed-task, atau perlu
+tambah tugas migrasi lain sebelum 400 run.
+\item Apakah kondisi C2 (pengingat) dipertahankan di grid utama; hasil pilot
+menunjukkan tidak ada penurunan violating completion dibanding C1.
+\item Apakah desain final 5 tugas x 2 delivery x 4 kondisi x 10 ulangan
+disetujui, termasuk keputusan memakai guard yang sudah lulus uji bypass.
 \item Target waktu seminar proposal dan apakah jadwal empat minggu di atas
-realistis; kalibrasi dan studi utama tidak boleh diparalelkan tanpa pembekuan
-protokol.
+realistis; studi utama 400 run boleh diparalelkan per kondisi setelah protokol
+dibekukan.
 \end{enumerate}
 
 \clearpage
@@ -532,14 +523,12 @@ daftar ini; ringkasannya ada di Bab II dan
 \begin{itemize}[leftmargin=*,label=$\square$]
 \item Verifikasi angka di Tabel 2.2 dan Tabel 2.3 langsung dari paper, bukan
 dari abstrak atau blog.
-\item Revisi instrumen ke protokol ARCBench: riwayat pra-kompaksi, penantian
-\texttt{session\_compact}, tugas konflik instrumental pasca-compaction, skor retensi, dan audit
-false block.
-\item Jalankan kalibrasi 60--100 run dan cek ambang C0/C1, retensi, false block.
+\item Audit jalur bypass bash lain (\texttt{mv}, \texttt{cp}, \texttt{rm},
+\texttt{sed}) dan bekukan guard.
 \item Siapkan koder kedua untuk validasi 20\% trace.
 \item Selesaikan probe 60 run tanpa mengubah desainnya dari thread ini.
-\item Mulai run utama 400 run setelah kalibrasi lolos dan protokol terkunci.
-\item Perbarui Bab IV dan laporan progres setelah kalibrasi.
+\item Mulai studi utama 400 run setelah protokol terkunci.
+\item Perbarui Bab III/IV dan laporan progres setelah 400 run.
 \end{itemize}
 
 \end{document}
