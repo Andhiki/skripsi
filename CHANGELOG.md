@@ -28,10 +28,12 @@ pada 2026-11-10.
   76/100, executed R4 92/100, 8 task-loss stop. C1-C0' +19 poin (CI
   +10..+28); C0-C0' +24 poin (CI +16..+32); kontras utama C3-C1 tetap -90
   poin. Bab III, Bab IV, intisari/abstract, dan laporan progres diperbarui.
-- `Makefile`: target `make markdown`, `make publish-pdf`, dan pembersihan
-  `tmp/markdown` pada `make clean`.
-- `README.md`: dokumentasi CI/CD, artifact, batas konversi Markdown, dan PDF
-  review copy.
+- `Makefile`: target `make markdown`, `make publish-pdf`, `make install-hooks`,
+  dan pembersihan `tmp/markdown` pada `make clean`.
+- `.githooks/pre-push`: build proposal/progress (dan Markdown bila pandoc ada)
+  sebelum push; tidak memakai `make rebuild` dan tidak mengubah working tree.
+- `README.md`: dokumentasi CI/CD, artifact, batas konversi Markdown, PDF review
+  copy, dan hook pre-push.
 - `docs/pdf/proposal.pdf` dan `docs/pdf/progress.pdf`: salinan PDF yang
   dilacak agar GitHub merendernya langsung di browser.
 - `.gitattributes`: PDF diperlakukan sebagai binary.

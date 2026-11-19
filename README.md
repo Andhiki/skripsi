@@ -82,6 +82,15 @@ berjalan pada pull request, push ke `main`, tag `v*`, dan manual
 Artifact bisa diunduh dari halaman run GitHub Actions. Untuk build lokal,
 gunakan `make rebuild` (PDF) dan `make markdown` (Markdown).
 
+## Git hooks (opsional)
+
+`make install-hooks` mengaktifkan `.githooks/pre-push` untuk repository ini
+(`git config core.hooksPath .githooks`). Hook menjalankan `make build` dan
+`make progress` sebelum push; jika ada `pandoc`, `make markdown` juga
+dijalankan. Hook tidak memakai `make rebuild` (clean build terlalu mahal untuk
+setiap push), tidak menyalin PDF ke `docs/pdf`, dan tidak mengubah working
+tree. CI tetap menjadi pemeriksaan utama.
+
 ## PDF review copies
 
 GitHub merender PDF yang dilacak di repository langsung di browser (tidak

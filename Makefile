@@ -16,7 +16,7 @@ FLAGS   := -cd -pdf -synctex=1 -interaction=nonstopmode -file-line-error
 SUMATRA := /mnt/c/Users/LENOVO/AppData/Local/SumatraPDF/SumatraPDF.exe
 MDDIR   := tmp/markdown
 
-.PHONY: help build rebuild watch view progress markdown publish-pdf clean
+.PHONY: help build rebuild watch view progress markdown publish-pdf install-hooks clean
 
 help:
 	@echo "make build   - compile the proposal once (latexmk -pdf)"
@@ -25,6 +25,7 @@ help:
 	@echo "make progress- build the progress report (content/progress)"
 	@echo "make markdown- convert proposal/progress to Markdown (needs pandoc)"
 	@echo "make publish-pdf - copy PDFs to docs/pdf for GitHub review"
+	@echo "make install-hooks - aktifkan pre-push build check"
 	@echo "make rebuild - clean then build (use when latexmk refuses to retry)"
 	@echo "make clean   - remove build artifacts"
 
@@ -48,6 +49,11 @@ publish-pdf: build progress
 	cp $(PDF) docs/pdf/proposal.pdf
 	cp $(PROGPDF) docs/pdf/progress.pdf
 	@echo "PDF review copies updated: docs/pdf/"
+
+install-hooks:
+	git config core.hooksPath .githooks
+	chmod +x .githooks/pre-push
+	@echo "Git hooks aktif: .githooks/pre-push"
 
 view:
 	$(SUMATRA) -reuse-instance "$$(wslpath -w $(abspath $(PDF)))"

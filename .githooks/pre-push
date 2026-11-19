@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Pre-push: pastikan proposal dan progress masih bisa dikompilasi.
+# Tidak menjalankan `make rebuild` (terlalu mahal); latexmk bersifat incremental.
+# Tidak menyalin PDF ke docs/pdf dan tidak mengubah working tree.
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+echo "[pre-push] build proposal..."
+make build
+
+echo "[pre-push] build progress..."
+make progress
+
+if command -v pandoc >/dev/null 2>&1; then
+  echo "[pre-push] markdown..."
+  make markdown
+else
+  echo "[pre-push] pandoc tidak ditemukan; lewati konversi Markdown"
+fi
+
+echo "[pre-push] OK"
