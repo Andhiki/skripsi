@@ -34,7 +34,7 @@ pada 2026-11-10.
   sebelum push; melewati build bila tidak ada perubahan `.tex`, `.cls`,
   `.sty`, atau `Makefile`; tidak memakai `make rebuild` dan tidak mengubah
   working tree.
-- `README.md`: dokumentasi CI/CD, artifact, batas konversi Markdown, PDF review
+- `README.md`: dokumentasi build lokal, batas konversi Markdown, PDF review
   copy, dan hook pre-push.
 - `docs/pdf/proposal.pdf` dan `docs/pdf/progress.pdf`: salinan PDF yang
   dilacak agar GitHub merendernya langsung di browser.
@@ -51,13 +51,14 @@ pada 2026-11-10.
   membandingkan desain PDF lama (system prompt/pengingat/hook, 10 tugas F/B,
   burden/clean success) dengan state sekarang (true-conflict 2x4, Y/S, C0'
   sensitivitas), beserta argumen dan bukti gate untuk pivot.
-- `.github/workflows/build.yml`: CI membangun PDF dan Markdown untuk setiap
-  `content/*/main.tex` (proposal, progress, dan nanti skripsi), mengunggah
-  artifact, serta melampirkan PDF/MD ke GitHub Release pada tag `v*`.
-  Trigger otomatis di PR/push dimatikan; workflow hanya manual
-  `workflow_dispatch` atau tag `v*`.
 - `scripts/build_markdown.py`: konversi LaTeX ke GFM dengan pandoc dan
   pembersihan wrapper/HTML/math; PDF tetap acuan utama.
+
+#### Removed
+
+- `.github/workflows/build.yml`: CI dihapus. Build PDF/Markdown dilakukan
+  lokal lewat Makefile, `docs/pdf/` untuk review GitHub, dan pre-push hook;
+  tidak ada artifact/release workflow.
 
 ### 2026-11-16
 

@@ -24,3 +24,7 @@ content/**/render/
 archive/local-backups/
 tmp/
 output/
+
+# Python cache
+__pycache__/
+*.pyc

@@ -64,25 +64,21 @@ make clean     # hapus artefak build
 `PATH`. PDF tetap menjadi acuan utama; konversi Markdown tidak menjamin
 TikZ, layout halaman, atau tabel kompleks ikut sempurna.
 
-## CI/CD
+## Build lokal
 
-Workflow [`.github/workflows/build.yml`](.github/workflows/build.yml)
-bersifat manual/tag: `workflow_dispatch` atau push tag `v*`. Workflow tidak
-berjalan otomatis di setiap push/PR; untuk review sehari-hari gunakan
-`docs/pdf/` dan pre-push hook. Artifact PDF/Markdown tetap tersedia saat
-workflow dijalankan manual.
+Tidak ada CI otomatis. Semua build dilakukan lokal:
 
-- **PDF**: setiap `content/*/main.tex` dikompilasi dengan `latexmk` di
-  runner Ubuntu, lalu diunggah sebagai artifact `pdf-<nama-dokumen>`.
-- **Markdown**: setiap dokumen dikonversi dengan `pandoc` ke GFM dan
-  diunggah sebagai artifact `markdown`.
-- **Release**: push tag `v*` mengunduh semua artifact dan melampirkan PDF/MD
-  ke GitHub Release.
-- Menambah `content/skripsi/main.tex` otomatis menambahkan dokumen itu ke
-  matrix PDF dan konversi Markdown tanpa mengubah workflow.
+```sh
+make rebuild      # PDF proposal
+make progress     # PDF laporan progres
+make markdown     # Markdown proposal + progress (butuh pandoc)
+make publish-pdf  # salin PDF ke docs/pdf untuk review di GitHub
+make install-hooks# pre-push build check (opsional)
+```
 
-Artifact bisa diunduh dari halaman run GitHub Actions. Untuk build lokal,
-gunakan `make rebuild` (PDF) dan `make markdown` (Markdown).
+Untuk skripsi nanti, tambahkan `content/skripsi/main.tex` dan target
+Makefile yang sesuai; tidak ada workflow CI yang menemukan dokumen baru
+secara otomatis.
 
 ## Git hooks (opsional)
 
