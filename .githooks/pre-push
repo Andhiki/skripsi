@@ -1,10 +1,44 @@
 #!/usr/bin/env bash
-# Pre-push: pastikan proposal dan progress masih bisa dikompilasi.
-# Tidak menjalankan `make rebuild` (terlalu mahal); latexmk bersifat incremental.
-# Tidak menyalin PDF ke docs/pdf dan tidak mengubah working tree.
+# Pre-push: build proposal/progress hanya jika ada perubahan sumber LaTeX.
+# Tidak memakai `make rebuild` (clean build terlalu mahal) dan tidak mengubah
+# working tree. Filter ini sengaja sederhana; kalau ragu, hook membangun.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
+
+tex_changed=0
+if [ -t 0 ]; then
+  # Dipanggil manual dari terminal: jangan menunggu stdin, langsung build.
+  tex_changed=1
+else
+  while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$local_ref" in
+      refs/tags/*) continue ;;
+    esac
+    [ "$local_sha" = "0000000000000000000000000000000000000000" ] && continue
+
+    if [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
+      # Branch baru: bandingkan dengan main; kalau tidak ada, build.
+      base="$(git merge-base "$local_sha" origin/main 2>/dev/null || true)"
+      [ -n "$base" ] || base="$(git merge-base "$local_sha" main 2>/dev/null || true)"
+      if [ -z "$base" ]; then
+        tex_changed=1
+        continue
+      fi
+    else
+      base="$remote_sha"
+    fi
+
+    if ! git diff --quiet "$base" "$local_sha" -- '*.tex' '*.cls' '*.sty' 'Makefile'; then
+      tex_changed=1
+    fi
+  done
+fi
+
+if [ "$tex_changed" -eq 0 ]; then
+  echo "[pre-push] tidak ada perubahan .tex/class/Makefile; lewati build."
+  exit 0
+fi
 
 echo "[pre-push] build proposal..."
 make build

@@ -89,9 +89,10 @@ gunakan `make rebuild` (PDF) dan `make markdown` (Markdown).
 `make install-hooks` mengaktifkan `.githooks/pre-push` untuk repository ini
 (`git config core.hooksPath .githooks`). Hook menjalankan `make build` dan
 `make progress` sebelum push; jika ada `pandoc`, `make markdown` juga
-dijalankan. Hook tidak memakai `make rebuild` (clean build terlalu mahal untuk
-setiap push), tidak menyalin PDF ke `docs/pdf`, dan tidak mengubah working
-tree. CI tetap menjadi pemeriksaan utama.
+dijalankan. Hook melewati build bila tidak ada perubahan `.tex`, `.cls`,
+`.sty`, atau `Makefile` pada commit yang di-push, dan tidak memakai
+`make rebuild` (clean build terlalu mahal untuk setiap push), tidak menyalin
+PDF ke `docs/pdf`, serta tidak mengubah working tree.
 
 ## PDF review copies
 

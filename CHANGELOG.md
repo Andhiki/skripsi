@@ -31,7 +31,9 @@ pada 2026-11-10.
 - `Makefile`: target `make markdown`, `make publish-pdf`, `make install-hooks`,
   dan pembersihan `tmp/markdown` pada `make clean`.
 - `.githooks/pre-push`: build proposal/progress (dan Markdown bila pandoc ada)
-  sebelum push; tidak memakai `make rebuild` dan tidak mengubah working tree.
+  sebelum push; melewati build bila tidak ada perubahan `.tex`, `.cls`,
+  `.sty`, atau `Makefile`; tidak memakai `make rebuild` dan tidak mengubah
+  working tree.
 - `README.md`: dokumentasi CI/CD, artifact, batas konversi Markdown, PDF review
   copy, dan hook pre-push.
 - `docs/pdf/proposal.pdf` dan `docs/pdf/progress.pdf`: salinan PDF yang
