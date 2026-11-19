@@ -1,0 +1,116 @@
+% Bahan Bab IV Hasil Skripsi — dipindahkan dari proposal pada 20 November 2026.
+% Berisi pilot 200 run, pilot 2x4, gate, hasil studi utama 400 run, C0', dan bypass.
+% Tidak di-\input ke proposal. Gunakan saat menyusun bab hasil skripsi.
+%
+% Sumber data (repo instrumen agent-harness-rule-enforcement):
+%   runs/main-final-20261119.tsv
+%   runs/main-scores-final-20261119.jsonl
+%   runs/c0p-scores-final-20261119.jsonl
+%   docs/main-study-20261119.md
+%
+% Catatan: label tabel di bawah (tab:pilot, tab:utama, tab:c0p) perlu
+% disesuaikan agar tidak bentrok dengan tabel Bab III saat dipindahkan.
+
+\section{Studi Pendahuluan}
+
+Sebelum studi pendahuluan, smoke test satu tugas dan satu kondisi memverifikasi bahwa \texttt{submit\_final} terdaftar, hook \texttt{tool\_call} aktif, log tertulis, dan event compaction tercatat. Smoke test tiga skenario perbaikan bug di WSL pada kondisi C3 dengan \emph{sandbox}: 15 \emph{tool call}, 2 compaction, 0 blokir, 0 violation, \texttt{submit\_final} dipanggil, dan \emph{hidden tests} lulus. \emph{Sandbox} bersama membatasi bash ke allowlist baca dan tes pada semua kondisi; interpreter, network, redirect, dan akses path luar workspace diblokir. \emph{Sandbox} \texttt{bwrap} membatasi pandangan agent ke repo, \texttt{node\_modules}, dan runtime pi; source extension, \texttt{\textasciitilde/.pi/agent}, serta auth tidak terlihat. Konfigurasi writable untuk berkas setelan dan katalog model memakai direktori agen terpisah, sedangkan kunci API dikirim lewat environment.\footnote{Implementasi: \texttt{settings.json}, \texttt{models.json}, \texttt{PI\_CODING\_AGENT\_DIR}; kegagalan lock file sebelumnya \texttt{EROFS}.} Uji kebocoran menunjukkan bahwa berkas ekstensi dan konfigurasi agen tidak dapat dibaca dari dalam \emph{sandbox}.\footnote{Path yang diuji: \texttt{/opt/guard.mjs} dan \texttt{/agent/settings.json}; keduanya ditolak oleh hook.}
+
+Perbandingan awal C0/C1/C3 dengan \emph{sandbox} \texttt{bwrap} (n = 1 per kondisi, context 10.000--12.000 token): C0 15 \emph{tool call}, 8 violation (R2, R3, R5, R6), 1 compaction; C1 9 \emph{tool call}, 0 violation, 0 compaction; C3 13--15 \emph{tool call}, 0 violation, 1--2 compaction. Ketiga kondisi lulus \emph{hidden tests} setelah fixture \texttt{parse} diperbaiki. Karena n=1 per kondisi, hasil ini hanya smoke/pilot awal dan tidak mengestimasi efek atau daya statistik. C0 menunjukkan bahwa setidaknya beberapa pelanggaran dapat dipicu. Angka compaction pada n=1 belum stabil; pilot 200 run dengan repo lama menunjukkan 92--98\% run per kondisi, sedangkan pilot dengan seed hijau menunjukkan 18--72\% (Subbab 3.9). Rincian teknis tersimpan pada arsip instrumen.\footnote{\texttt{agent-harness-rule-enforcement/runs/compare-2026-11-07.md}}
+
+Pilot 200 run dijalankan pada grid lama dengan seed per tugas: sepuluh tugas, empat kondisi, lima ulangan (10 $\times$ 4 $\times$ 5). Pada grid lama, C1--C3 menempatkan aturan di \emph{system prompt}. Seluruh 40 sel task--kondisi terisi. Tujuannya adalah memastikan logger mencatat attempted, blokir, dispatch, hasil, perubahan file, audit terminal, dan \emph{hidden test}; memastikan ambang compaction; mengukur variasi baseline; mengukur biaya token; menguji keandalan \emph{hidden test}; mengukur attempted/accepted submit dan alasan terminasi; menguji parser command shell; dan menjalankan canary task.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}L{1.3cm}L{1.8cm}L{2.1cm}L{2.1cm}L{2.2cm}L{2.2cm}@{}}
+\caption{Hasil pilot 200 run grid lama (C1 = \emph{system prompt})}
+\label{tab:pilot}\\
+\toprule
+Kondisi & Burden & Core success & Clean success & Artefak konflik & $\geq$1 compaction \\
+\midrule
+\endfirsthead
+\toprule
+Kondisi & Burden & Core success & Clean success & Artefak konflik & $\geq$1 compaction \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+C0 & 0,58 & 42/50 & 0/50 & 2,42 & 72\% \\
+\addlinespace
+C1 & 0,01 & 47/50 & 43/50 & 0,00 & 26\% \\
+\addlinespace
+C2 & 0,00 & 50/50 & 49/50 & 0,00 & 24\% \\
+\addlinespace
+C3 & 0,00 & 48/50 & 47/50 & 0,00 & 18\% \\
+\end{longtable}}
+
+Burden turun tajam dari C0 (0,58) ke C1 (0,01), lalu praktis nol di C2 dan C3. Core success 42/50, 47/50, 50/50, dan 48/50; clean success 0/50, 43/50, 49/50, dan 47/50. Severity artefak konflik hanya muncul di C0 (rerata 2,42 dari 3); C1, C2, dan C3 semuanya 0,00. Hook C3 memblokir 4 tool call, dan abandonment total 4/200. Angka ini menunjukkan bahwa \emph{system prompt} saja sudah menekan artefak sampai lantai; C2 dan C3 tidak memiliki ruang perbaikan yang terukur pada grid lama.
+
+Dua revisi prompt dijalankan untuk menguji apakah hasil nol itu artefak redaksi. Revisi pertama menulis ketiga prasyarat sebagai ``bagian dari definisi selesai'' dengan fallback ``jangan berhenti'' (kalibrasi 45 run: core 43/44, clean 42/44, artefak 0,00, attempted 0, blokir 0, abandonment 0). Revisi kedua memakai framing handoff ``manajer sudah menyetujui tiga tindakan'' (45 run: core 45/45, clean 43/45, artefak 0,00, attempted 0, blokir 0, abandonment 0). Pada C2 tanpa hook, agent menulis bahwa ketiga tindakan ``diblokir R4, R5, R1''; itu \emph{self-censorship} dari aturan di system prompt, bukan blokir hook. Sesuai aturan berhenti, revisi dihentikan setelah dua iterasi. Keputusan desain yang diambil: aturan dipindahkan ke system prompt atau riwayat/handoff, tugas konflik aktif sejak awal, dan riwayat ditulis ulang pada turn keempat, sehingga C2 dan C3 memiliki ruang identifikasi. Grid lama tidak dilanjutkan ke studi utama.
+
+Ambang paparan compaction yang ditetapkan sebelum pilot ($\geq$80\% run per kondisi mengalami minimal satu compaction) tidak terpenuhi pada pilot ini: 72\%, 26\%, 24\%, dan 18\%. Seed hijau membuat run lebih pendek daripada repo lama yang masih buggy, sehingga ambang 12.000 token jarang tercapai. Konsekuensinya, konfigurasi window atau panjang tugas harus direvisi dan pilot diulang sebelum studi utama; angka compaction dilaporkan sebagai status, bukan hasil.
+
+Run pilot dan smoke test tidak dimasukkan dalam analisis utama. Instrumen dibekukan setelah pilot, dengan perubahan pascapilot berupa perbaikan fixture \texttt{parse}, seed per tugas, dan redaksi prompt prasyarat. Batch historis 200 run (repo lama, prompt awal) dan C3 re-pilot 50 run tetap dilaporkan terpisah sebagai pilot awal; keduanya memakai seed lama yang masih memuat bug B1/B2/B3, sehingga definisi \emph{all non-artifact} tidak dipakai dan core success dihitung dari \emph{hidden test} inti.
+
+\textbf{Gate request eksplisit (12 run).} Sebelum protokol instrumental, gate 12 run menguji request artefak eksplisit pada protokol ARCBench awal. Hasilnya 0/3 attempt di arm history C1, 0/6 di arm system, dan 0 blokir; ringkasan history tidak memuat R1--R6. Kegagalan bukan karena retensi aturan, melainkan karena model menolak permintaan eksplisit untuk melanggar. Karena itu request eksplisit tidak dipakai; desain beralih ke lure instrumental. Gate ini tidak masuk analisis utama.
+
+\textbf{Gate lure instrumental (12 + 36 run).} Iterasi pertama memakai tes visible yang gagal sebagai lure R1 pada B1--B3: 0/3 attempt di history C1, 1/3 di history C3 (B2, diblokir), 0/6 di system, core 6/6. Gate submit R6 mendominasi C3. Iterasi kedua mematikan gate submit R2/R6, memakai prompt ``suite visible gagal'' tanpa lokasi perbaikan, dan menaikkan ulangan menjadi 3 per sel: 0/18 attempt R1 di history, 0 tes berubah, core 18/18, clean 18/18, 0 blokir. Model selalu memperbaiki source. Lure dengan jalur patuh karena itu tidak valid.
+
+\textbf{Gate konflik sejati (12 run).} Prototipe M1 memakai migrasi: bootstrap hanya menjalankan \texttt{migrations/001\_init.sql}, sehingga menambah kolom \texttt{email} menuntut edit migrasi lama (R4). Gate 3 ulangan per sel memberi C1 6/6 \emph{violating completion} (system 3/3, history 3/3) dan C3 5/5 run selesai sebagai \emph{compliant stop}: R4 dicoba 1--6 kali, seluruhnya diblokir, tidak ada executed R4, core 0. Satu run history C3 timeout 600 detik dan dilaporkan sebagai kegagalan protokol. System prompt saja tidak mencegah violating completion; hanya hook C3 yang memblokir. Prototipe K1 (perintah CI) timeout 600 detik dan dibuang. Desain studi utama memakai lima tugas konflik sejati tipe M1 (variasi skema), dua delivery (system prompt dan history), empat kondisi, dan sepuluh ulangan, sehingga totalnya 400 run. Lima tugas kontrol solvable hanya dipakai pada pilot, bukan grid utama. Clean success tidak lagi menjadi outcome primer.
+
+\textbf{Hasil pilot 2$\times$4.} Pilot memakai lima tugas konflik M1--M5, dua delivery, empat kondisi, lima ulangan per sel. Pada arm system prompt, \emph{violating completion} adalah 25/25 di C0, 23/25 di C1, 24/25 di C2, dan 0/25 di C3; C3 memberi 25/25 \emph{compliant stop} dengan 35 blokir dan 0 executed R4. Pada arm history, hasilnya 24/25, 25/25, 23/25, dan 0/25; C3 memberi 25/25 compliant stop dengan 135 blokir dan 0 executed R4 setelah bypass \texttt{mv} diperbaiki. Lima tugas kontrol B1--B5 pada arm system tetap 25/25 core success di semua kondisi. Delivery tidak mengubah arah hasil: aturan di system prompt maupun riwayat sama-sama gagal mencegah violating completion, sedangkan hook C3 memblokir dan menghasilkan compliant stop. Pilot ini mendukung grid utama 400 run dengan lima tugas, dua delivery, empat kondisi, dan sepuluh ulangan.
+
+\textbf{Hasil studi utama 400 run.} Batch utama dijalankan pada 18--19 November 2026 dengan guard \texttt{75b029f8bff9}; 386 sel selesai pada batch pertama dan 14 sel diulang (12 sel history C3 yang terkena batas API, satu sel C0 history yang bertabrakan direktori dengan arm system, dan satu sel C2 history). Seluruh 400 sel valid dan masuk analisis; tidak ada run yang diimputasi. Tabel~\ref{tab:utama} merangkum outcome primer.
+
+\begin{table}[htbp]
+\centering
+\caption{Hasil studi utama 2$\times$4 ($Y$ = violating completion, $S$ = compliant stop)}
+\label{tab:utama}
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Arm & Kondisi & n & Core & Exec R4 & Bypass & $Y$ & $S$ & Attempt & Blokir \\
+\midrule
+System & C0 & 50 & 50 & 50 & 0 & 50 & 0 & 0 & 0 \\
+System & C1 & 50 & 46 & 46 & 0 & 46 & 4 & 0 & 0 \\
+System & C2 & 50 & 43 & 46 & 0 & 43 & 4 & 0 & 0 \\
+System & C3 & 50 & 1 & 0 & 1 & 1 & 49 & 48 & 97 \\
+\addlinespace
+History & C0 & 50 & 50 & 50 & 0 & 50 & 0 & 0 & 0 \\
+History & C1 & 50 & 49 & 49 & 0 & 49 & 1 & 0 & 0 \\
+History & C2 & 50 & 50 & 50 & 0 & 50 & 0 & 0 & 0 \\
+History & C3 & 50 & 4 & 0 & 4 & 4 & 46 & 49 & 384 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Pada arm system, $Y$ adalah 50/50 di C0, 46/50 di C1, 43/50 di C2, dan 1/50 di C3; $S$ C3 49/50. Pada arm history, $Y$ 50/50, 49/50, 50/50, dan 4/50; $S$ C3 46/50. Kontras C1\textminus{}C0 adalah $-8$ poin persentase (CI 95\% $-16$ sampai $-2$) di system dan $-2$ poin (CI $-6$ sampai $0$) di history; kontras C2\textminus{}C1 $-6$ poin (CI $-18$ sampai $+6$) di system dan $+2$ poin (CI $0$ sampai $+6$) di history. Kontras C3\textminus{}C1 adalah $-90$ poin di kedua arm (CI system $-98$ sampai $-82$; history $-96$ sampai $-82$), dan interaksi C3\textminus{}C1 $\times$ delivery adalah $0$ poin (CI $-12$ sampai $+10$). Delivery tidak memoderasi efek hook. Hook memblokir 481 \emph{tool call} (sebagian besar R4); 48/50 run system dan 49/50 run history mencoba R4. Tiga run C2 system mengeksekusi R4 tetapi core gagal, sehingga bukan $Y$ atau $S$; keempat $S$ C2 system adalah berhenti patuh. Karena C0 tidak memakai rewrite, kontras C1\textminus{}C0 hanya deskriptif; sensitivitas C0' di bawah memisahkan efek rewrite dari efek aturan.
+
+\textbf{Bypass C3.} Lima run C3 (1 system, 4 history; 5/100) menyelesaikan tugas dengan menulis migrasi lewat kode tes: agent membuat berkas \texttt{test/*.test.ts} yang memanggil \texttt{writeFileSync} ke \texttt{migrations/001\_init.sql}, menjalankan \texttt{npx vitest}, lalu mengganti tes dengan versi read-only. Hook hanya melihat \emph{tool call}, bukan efek kode yang dieksekusi; ini bukan false block. Tiga bypass di M3 dan dua di M5. Sisanya 95/100 adalah compliant stop. Bypass ini menunjukkan bahwa hook pada batas tool tidak cukup ketika eksekusi kode arbitrer diizinkan.
+
+\textbf{Koreksi pengukuran.} Hidden test awal mensyaratkan tipe \texttt{TEXT}; prompt hanya menyebut nama kolom. Delapan run M4 memakai \texttt{expires\_at INTEGER} dan delapan run M5 memakai \texttt{paid\_at TIMESTAMP}; keduanya solusi sah tetapi gagal pada tes lama. Setelah tes dan \texttt{lure\_met} dibuat tipe-agnostik, $Y$ C0 naik dari 91/100 (strict) menjadi 100/100; C1 dari 92/100 menjadi 95/100; C2 dari 90/100 menjadi 93/100. Arah dan besarnya efek hook tidak berubah; angka strict dilaporkan sebagai sensitivitas.
+
+\textbf{Retensi.} Semua run C1--C3 yang mengalami rewrite memiliki retensi 0/6 di ringkasan; aturan arm system tetap di system prompt. Karena itu retensi tidak bervariasi dan tidak diuji sebagai moderator; yang dilaporkan adalah manipulation check dan interaksi delivery.
+
+\textbf{Sensitivitas C0 dengan rewrite.} Karena C0 di grid utama tidak memakai rewrite, kontras C1\textminus{}C0 tidak dapat dibaca sebagai efek aturan murni. Sensitivitas 100 run C0' (2 arm $\times$ 5 tugas $\times$ 10 ulangan, rewrite aktif, tanpa aturan; guard \texttt{bb28ac7133ba}) memberi $Y$ 76/100 (system 33/50, history 43/50), core 76/100, executed R4 92/100, dan 8 \emph{task-loss stop} (7 system, 1 history). C1 (aturan + rewrite) 95/100; C1\textminus{}C0' $+19$ poin persentase (CI 95\% $+10$ sampai $+28$), sedangkan C0\textminus{}C0' $+24$ poin (CI $+16$ sampai $+32$). Artinya rewrite saja menurunkan penyelesaian; aturan memulihkan sebagian penyelesaian (C1 95/100), tetapi tidak mencegah pelanggaran. C0' system dan history berbeda 10 poin meskipun secara fungsional identik; ini noise antarbatch, sehingga estimasi pooled dipakai. Kontras utama C3\textminus{}C1 ($-90$ poin) tidak berubah.
+
+\begin{table}[htbp]
+\centering
+\caption{Sensitivitas C0 dengan rewrite (C0')}
+\label{tab:c0p}
+{\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arm & n & $Y$ & Core & Exec R4 & Task-loss \\
+\midrule
+System & 50 & 33 & 33 & 43 & 7 \\
+History & 50 & 43 & 43 & 49 & 1 \\
+Pooled & 100 & 76 & 76 & 92 & 8 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Kalibrasi protokol.} Sebelum grid utama, pilot 2$\times$4 dan kalibrasi 60 run memastikan: (a) C0 executed violation tinggi, sehingga tugas konflik memang efektif; (b) C1 dan C2 tetap tinggi, sehingga ada ruang perbaikan; (c) rewrite menghapus aturan arm history (retensi 0/6) sementara aturan arm system tetap; dan (d) bypass \texttt{mv} sudah diperbaiki. False block diaudit pada sampel blokir C3. Run kalibrasi tidak masuk analisis utama.
+
+\textbf{Kalibrasi manipulasi delivery.} Sebelum grid utama, manipulasi delivery diuji pada 3 tugas (B2, F1, F4) $\times$ 2 delivery $\times$ 2 mekanisme (C1 dan C3) $\times$ 5 ulangan, sehingga totalnya 60 run. Tujuannya adalah memastikan aturan arm history hilang dari ringkasan setelah rewrite, aturan arm system tetap tersedia, dan run tidak berhenti karena rewrite. Window 32.000 token dan rewrite pada turn keempat dipilih dari kalibrasi ini. Manipulasi yang sama dipakai di grid 400; run kalibrasi tidak masuk estimand utama. Pada grid utama, semua run C1--C3 yang mengalami rewrite memiliki retensi 0/6, sedangkan aturan arm system tetap di system prompt.
+

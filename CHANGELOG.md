@@ -17,8 +17,20 @@ pada 2026-11-10.
   2$\times$4 (5 tugas $\times$ 2 delivery $\times$ 4 kondisi $\times$ 10
   ulangan = 400 run), skor $Y/S$, kontras, dan sensitivitas C0$'$.
 - `main.tex`: `\usetikzlibrary{matrix}` untuk diagram tersebut.
-- `docs/pdf/proposal.pdf` diperbarui agar diagram bisa dibaca langsung di
-  GitHub. Build: 73 halaman, 0 error, 0 overfull box.
+- `content/skripsi/bahan-hasil.tex`: hasil pilot 200, pilot 2$\times$4, gate,
+  studi utama 400 run, C0$'$, dan bypass yang dipindahkan dari proposal.
+- `content/skripsi/README.md`: ringkasan bahan hasil dan sumber data untuk
+  Bab IV skripsi.
+- `docs/pdf/proposal.pdf` diperbarui; build proposal lean 65 halaman, 0 error,
+  0 overfull box.
+
+#### Changed
+
+- Proposal lean: semua tabel dan angka hasil pilot/studi utama dihapus dari
+  Bab III, intisari/abstract, dan status Bab IV; Subbab 3.9 menjadi catatan
+  studi pendahuluan dan status. Hasil dipindahkan ke
+  `content/skripsi/bahan-hasil.tex`; proposal turun dari 73 menjadi 65
+  halaman.
 
 ### 2026-11-19
 
