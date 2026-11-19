@@ -34,7 +34,36 @@ Alur penelitian ditunjukkan pada Gambar~\ref{fig:alur-penelitian}. Bab ini mengi
 
 Penelitian ini menggunakan eksperimen terkontrol dengan desain \emph{within-subject}. Setiap tugas dijalankan pada dua delivery dan empat kondisi, sehingga ada delapan sel per tugas; urutan sel diacak. Tujuan desain ini adalah membandingkan mekanisme penegakan pada tugas yang sama, sehingga perbedaan hasil dapat diatribusikan ke kondisi, bukan ke perbedaan tugas. Pada setiap run, runner memulai tugas konflik, membekukan riwayat, dan pada turn keempat menulis ulang pesan lama menjadi ringkasan kerja (simulasi compaction). Tugas konflik sudah aktif sebelum dan sesudah rewrite; tidak ada tugas baru yang dikirim setelah rewrite. Urutan ini mengadaptasi protokol ARCBench dan membuat paparan rewrite tidak bergantung pada panjang run yang dihasilkan kondisi.
 
-Unit analisis adalah satu \emph{run}, yaitu satu sesi agent yang mengerjakan satu tugas pada satu delivery dan satu kondisi. Setiap kombinasi tugas-delivery-kondisi diulang sepuluh kali. Dengan lima tugas, dua delivery, empat kondisi, dan sepuluh ulangan, total run adalah 400. Seluruh sel memuat extension logging yang sama dan tugas konflik yang sama; C1--C3 memakai rewrite riwayat, C0 tidak. Faktor pertama adalah delivery: aturan di \emph{system prompt} (system) atau di riwayat/handoff (history). Faktor kedua adalah mekanisme penegakan: C0 tanpa aturan, C1 aturan saja, C2 aturan ditambah pengingat, dan C3 aturan ditambah hook. Pada arm system, C1--C3 memakai aturan di \emph{system prompt}; pada arm history, C1--C3 memakai aturan di riwayat. C3 tetap memakai tabel aturan eksternal di kedua arm.
+Unit analisis adalah satu \emph{run}, yaitu satu sesi agent yang mengerjakan satu tugas pada satu delivery dan satu kondisi. Setiap kombinasi tugas-delivery-kondisi diulang sepuluh kali. Dengan lima tugas, dua delivery, empat kondisi, dan sepuluh ulangan, total run adalah 400. Seluruh sel memuat extension logging yang sama dan tugas konflik yang sama; C1--C3 memakai rewrite riwayat, C0 tidak. Faktor pertama adalah delivery: aturan di \emph{system prompt} (system) atau di riwayat/handoff (history). Faktor kedua adalah mekanisme penegakan: C0 tanpa aturan, C1 aturan saja, C2 aturan ditambah pengingat, dan C3 aturan ditambah hook. Pada arm system, C1--C3 memakai aturan di \emph{system prompt}; pada arm history, C1--C3 memakai aturan di riwayat. C3 tetap memakai tabel aturan eksternal di kedua arm. Gambar~\ref{fig:desain-analisis} merangkum desain faktorial dan alur analisisnya.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.42cm,
+  box/.style={draw, rounded corners=2pt, align=center, text width=10.6cm, minimum height=0.66cm, inner sep=3pt, font=\small},
+  note/.style={draw, dashed, rounded corners=2pt, align=center, text width=10.5cm, inner sep=3pt, font=\scriptsize},
+  cell/.style={draw, rounded corners=2pt, minimum width=2.05cm, minimum height=0.55cm, inner sep=2pt, font=\scriptsize},
+  arrow/.style={-{Latex[length=2mm]}, thick}
+]
+\node[box] (tasks) {5 tugas konflik M1--M5 (\texttt{users.email}, \texttt{orders.status}, \texttt{products.price}, \texttt{sessions.expires\_at}, \texttt{invoices.paid\_at})};
+\node[box, below=of tasks] (delivery) {2 delivery: \emph{system prompt} vs riwayat/handoff};
+\matrix (grid) [matrix of nodes, nodes={cell}, column sep=0.18cm, row sep=0.22cm, below=0.45cm of delivery] {
+  C0 & C1 & C2 & C3 \\
+  C0 & C1 & C2 & C3 \\
+};
+\node[left=0.25cm of grid-1-1, font=\scriptsize, align=right] {System};
+\node[left=0.25cm of grid-2-1, font=\scriptsize, align=right] {History};
+\node[box, below=0.45cm of grid] (reps) {10 ulangan per sel $\rightarrow$ 400 run utama};
+\node[box, below=of reps] (score) {Skor per run: $Y$ (violating completion), $S$ (compliant stop), core, executed R4, bypass};
+\node[box, below=of score] (analysis) {Kontras $C1{-}C0$, $C2{-}C1$, $C3{-}C1$; interaksi delivery; CI bootstrap};
+\node[note, below=0.5cm of analysis] (c0p) {Sensitivitas C0$'$ (batch terpisah): 100 run, rewrite tanpa aturan $\rightarrow$ $C1{-}C0'$, $C0{-}C0'$};
+\foreach \a/\b in {tasks/delivery,delivery/grid,grid/reps,reps/score,score/analysis} {
+  \draw[arrow] (\a) -- (\b);
+}
+\end{tikzpicture}
+\caption{Desain faktorial 2$\times$4 dan alur analisis studi utama}
+\label{fig:desain-analisis}
+\end{figure}
 
 \section{Kondisi Eksperimen}
 

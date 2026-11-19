@@ -9,6 +9,17 @@ pada 2026-11-10.
 
 ## Unreleased
 
+### 2026-11-20
+
+#### Added
+
+- Gambar `fig:desain-analisis` di Bab III: diagram alur desain faktorial
+  2$\times$4 (5 tugas $\times$ 2 delivery $\times$ 4 kondisi $\times$ 10
+  ulangan = 400 run), skor $Y/S$, kontras, dan sensitivitas C0$'$.
+- `main.tex`: `\usetikzlibrary{matrix}` untuk diagram tersebut.
+- `docs/pdf/proposal.pdf` diperbarui agar diagram bisa dibaca langsung di
+  GitHub. Build: 73 halaman, 0 error, 0 overfull box.
+
 ### 2026-11-19
 
 #### Changed
