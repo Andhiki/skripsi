@@ -46,6 +46,11 @@ make build
 echo "[pre-push] build progress..."
 make progress
 
+if [ -f content/skripsi/main.tex ]; then
+  echo "[pre-push] build skripsi..."
+  make skripsi
+fi
+
 if command -v pandoc >/dev/null 2>&1; then
   echo "[pre-push] markdown..."
   make markdown

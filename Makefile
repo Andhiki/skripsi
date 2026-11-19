@@ -12,18 +12,21 @@ TEX     := content/proposal/main.tex
 PDF     := content/proposal/main.pdf
 PROG    := content/progress/main.tex
 PROGPDF := content/progress/main.pdf
+SKRIPSI := content/skripsi/main.tex
+SKRIPSIPDF := content/skripsi/main.pdf
 FLAGS   := -cd -pdf -synctex=1 -interaction=nonstopmode -file-line-error
 SUMATRA := /mnt/c/Users/LENOVO/AppData/Local/SumatraPDF/SumatraPDF.exe
 MDDIR   := tmp/markdown
 
-.PHONY: help build rebuild watch view progress markdown publish-pdf install-hooks clean
+.PHONY: help build rebuild watch view progress skripsi markdown publish-pdf install-hooks clean
 
 help:
 	@echo "make build   - compile the proposal once (latexmk -pdf)"
 	@echo "make view    - open the PDF in SumatraPDF (reuses the window)"
 	@echo "make watch   - recompile on save (latexmk -pvc), Ctrl+C to stop"
 	@echo "make progress- build the progress report (content/progress)"
-	@echo "make markdown- convert proposal/progress to Markdown (needs pandoc)"
+	@echo "make skripsi - build the thesis (content/skripsi/main.tex)"
+	@echo "make markdown- convert proposal/progress/skripsi to Markdown (needs pandoc)"
 	@echo "make publish-pdf - copy PDFs to docs/pdf for GitHub review"
 	@echo "make install-hooks - aktifkan pre-push build check"
 	@echo "make rebuild - clean then build (use when latexmk refuses to retry)"
@@ -39,15 +42,33 @@ rebuild:
 progress:
 	$(LATEXMK) $(FLAGS) $(PROG)
 
+skripsi:
+	@if [ ! -f "$(SKRIPSI)" ]; then \
+		echo "content/skripsi/main.tex belum ada."; \
+		exit 1; \
+	fi
+	$(LATEXMK) $(FLAGS) $(SKRIPSI)
+
 markdown:
 	mkdir -p $(MDDIR)
 	python3 scripts/build_markdown.py $(TEX) $(MDDIR)/proposal.md
 	python3 scripts/build_markdown.py $(PROG) $(MDDIR)/progress.md
+	@if [ -f "$(SKRIPSI)" ]; then \
+		python3 scripts/build_markdown.py $(SKRIPSI) $(MDDIR)/skripsi.md; \
+	else \
+		echo "content/skripsi/main.tex belum ada; skripsi.md dilewati"; \
+	fi
 
 publish-pdf: build progress
 	mkdir -p docs/pdf
 	cp $(PDF) docs/pdf/proposal.pdf
 	cp $(PROGPDF) docs/pdf/progress.pdf
+	@if [ -f "$(SKRIPSI)" ]; then \
+		$(MAKE) skripsi; \
+		cp $(SKRIPSIPDF) docs/pdf/skripsi.pdf; \
+	else \
+		echo "content/skripsi/main.tex belum ada; skripsi.pdf dilewati"; \
+	fi
 	@echo "PDF review copies updated: docs/pdf/"
 
 install-hooks:
@@ -64,5 +85,6 @@ watch:
 clean:
 	$(LATEXMK) -cd -C $(TEX)
 	$(LATEXMK) -cd -C $(PROG)
+	@if [ -f "$(SKRIPSI)" ]; then $(LATEXMK) -cd -C $(SKRIPSI); fi
 	rm -f content/proposal/main.nlo content/proposal/main.nls
 	rm -rf $(MDDIR)

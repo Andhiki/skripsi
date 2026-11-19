@@ -71,14 +71,15 @@ Tidak ada CI otomatis. Semua build dilakukan lokal:
 ```sh
 make rebuild      # PDF proposal
 make progress     # PDF laporan progres
-make markdown     # Markdown proposal + progress (butuh pandoc)
+make skripsi      # PDF skripsi (content/skripsi/main.tex)
+make markdown     # Markdown proposal + progress + skripsi (butuh pandoc)
 make publish-pdf  # salin PDF ke docs/pdf untuk review di GitHub
 make install-hooks# pre-push build check (opsional)
 ```
 
-Untuk skripsi nanti, tambahkan `content/skripsi/main.tex` dan target
-Makefile yang sesuai; tidak ada workflow CI yang menemukan dokumen baru
-secara otomatis.
+Target `make skripsi` sudah disiapkan; tinggal tambahkan
+`content/skripsi/main.tex`. `make markdown` dan `make publish-pdf` otomatis
+menyertakan skripsi bila file itu ada.
 
 ## Git hooks (opsional)
 
