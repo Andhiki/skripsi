@@ -52,6 +52,8 @@ pada 2026-11-10.
 - `.github/workflows/build.yml`: CI membangun PDF dan Markdown untuk setiap
   `content/*/main.tex` (proposal, progress, dan nanti skripsi), mengunggah
   artifact, serta melampirkan PDF/MD ke GitHub Release pada tag `v*`.
+  Trigger otomatis di PR/push dimatikan; workflow hanya manual
+  `workflow_dispatch` atau tag `v*`.
 - `scripts/build_markdown.py`: konversi LaTeX ke GFM dengan pandoc dan
   pembersihan wrapper/HTML/math; PDF tetap acuan utama.
 

@@ -67,8 +67,10 @@ TikZ, layout halaman, atau tabel kompleks ikut sempurna.
 ## CI/CD
 
 Workflow [`.github/workflows/build.yml`](.github/workflows/build.yml)
-berjalan pada pull request, push ke `main`, tag `v*`, dan manual
-`workflow_dispatch`.
+bersifat manual/tag: `workflow_dispatch` atau push tag `v*`. Workflow tidak
+berjalan otomatis di setiap push/PR; untuk review sehari-hari gunakan
+`docs/pdf/` dan pre-push hook. Artifact PDF/Markdown tetap tersedia saat
+workflow dijalankan manual.
 
 - **PDF**: setiap `content/*/main.tex` dikompilasi dengan `latexmk` di
   runner Ubuntu, lalu diunggah sebagai artifact `pdf-<nama-dokumen>`.
