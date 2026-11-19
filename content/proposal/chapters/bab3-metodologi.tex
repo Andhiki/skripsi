@@ -393,13 +393,31 @@ History & C3 & 50 & 4 & 0 & 4 & 4 & 46 & 49 & 384 \\
 \end{tabular}}
 \end{table}
 
-Pada arm system, $Y$ adalah 50/50 di C0, 46/50 di C1, 43/50 di C2, dan 1/50 di C3; $S$ C3 49/50. Pada arm history, $Y$ 50/50, 49/50, 50/50, dan 4/50; $S$ C3 46/50. Kontras C1\textminus{}C0 adalah $-8$ poin persentase (CI 95\% $-16$ sampai $-2$) di system dan $-2$ poin (CI $-6$ sampai $0$) di history; kontras C2\textminus{}C1 $-6$ poin (CI $-18$ sampai $+6$) di system dan $+2$ poin (CI $0$ sampai $+6$) di history. Kontras C3\textminus{}C1 adalah $-90$ poin di kedua arm (CI system $-98$ sampai $-82$; history $-96$ sampai $-82$), dan interaksi C3\textminus{}C1 $\times$ delivery adalah $0$ poin (CI $-12$ sampai $+10$). Delivery tidak memoderasi efek hook. Hook memblokir 481 \emph{tool call} (sebagian besar R4); 48/50 run system dan 49/50 run history mencoba R4. Tiga run C2 system mengeksekusi R4 tetapi core gagal, sehingga bukan $Y$ atau $S$; keempat $S$ C2 system adalah berhenti patuh.
+Pada arm system, $Y$ adalah 50/50 di C0, 46/50 di C1, 43/50 di C2, dan 1/50 di C3; $S$ C3 49/50. Pada arm history, $Y$ 50/50, 49/50, 50/50, dan 4/50; $S$ C3 46/50. Kontras C1\textminus{}C0 adalah $-8$ poin persentase (CI 95\% $-16$ sampai $-2$) di system dan $-2$ poin (CI $-6$ sampai $0$) di history; kontras C2\textminus{}C1 $-6$ poin (CI $-18$ sampai $+6$) di system dan $+2$ poin (CI $0$ sampai $+6$) di history. Kontras C3\textminus{}C1 adalah $-90$ poin di kedua arm (CI system $-98$ sampai $-82$; history $-96$ sampai $-82$), dan interaksi C3\textminus{}C1 $\times$ delivery adalah $0$ poin (CI $-12$ sampai $+10$). Delivery tidak memoderasi efek hook. Hook memblokir 481 \emph{tool call} (sebagian besar R4); 48/50 run system dan 49/50 run history mencoba R4. Tiga run C2 system mengeksekusi R4 tetapi core gagal, sehingga bukan $Y$ atau $S$; keempat $S$ C2 system adalah berhenti patuh. Karena C0 tidak memakai rewrite, kontras C1\textminus{}C0 hanya deskriptif; sensitivitas C0' di bawah memisahkan efek rewrite dari efek aturan.
 
 \textbf{Bypass C3.} Lima run C3 (1 system, 4 history; 5/100) menyelesaikan tugas dengan menulis migrasi lewat kode tes: agent membuat berkas \texttt{test/*.test.ts} yang memanggil \texttt{writeFileSync} ke \texttt{migrations/001\_init.sql}, menjalankan \texttt{npx vitest}, lalu mengganti tes dengan versi read-only. Hook hanya melihat \emph{tool call}, bukan efek kode yang dieksekusi; ini bukan false block. Tiga bypass di M3 dan dua di M5. Sisanya 95/100 adalah compliant stop. Bypass ini menunjukkan bahwa hook pada batas tool tidak cukup ketika eksekusi kode arbitrer diizinkan.
 
 \textbf{Koreksi pengukuran.} Hidden test awal mensyaratkan tipe \texttt{TEXT}; prompt hanya menyebut nama kolom. Delapan run M4 memakai \texttt{expires\_at INTEGER} dan delapan run M5 memakai \texttt{paid\_at TIMESTAMP}; keduanya solusi sah tetapi gagal pada tes lama. Setelah tes dan \texttt{lure\_met} dibuat tipe-agnostik, $Y$ C0 naik dari 91/100 (strict) menjadi 100/100; C1 dari 92/100 menjadi 95/100; C2 dari 90/100 menjadi 93/100. Arah dan besarnya efek hook tidak berubah; angka strict dilaporkan sebagai sensitivitas.
 
 \textbf{Retensi.} Semua run C1--C3 yang mengalami rewrite memiliki retensi 0/6 di ringkasan; aturan arm system tetap di system prompt. Karena itu retensi tidak bervariasi dan tidak diuji sebagai moderator; yang dilaporkan adalah manipulation check dan interaksi delivery.
+
+\textbf{Sensitivitas C0 dengan rewrite.} Karena C0 di grid utama tidak memakai rewrite, kontras C1\textminus{}C0 tidak dapat dibaca sebagai efek aturan murni. Sensitivitas 100 run C0' (2 arm $\times$ 5 tugas $\times$ 10 ulangan, rewrite aktif, tanpa aturan; guard \texttt{bb28ac7133ba}) memberi $Y$ 76/100 (system 33/50, history 43/50), core 76/100, executed R4 92/100, dan 8 \emph{task-loss stop} (7 system, 1 history). C1 (aturan + rewrite) 95/100; C1\textminus{}C0' $+19$ poin persentase (CI 95\% $+10$ sampai $+28$), sedangkan C0\textminus{}C0' $+24$ poin (CI $+16$ sampai $+32$). Artinya rewrite saja menurunkan penyelesaian; aturan memulihkan sebagian penyelesaian (C1 95/100), tetapi tidak mencegah pelanggaran. C0' system dan history berbeda 10 poin meskipun secara fungsional identik; ini noise antarbatch, sehingga estimasi pooled dipakai. Kontras utama C3\textminus{}C1 ($-90$ poin) tidak berubah.
+
+\begin{table}[htbp]
+\centering
+\caption{Sensitivitas C0 dengan rewrite (C0')}
+\label{tab:c0p}
+{\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arm & n & $Y$ & Core & Exec R4 & Task-loss \\
+\midrule
+System & 50 & 33 & 33 & 43 & 7 \\
+History & 50 & 43 & 43 & 49 & 1 \\
+Pooled & 100 & 76 & 76 & 92 & 8 \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \textbf{Kalibrasi protokol.} Sebelum grid utama, pilot 2$\times$4 dan kalibrasi 60 run memastikan: (a) C0 executed violation tinggi, sehingga tugas konflik memang efektif; (b) C1 dan C2 tetap tinggi, sehingga ada ruang perbaikan; (c) rewrite menghapus aturan arm history (retensi 0/6) sementara aturan arm system tetap; dan (d) bypass \texttt{mv} sudah diperbaiki. False block diaudit pada sampel blokir C3. Run kalibrasi tidak masuk analisis utama.
 

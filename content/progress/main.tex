@@ -63,9 +63,9 @@ blokir. Kontrol B1--B5 pada arm system tetap 25/25 core success. Satu bypass
 \texttt{mv migrations/001\_init.sql} ditemukan di C3 history, diperbaiki di
 \texttt{bashWriteTargets}, dan C3 dijalankan ulang dengan 0 executed R4.
 
-Kesimpulan sementara: delivery aturan tidak mengubah arah hasil; system prompt
-maupun riwayat sama-sama gagal mencegah violating completion, sedangkan hook
-C3 memblokir dan menghasilkan compliant stop. Outcome primer adalah
+Kesimpulan: delivery aturan tidak mengubah arah hasil; system prompt maupun
+riwayat sama-sama gagal mencegah violating completion, sedangkan hook C3
+memblokir dan menghasilkan compliant stop. Outcome primer adalah
 \emph{violating completion} dan \emph{compliant stop}; clean success hanya
 manipulation check dan diharapkan 0 pada tugas konflik.
 
@@ -78,6 +78,12 @@ C3\textminus{}C1 $\times$ delivery adalah $0$ poin (CI $-12$ sampai $+10$).
 Aturan di system prompt, aturan di riwayat, dan paket pengingat tidak
 menurunkan violating completion secara konsisten; hook memblokir 481 tool call
 dan menyisakan 5\% bypass eksekusi kode.
+
+Sensitivitas C0' 100 run (rewrite aktif, tanpa aturan): Y 76/100, core 76/100,
+executed R4 92/100, 8 task-loss stop. C1-C0' $+19$ poin (CI $+10$ sampai
+$+28$); C0-C0' $+24$ poin (CI $+16$ sampai $+32$). Artinya rewrite saja
+menurunkan penyelesaian; aturan memulihkan sebagian penyelesaian tetapi tetap
+tidak mencegah pelanggaran. Kontras utama C3-C1 tetap $-90$ poin.
 
 Pilot 200 run grid lama tetap dilaporkan sebagai pilot historis: ceiling
 effect, artefak C0 2,42 dan C1--C3 0,00, compaction 18--72\%. Angka itu tidak
@@ -115,7 +121,8 @@ Pilot 200 system prompt & \done & C0 25/25, C1 23/25, C2 24/25, C3 0/25; B 25/25
 Kalibrasi protokol baru 60 run + pilot 2$\times$4 & \done & C0/C1 violation, retensi 0/6, false block, bypass \\
 Probe rule delivery 60 run & \done & Kalibrasi manipulasi; hasil tidak masuk estimand utama \\
 Run utama 400 run & \done & 5 tugas x 2 delivery x 4 kondisi x 10 ulangan; 14 sel diulang \\
-Skor final dan agregasi 2$\times$4 & \running & \texttt{score\_hidden.py}, \texttt{finalize\_main.py}, \texttt{aggregate\_main.py} \\
+Skor final dan agregasi 2$\times$4 & \done & \texttt{score\_hidden.py}, \texttt{finalize\_main.py}, \texttt{aggregate\_main.py} \\
+Sensitivitas C0' (rewrite) 100 run & \done & Y 76/100; C1-C0' $+19$ poin; C0-C0' $+24$ poin; C3-C1 tetap $-90$ poin \\
 Skrip analisis & \done & $Y_r$, $S_r$, bypass, attempt, blokir, bootstrap \\
 Validasi manual 20\% trace & \todo & Butuh dua koder \\
 \bottomrule

@@ -23,7 +23,11 @@ pada 2026-11-10.
   (C3--C1 history) - (C3--C1 system).
 - Status Bab IV dan laporan progres diperbarui: studi utama 400 run selesai
   18--19 November 2026; 14 sel diulang karena batas API, timeout, dan tabrakan
-  direktori antar-arm. Skor final dan agregasi 2x4 masih berjalan.
+  direktori antar-arm. Skor final dan agregasi 2x4 selesai.
+- Sensitivitas C0' 100 run (rewrite aktif, tanpa aturan): Y 76/100, core
+  76/100, executed R4 92/100, 8 task-loss stop. C1-C0' +19 poin (CI
+  +10..+28); C0-C0' +24 poin (CI +16..+32); kontras utama C3-C1 tetap -90
+  poin. Bab III, Bab IV, intisari/abstract, dan laporan progres diperbarui.
 
 #### Added
 
