@@ -1,0 +1,123 @@
+name: Build thesis documents
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  discover:
+    name: Discover documents
+    runs-on: ubuntu-latest
+    outputs:
+      docs: ${{ steps.docs.outputs.docs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: docs
+        run: |
+          python3 - <<'PY' > /tmp/docs.json
+          import json
+          from pathlib import Path
+          docs = sorted(p.parent.name for p in Path("content").glob("*/main.tex"))
+          print(json.dumps(docs))
+          PY
+          echo "docs=$(cat /tmp/docs.json)" >> "$GITHUB_OUTPUT"
+          cat /tmp/docs.json
+
+  pdf:
+    name: PDF (${{ matrix.doc }})
+    needs: discover
+    strategy:
+      fail-fast: false
+      matrix:
+        doc: ${{ fromJSON(needs.discover.outputs.docs) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile ${{ matrix.doc }}.pdf
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: content/${{ matrix.doc }}
+          args: -pdf -interaction=nonstopmode -file-line-error
+
+      - name: Collect PDF
+        run: |
+          mkdir -p artifacts
+          cp "content/${{ matrix.doc }}/main.pdf" "artifacts/${{ matrix.doc }}.pdf"
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf-${{ matrix.doc }}
+          path: artifacts/${{ matrix.doc }}.pdf
+          if-no-files-found: error
+
+  markdown:
+    name: Markdown
+    needs: discover
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pandoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+
+      - name: Convert to Markdown
+        env:
+          DOCS: ${{ needs.discover.outputs.docs }}
+        run: |
+          mkdir -p artifacts
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+
+          for doc in json.loads(os.environ["DOCS"]):
+              tex = f"content/{doc}/main.tex"
+              out = f"artifacts/{doc}.md"
+              print(f"== {doc} ==", flush=True)
+              subprocess.run(
+                  ["python3", "scripts/build_markdown.py", tex, out],
+                  check=True,
+              )
+          PY
+
+      - name: Upload Markdown
+        uses: actions/upload-artifact@v4
+        with:
+          name: markdown
+          path: artifacts/*.md
+          if-no-files-found: error
+
+  release:
+    name: Attach artifacts to release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [pdf, markdown]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Create or update release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/**
+          generate_release_notes: true

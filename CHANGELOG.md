@@ -28,6 +28,9 @@ pada 2026-11-10.
   76/100, executed R4 92/100, 8 task-loss stop. C1-C0' +19 poin (CI
   +10..+28); C0-C0' +24 poin (CI +16..+32); kontras utama C3-C1 tetap -90
   poin. Bab III, Bab IV, intisari/abstract, dan laporan progres diperbarui.
+- `Makefile`: target `make markdown` dan pembersihan `tmp/markdown` pada
+  `make clean`.
+- `README.md`: dokumentasi CI/CD, artifact, dan batas konversi Markdown.
 
 #### Added
 
@@ -40,6 +43,11 @@ pada 2026-11-10.
   membandingkan desain PDF lama (system prompt/pengingat/hook, 10 tugas F/B,
   burden/clean success) dengan state sekarang (true-conflict 2x4, Y/S, C0'
   sensitivitas), beserta argumen dan bukti gate untuk pivot.
+- `.github/workflows/build.yml`: CI membangun PDF dan Markdown untuk setiap
+  `content/*/main.tex` (proposal, progress, dan nanti skripsi), mengunggah
+  artifact, serta melampirkan PDF/MD ke GitHub Release pada tag `v*`.
+- `scripts/build_markdown.py`: konversi LaTeX ke GFM dengan pandoc dan
+  pembersihan wrapper/HTML/math; PDF tetap acuan utama.
 
 ### 2026-11-16
 

@@ -14,14 +14,16 @@ PROG    := content/progress/main.tex
 PROGPDF := content/progress/main.pdf
 FLAGS   := -cd -pdf -synctex=1 -interaction=nonstopmode -file-line-error
 SUMATRA := /mnt/c/Users/LENOVO/AppData/Local/SumatraPDF/SumatraPDF.exe
+MDDIR   := tmp/markdown
 
-.PHONY: help build rebuild watch view progress clean
+.PHONY: help build rebuild watch view progress markdown clean
 
 help:
 	@echo "make build   - compile the proposal once (latexmk -pdf)"
 	@echo "make view    - open the PDF in SumatraPDF (reuses the window)"
 	@echo "make watch   - recompile on save (latexmk -pvc), Ctrl+C to stop"
 	@echo "make progress- build the progress report (content/progress)"
+	@echo "make markdown- convert proposal/progress to Markdown (needs pandoc)"
 	@echo "make rebuild - clean then build (use when latexmk refuses to retry)"
 	@echo "make clean   - remove build artifacts"
 
@@ -35,6 +37,11 @@ rebuild:
 progress:
 	$(LATEXMK) $(FLAGS) $(PROG)
 
+markdown:
+	mkdir -p $(MDDIR)
+	python3 scripts/build_markdown.py $(TEX) $(MDDIR)/proposal.md
+	python3 scripts/build_markdown.py $(PROG) $(MDDIR)/progress.md
+
 view:
 	$(SUMATRA) -reuse-instance "$$(wslpath -w $(abspath $(PDF)))"
 
@@ -45,3 +52,4 @@ clean:
 	$(LATEXMK) -cd -C $(TEX)
 	$(LATEXMK) -cd -C $(PROG)
 	rm -f content/proposal/main.nlo content/proposal/main.nls
+	rm -rf $(MDDIR)

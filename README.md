@@ -56,8 +56,31 @@ make build     # kompilasi sekali
 make rebuild   # clean lalu build (dipakai kalau latexmk menolak retry)
 make view      # buka PDF di SumatraPDF (memakai instance yang sudah ada)
 make watch     # kompilasi ulang setiap kali disimpan; Ctrl+C untuk berhenti
+make markdown  # konversi proposal + progress ke Markdown (butuh pandoc)
 make clean     # hapus artefak build
 ```
+
+`make markdown` menulis ke `tmp/markdown/` dan membutuhkan `pandoc` di
+`PATH`. PDF tetap menjadi acuan utama; konversi Markdown tidak menjamin
+TikZ, layout halaman, atau tabel kompleks ikut sempurna.
+
+## CI/CD
+
+Workflow [`.github/workflows/build.yml`](.github/workflows/build.yml)
+berjalan pada pull request, push ke `main`, tag `v*`, dan manual
+`workflow_dispatch`.
+
+- **PDF**: setiap `content/*/main.tex` dikompilasi dengan `latexmk` di
+  runner Ubuntu, lalu diunggah sebagai artifact `pdf-<nama-dokumen>`.
+- **Markdown**: setiap dokumen dikonversi dengan `pandoc` ke GFM dan
+  diunggah sebagai artifact `markdown`.
+- **Release**: push tag `v*` mengunduh semua artifact dan melampirkan PDF/MD
+  ke GitHub Release.
+- Menambah `content/skripsi/main.tex` otomatis menambahkan dokumen itu ke
+  matrix PDF dan konversi Markdown tanpa mengubah workflow.
+
+Artifact bisa diunduh dari halaman run GitHub Actions. Untuk build lokal,
+gunakan `make rebuild` (PDF) dan `make markdown` (Markdown).
 
 Live preview memakai dua terminal:
 
