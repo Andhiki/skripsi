@@ -16,7 +16,7 @@ FLAGS   := -cd -pdf -synctex=1 -interaction=nonstopmode -file-line-error
 SUMATRA := /mnt/c/Users/LENOVO/AppData/Local/SumatraPDF/SumatraPDF.exe
 MDDIR   := tmp/markdown
 
-.PHONY: help build rebuild watch view progress markdown clean
+.PHONY: help build rebuild watch view progress markdown publish-pdf clean
 
 help:
 	@echo "make build   - compile the proposal once (latexmk -pdf)"
@@ -24,6 +24,7 @@ help:
 	@echo "make watch   - recompile on save (latexmk -pvc), Ctrl+C to stop"
 	@echo "make progress- build the progress report (content/progress)"
 	@echo "make markdown- convert proposal/progress to Markdown (needs pandoc)"
+	@echo "make publish-pdf - copy PDFs to docs/pdf for GitHub review"
 	@echo "make rebuild - clean then build (use when latexmk refuses to retry)"
 	@echo "make clean   - remove build artifacts"
 
@@ -41,6 +42,12 @@ markdown:
 	mkdir -p $(MDDIR)
 	python3 scripts/build_markdown.py $(TEX) $(MDDIR)/proposal.md
 	python3 scripts/build_markdown.py $(PROG) $(MDDIR)/progress.md
+
+publish-pdf: build progress
+	mkdir -p docs/pdf
+	cp $(PDF) docs/pdf/proposal.pdf
+	cp $(PROGPDF) docs/pdf/progress.pdf
+	@echo "PDF review copies updated: docs/pdf/"
 
 view:
 	$(SUMATRA) -reuse-instance "$$(wslpath -w $(abspath $(PDF)))"

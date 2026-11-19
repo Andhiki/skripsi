@@ -82,6 +82,19 @@ berjalan pada pull request, push ke `main`, tag `v*`, dan manual
 Artifact bisa diunduh dari halaman run GitHub Actions. Untuk build lokal,
 gunakan `make rebuild` (PDF) dan `make markdown` (Markdown).
 
+## PDF review copies
+
+GitHub merender PDF yang dilacak di repository langsung di browser (tidak
+perlu mengunduh zip artifact). `make publish-pdf` menyalin hasil build
+terbaru ke `docs/pdf/`; commit dan push folder itu untuk memperbarui review
+copy.
+
+- [Proposal PDF](docs/pdf/proposal.pdf)
+- [Laporan progres PDF](docs/pdf/progress.pdf)
+
+PDF di `content/**/main.pdf` tetap diabaikan git; hanya salinan review di
+`docs/pdf/` yang dilacak.
+
 Live preview memakai dua terminal:
 
 ```sh
