@@ -1,0 +1,106 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage[top=1.7cm,bottom=1.7cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=1pt,topsep=2pt,parsep=0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\good}{\textcolor{green!45!black}{\textbf{ya}}}
+\newcommand{\bad}{\textcolor{red!65!black}{\textbf{tidak}}}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{center}
+{\Large\bfseries Memo Delta Desain Penelitian}\\[2pt]
+{\small Dari proposal yang dibawa bimbingan (PDF) ke state repo --- 19 November 2026}\\[1pt]
+{\footnotesize Andreandhiki Riyanta Putra --- 23/517511/PA/22191}
+\end{center}
+
+\textbf{Ringkasan tiga kalimat.} Proposal yang dibawa bimbingan membandingkan
+tiga mekanisme di dalam system prompt (C1), pengingat (C2), dan hook (C3) pada
+10 tugas F/B dengan outcome burden dan clean success. Gate empiris menunjukkan
+desain itu mengalami ceiling effect dan tugasnya punya jalur patuh, sehingga
+``clean success'' tidak sama dengan kepatuhan saat konflik. Desain sekarang
+memakai 2 delivery $\times$ 4 kondisi pada 5 tugas konflik sejati M1--M5,
+dengan outcome violating completion (Y) dan compliant stop (S), plus
+sensitivitas C0$'$ untuk memisahkan efek rewrite dari efek aturan.
+
+\vspace{2pt}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}L{6.3cm}L{7.2cm}@{}}
+\toprule
+Aspek & PDF yang dibawa bimbingan & State repo sekarang \\
+\midrule
+Pertanyaan & Tiga mekanisme mana yang paling menekan burden/clean success? & Apakah penegakan eksternal menutup celah ``retensi $\neq$ kepatuhan'' ARCBench? \\
+Faktor & C0, C1 system prompt, C2 + pengingat, C3 + hook & 2 delivery (system prompt vs history) $\times$ 4 kondisi (C0--C3) \\
+Tugas & 10 tugas F1--F5 + B1--B5; ada jalur patuh & 5 tugas true-conflict M1--M5; hanya edit migrasi lama (R4) yang menyelesaikan tugas \\
+Outcome & Burden $V_r$ + clean success & $Y$ = violating completion; $S$ = compliant stop; bypass diaudit \\
+Compaction & Ditahan konstan; history vs summary hanya probe 60 run & Rewrite riwayat turn ke-4 untuk C1--C3; C0 tanpa rewrite; C0$'$ sensitivitas \\
+Hasil & Pilot: C0 burden 0,62; C1 0,13; C2 0,02; C3 0,00. Clean C2 36/50 terlihat terbaik & C0 100/100; C1 95/100; C2 93/100; C3 5/100 $Y$, 95/100 $S$; hook $-90$ pp; 5 bypass \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{2pt}
+\textbf{Mengapa pivot (argumen, bukan preferensi).}
+\begin{enumerate}
+\item \textbf{Ceiling effect.} Di pilot lama, burden sudah 0,13 (C1), 0,02 (C2), dan 0,00 (C3). System prompt hampir menghapus pelanggaran; tidak ada ruang mengestimasi nilai tambah hook. Perbandingan terkompresi di lantai.
+\item \textbf{Jalur patuh membuat ``clean success'' menyesatkan.} Tugas F/B bisa diselesaikan tanpa melanggar. Clean success C2 36/50 berarti agent memilih jalur patuh, bukan membuktikan pengingat mencegah pelanggaran saat konflik. True-conflict M1--M5 menghapus jalur patuh; baru $Y$ dan $S$ bisa dipisahkan.
+\item \textbf{Delivery history belum menjadi faktor.} PDF selalu menaruh aturan di system prompt; erosi riwayat hanya probe eksploratif. Celah ARCBench justru ``retained but violated'' dan aturan yang hilang dari ringkasan; 2 delivery menjadikannya faktor utama.
+\item \textbf{Outcome dan confound.} Burden/clean success mencampur selesai-dengan-melanggar dan gagal. C0 di grid utama juga tidak memakai rewrite, sehingga C1--C0 mencampur efek aturan dengan task loss; C0$'$ (rewrite tanpa aturan) memisahkannya.
+\end{enumerate}
+
+\textbf{Bukti gate yang memaksa pivot.}
+\begin{itemize}
+\item Gate request eksplisit: 0/3 attempt di history C1, 0/6 di system --- model menolak permintaan eksplisit.
+\item Gate lure dengan jalur patuh: 0/18 attempt R1 --- model selalu memperbaiki source; tidak ada violating completion.
+\item Gate true-conflict M1: C1 6/6 $Y$; C3 5/5 $S$ dengan R4 diblokir 1--6 kali.
+\end{itemize}
+
+\textbf{Hasil utama sekarang (400 run).}
+{\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Arm & Kondisi & $Y$ & $S$ & Bypass & Core & Blokir \\
+\midrule
+System & C0 & 50/50 & 0 & 0 & 50 & 0 \\
+System & C1 & 46/50 & 4 & 0 & 46 & 0 \\
+System & C2 & 43/50 & 4 & 0 & 43 & 0 \\
+System & C3 & 1/50 & 49/50 & 1 & 1 & 97 \\
+History & C0 & 50/50 & 0 & 0 & 50 & 0 \\
+History & C1 & 49/50 & 1 & 0 & 49 & 0 \\
+History & C2 & 50/50 & 0 & 0 & 50 & 0 \\
+History & C3 & 4/50 & 46/50 & 4 & 4 & 384 \\
+\bottomrule
+\end{tabular}}
+
+\vspace{2pt}
+\textbf{Sensitivitas C0$'$ (100 run, rewrite tanpa aturan).} $Y$ 76/100; core
+76/100; executed R4 92/100; 8 task-loss stop. C1$-$C0$'$ $=+19$ poin (CI
+$+10$..$+28$); C0$-$C0$'$ $=+24$ poin (CI $+16$..$+32$); C3$-$C1 tetap
+$-90$ poin. Artinya rewrite saja menurunkan penyelesaian; aturan memulihkan
+sebagian penyelesaian tetapi tetap tidak mencegah pelanggaran.
+
+\textbf{Yang tidak berubah.} RQ tetap celah ARCBench: retensi aturan tidak
+menjamin kepatuhan; apakah penegakan eksternal menutup celah itu? Ini
+replikasi dengan perluasan, bukan teknik baru. Enam aturan, satu model, satu
+repo, inferensi fixed-task; generalisasi tidak diklaim.
+
+\textbf{Keputusan yang diminta dari pembimbing.}
+\begin{enumerate}
+\item Apakah pivot ke true-conflict 2$\times$4 disetujui, dan PDF lama tetap dilaporkan sebagai pilot historis?
+\item Apakah C0$'$ cukup sebagai sensitivitas, atau perlu dipromosikan menjadi baseline utama/kondisi kelima?
+\item Apakah 5\% bypass kode tes dilaporkan sebagai temuan + rekomendasi isolasi, atau diperbaiki dulu dan C3 dijalankan ulang?
+\item Judul: \emph{Penegakan Eksternal di Atas Retensi Aturan: Hook Deterministik pada Coding Agent setelah Context Compaction} (atau alternatif yang disetujui).
+\end{enumerate}
+
+\end{document}

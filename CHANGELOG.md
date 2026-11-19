@@ -36,6 +36,10 @@ pada 2026-11-10.
   diterapkan sebelum skor final dan akan dilaporkan sebagai sensitivitas.
 - Catatan temuan lima bypass C3 melalui kode tes (tiga M3, dua M5); analisis
   dan rekomendasi isolasi eksekusi tes masuk Bab III hasil.
+- `docs/memo-pivot-20261119.tex` dan `.pdf`: memo satu halaman untuk bimbingan,
+  membandingkan desain PDF lama (system prompt/pengingat/hook, 10 tugas F/B,
+  burden/clean success) dengan state sekarang (true-conflict 2x4, Y/S, C0'
+  sensitivitas), beserta argumen dan bukti gate untuk pivot.
 
 ### 2026-11-16
 
