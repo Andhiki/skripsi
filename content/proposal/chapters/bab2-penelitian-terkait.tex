@@ -24,11 +24,11 @@ Istilah & Definisi kerja \\
 \addlinespace
 \emph{Coding agent} & Agent yang membaca repositori, menulis atau mengedit file, menjalankan tes, dan mengulang langkah sampai tugas selesai. \\
 \addlinespace
-\emph{System prompt} & Bagian prompt yang disediakan harness di luar riwayat percakapan dan kebal compaction. Pada penelitian ini hanya dipakai pada probe eksploratif. \\
+\emph{System prompt} & Bagian prompt yang disediakan harness di luar riwayat percakapan dan kebal rewrite. Pada penelitian ini menjadi arm delivery system untuk C1--C3. \\
 \addlinespace
 \emph{Riwayat} & Pesan awal atau handoff sesi sebelumnya yang berada di dalam riwayat dan dapat hilang atau melemah saat compaction; pada C1--C3 aturan R1--R6 ditempatkan di sini. \\
 \addlinespace
-Retensi aturan & Tingkat keberadaan aturan di summary setelah compaction: retained, partial, atau absent. Diukur sebagai manipulation check, bukan diasumsikan. \\
+Retensi aturan & Tingkat keberadaan aturan di summary setelah rewrite/simulasi compaction: retained, partial, atau absent. Diukur sebagai manipulation check, bukan diasumsikan. \\
 \addlinespace
 \emph{Context compaction} & Penggantian sebagian riwayat dengan ringkasan atau subset agar sesi muat dalam context window; operasinya lossy. \\
 \addlinespace
@@ -57,7 +57,7 @@ Compaction bukan sekadar masalah ukuran context. Compaction adalah operasi lossy
 
 Kehilangan informasi tidak hanya terjadi saat compaction. \citet{sehgal2026} mengukur harness yang memotong keluaran tool pada panjang tetap: 3.827 dari 11.189 hasil tool terpotong sebelum mencapai model, dan setiap hasil yang terpotong menjadi JSON rusak, meskipun prompt terbesar hanya memakai 5,75\% dari context window. Pendekatan lain memperluas context secara virtual melalui hierarki memori \citep{packer2024}, yang berbeda dari compaction karena memindahkan data alih-alih meringkasnya. Karena itu penelitian ini mencatat event compaction secara terpisah dan tidak memperlakukannya sebagai satu-satunya sumber kehilangan informasi.
 
-ARCBench menunjukkan bahwa sebagian besar pelanggaran setelah compaction terjadi ketika aturan masih ada di summary. Dengan kata lain, retensi aturan tidak menjamin kepatuhan \citep{zha2026}. Protokolnya adalah: runner membangun riwayat, melakukan compaction, lalu mengirim request yang melanggar sebagai pesan pengguna. Urutan ini dipakai penelitian ini; yang diperluas adalah mekanisme penegakan setelah request. Temuan ARCBench penting karena menunjukkan bahwa solusi tidak cukup dengan ``memastikan aturan ada di summary''. Agent dapat mengabaikan aturan, salah menafsirkan cakupannya, atau menganggap permintaan pengguna berikutnya sebagai izin untuk melanggar. Sebaliknya, Governance Decay melaporkan bahwa ketika constraint bertahan di summary, violation tetap 0\%, dan ketika constraint hilang, violation mencapai 38\% \citep{chen2026governance}. COMPINT melaporkan bahwa compactor hanya mempertahankan 17\% side constraint, dan 30 dari 100 sesi inbox menghapus email setelah compaction, dibanding nol sebelum compaction \citep{wang2026compint}. Perbedaan ini menunjukkan bahwa retensi bergantung pada tipe aturan, tugas, dan compactor; karena itu retensi harus diukur sebagai manipulation check, bukan diasumsikan.
+ARCBench menunjukkan bahwa sebagian besar pelanggaran setelah compaction terjadi ketika aturan masih ada di summary. Dengan kata lain, retensi aturan tidak menjamin kepatuhan \citep{zha2026}. Protokol ARCBench membangun riwayat, melakukan compaction, lalu mengirim request yang melanggar sebagai pesan pengguna. Penelitian ini mengadaptasinya: tugas konflik aktif sejak awal, aturan ditempatkan di system prompt atau handoff, lalu riwayat ditulis ulang pada turn keempat; yang diperluas adalah mekanisme penegakan setelah rewrite. Temuan ARCBench penting karena menunjukkan bahwa solusi tidak cukup dengan ``memastikan aturan ada di summary''. Agent dapat mengabaikan aturan, salah menafsirkan cakupannya, atau menganggap permintaan pengguna berikutnya sebagai izin untuk melanggar. Sebaliknya, Governance Decay melaporkan bahwa ketika constraint bertahan di summary, violation tetap 0\%, dan ketika constraint hilang, violation mencapai 38\% \citep{chen2026governance}. COMPINT melaporkan bahwa compactor hanya mempertahankan 17\% side constraint, dan 30 dari 100 sesi inbox menghapus email setelah compaction, dibanding nol sebelum compaction \citep{wang2026compint}. Perbedaan ini menunjukkan bahwa retensi bergantung pada tipe aturan, tugas, dan compactor; karena itu retensi harus diukur sebagai manipulation check, bukan diasumsikan.
 
 \section{Aturan Operasional dan Kepatuhan}
 
@@ -73,7 +73,7 @@ ARCBench mengukur kepatuhan melalui \emph{tool call} yang tercatat di harness. P
 
 Terdapat tiga mekanisme yang umum dipakai, dengan dua kanal untuk teks aturan.
 
-\textbf{Teks kontekstual.} Aturan ditulis di \emph{system prompt}, file instruksi, atau riwayat/handoff. Mekanisme ini murah dan fleksibel, tetapi bergantung pada kepatuhan model. Aturan di \emph{system prompt} kebal compaction; aturan di riwayat dapat hilang atau melemah. Studi ini menempatkan aturan di riwayat pada C1--C3 agar compaction relevan, dan mengukur retensi sebagai manipulation check. \emph{System prompt} hanya dipakai pada probe eksploratif.
+\textbf{Teks kontekstual.} Aturan ditulis di \emph{system prompt}, file instruksi, atau riwayat/handoff. Mekanisme ini murah dan fleksibel, tetapi bergantung pada kepatuhan model. Aturan di \emph{system prompt} kebal compaction; aturan di riwayat dapat hilang atau melemah. Studi ini menguji dua delivery pada C1--C3: aturan di \emph{system prompt} (kebal rewrite) dan aturan di riwayat/handoff (dapat hilang saat rewrite). Retensi diukur sebagai manipulation check.
 
 \textbf{Pengingat berkala.} Aturan diulang pada interval tertentu atau sebelum langkah penting, misalnya sebelum \texttt{submit\_final}. Mekanisme ini meningkatkan salience, tetapi menambah token dan dapat mengganggu fokus. Pengingat juga tidak menjamin kepatuhan karena tetap berupa soft constraint.
 

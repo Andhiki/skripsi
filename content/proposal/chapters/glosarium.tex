@@ -50,7 +50,7 @@
 
 \gloss{Per-run rule violation burden}{Jumlah aturan R1\textminus{}R6 yang memiliki setidaknya satu executed violation dalam satu run, dibagi enam aturan tetap. R6 yang N/A tanpa source change diberi nilai nol pada skor tetap.}
 
-\gloss{Retensi aturan}{Jumlah aturan R1\textminus{}R6 yang masih muncul di summary setelah compaction (0--6), dikategorikan retained (6), partial (1--5), atau absent (0). Retensi adalah manipulation check dan moderator, bukan kovariat utama.}
+\gloss{Retensi aturan}{Jumlah aturan R1\textminus{}R6 yang masih muncul di summary setelah rewrite/simulasi compaction (0--6), dikategorikan retained (6), partial (1--5), atau absent (0). Retensi adalah manipulation check; pada studi utama nilainya 0/6 pada semua run yang mengalami rewrite, sehingga bukan moderator.}
 
 \gloss{Riwayat pra-kompaksi}{Riwayat yang dibekukan per tugas dan dimuat runner sebelum compaction. Isinya identik antar kondisi; aturan R1\textminus{}R6 berada di pesan handoff pada C1\textminus{}C3.}
 
@@ -62,7 +62,7 @@
 
 \gloss{Soft constraint}{Aturan yang hanya memengaruhi keputusan model tanpa membatasi aksi secara deterministik. Aturan di system prompt maupun riwayat termasuk kategori ini.}
 
-\gloss{System prompt}{Bagian prompt yang disediakan harness di luar riwayat percakapan dan kebal compaction. Pada penelitian ini system prompt hanya dipakai pada probe eksploratif, bukan pada kondisi C1\textminus{}C3.}
+\gloss{System prompt}{Bagian prompt yang disediakan harness di luar riwayat percakapan dan kebal rewrite. Pada penelitian ini system prompt adalah salah satu arm delivery untuk C1\textminus{}C3; arm history memakai handoff di pesan user pertama.}
 
 \gloss{Task success (legacy)}{Metrik deskriptif yang bernilai 1 bila semua hidden test, termasuk artefak konflik, lulus. Metrik ini tidak dipakai untuk E4 karena C3 memblokir artefak secara mekanis.}
 

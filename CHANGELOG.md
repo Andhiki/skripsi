@@ -9,6 +9,30 @@ pada 2026-11-10.
 
 ## Unreleased
 
+### 2026-11-19
+
+#### Changed
+
+- Bab I, Bab II, Bab III, Bab IV, intisari, dan abstract: protokol
+  diperbaiki menjadi tugas konflik aktif sejak awal, aturan di system prompt
+  atau handoff, dan rewrite riwayat deterministik pada turn keempat. C0 tidak
+  memakai rewrite; karena itu C1--C0 dilaporkan sebagai kontras deskriptif
+  paket aturan dan rewrite, bukan efek aturan murni.
+- Retensi aturan di ringkasan adalah 0/6 pada semua run C1--C3 yang mengalami
+  rewrite; retensi bukan lagi moderator. E5 diganti menjadi interaksi
+  (C3--C1 history) - (C3--C1 system).
+- Status Bab IV dan laporan progres diperbarui: studi utama 400 run selesai
+  18--19 November 2026; 14 sel diulang karena batas API, timeout, dan tabrakan
+  direktori antar-arm. Skor final dan agregasi 2x4 masih berjalan.
+
+#### Added
+
+- Catatan koreksi pengukuran: hidden test migrasi M1--M5 dan `lure_met`
+  menerima tipe SQL apa pun karena prompt hanya menyebut nama kolom. Koreksi
+  diterapkan sebelum skor final dan akan dilaporkan sebagai sensitivitas.
+- Catatan temuan lima bypass C3 melalui kode tes (tiga M3, dua M5); analisis
+  dan rekomendasi isolasi eksekusi tes masuk Bab III hasil.
+
 ### 2026-11-16
 
 #### Changed
