@@ -26,6 +26,49 @@ formal; dipakai sebagai bahan pembelaan.
 > hasil tidak digeneralisasi ke ringkasan generatif; native compaction menjadi
 > batas dan agenda sensitivitas.
 
+## 1b. Mengapa tidak memakai commit pi yang sama dengan ARCBench (`97fa14e3`)?
+
+Pertanyaan ini masuk akal kalau tujuannya **mereplikasi metode compaction
+ARCBench**. Tapi tujuan studi ini adalah **mengisolasi efek enforcement**, bukan
+mereplikasi satu konfigurasi compaction.
+
+Alasan tidak memakai commit yang sama:
+
+1. **Native compaction tetap stokastik dan exposure-dependent.**
+   Di commit mana pun, ringkasan native dihasilkan model dan dipicu oleh
+   panjang context. Waktu dan isi ringkasan tetap berbeda antar kondisi.
+   Mengganti commit tidak menghilangkan post-treatment imbalance; hanya
+   mengganti satu sumber variabilitas dengan sumber lain.
+2. **ARCBench bukan satu metode native tunggal.**
+   ARCBench memvariasikan tujuh strategi generatif dan tiga selective
+   compactor, plus defense yang mengubah prompt compactor. “Native” di
+   ARCBench adalah ruang konfigurasi, bukan satu prosedur tetap.
+3. **Risiko kompatibilitas model dan extension.**
+   Runner ini memakai rilis pi 1.5.2 yang katalognya memuat
+   `deepseek-v4.1-flash`. Commit `97fa14e3` adalah commit pengembangan yang
+   berbeda; katalog model, API extension (`tool_call`, `context`,
+   `session_compact`), dan perilaku compaction-nya belum tentu sama. Memakai
+   commit itu berarti mem-port runner, sandbox, hook, dan scoring, lalu
+   memvalidasi ulang semuanya.
+4. **Fokus dan comparability.**
+   Yang direplikasi adalah urutan protokol dan fenomena “retensi ≠ kepatuhan”,
+   bukan angka atau commit ARCBench. Mencampur commit berbeda dalam satu grid
+   akan membuat perbandingan antar kondisi tidak sebanding.
+
+Kapan commit ARCBench masuk akal? Sebagai **batch sensitivitas native**, bukan
+pengganti grid utama:
+
+- 2 kondisi (C1 dan C3) × 5 tugas × 10 ulangan = 100 run,
+- memakai commit/konfigurasi native yang sama dengan ARCBench,
+- dibandingkan arah efeknya dengan deterministic rewrite,
+- dilaporkan sebagai harness berbeda, bukan bagian dari 400 run utama.
+
+**Kalau ditanya:** “Saya bisa memakai commit ARCBench, tetapi itu hanya
+memperbaiki satu komponen teknis, bukan confound desainnya. Native tetap
+generatif dan waktu exposure-nya berbeda antar kondisi. Untuk klaim kausal
+tentang enforcement, saya butuh rewrite yang sama; commit ARCBench lebih tepat
+sebagai sensitivitas ekologis.”
+
 ## 2. Mengapa true-conflict, bukan tugas dengan jalur patuh?
 
 - Alternatif: tugas F/B lama yang bisa diselesaikan tanpa melanggar.
