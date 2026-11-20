@@ -30,10 +30,12 @@ pada 2026-11-10.
   Bab III, intisari/abstract, dan status Bab IV; Subbab 3.9 menjadi catatan
   studi pendahuluan dan status. Hasil dipindahkan ke
   `content/skripsi/bahan-hasil.tex`.
-- Judul: “Penegakan Aturan Operasional pada Coding Agent dalam Sesi dengan
-  Context Compaction: Perbandingan System Prompt, Riwayat, Pengingat, dan
-  Hook Deterministik”. Bab I menegaskan compaction/rewrite sebagai konteks
-  protokol, bukan perlakuan kausal; C0 adalah baseline tanpa rewrite.
+- Judul dikunci ke arah kontribusi: “Penegakan Eksternal di Atas Retensi
+  Aturan: Hook Deterministik pada Coding Agent dalam Sesi dengan Context
+  Compaction”. Bab I menegaskan compaction/rewrite sebagai konteks protokol,
+  bukan perlakuan kausal; C0 adalah baseline tanpa rewrite. Revisi dosen
+  dipakai untuk kejelasan struktur, bukan untuk mengubah arah menjadi judul
+  deskriptif “System Prompt, Riwayat, Pengingat, Hook”.
 - Bab I: tabel definisi dasar (coding agent, agent harness, system prompt,
   riwayat, compaction, tool call, hook, aturan) ditempatkan sebelum latar
   belakang.
