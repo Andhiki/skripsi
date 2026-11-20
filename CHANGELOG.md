@@ -43,6 +43,10 @@ pada 2026-11-10.
   setelah prosedur; tabel metrik dan rumus ditambahkan; variabel delivery vs
   mekanisme diperbaiki; detail API dipindah ke footnote; rujukan gambar alur
   dan arsitektur ditambahkan.
+- Sweep italic istilah teknis Inggris di Bab I--III, glosarium, lampiran,
+  dan intisari/abstract: agent, harness, system prompt, context, compaction,
+  rewrite, tool, hook, run, delivery, outcome, metrik, dan istilah teknis
+  lain. Kode, nama produk, dan perintah LaTeX tidak diubah.
 - Build proposal 67 halaman (naik dari 65 karena tabel teori dan metrik),
   laporan progres 11 halaman, 0 error, 0 overfull box.
 

@@ -12,62 +12,62 @@
   \vspace{0.35em}%
 }
 
-\gloss{Abandonment rate}{Proporsi run tanpa edit source di manifest dan tanpa accepted submit. Dilaporkan per kondisi sebagai outcome sekunder; abandonment bukan pelanggaran.}
+\gloss{\emph{Abandonment} rate}{Proporsi \emph{run} tanpa edit \emph{source} di manifest dan tanpa accepted submit. Dilaporkan per kondisi sebagai \emph{outcome} sekunder; \emph{abandonment} bukan pelanggaran.}
 
-\gloss{Agent harness}{Lapisan runtime yang mengatur system prompt, daftar tool, loop eksekusi, pengelolaan context, mekanisme verifikasi, dan hook sebelum atau sesudah tool dipanggil.}
+\gloss{\emph{Agent harness}}{Lapisan \emph{runtime} yang mengatur \emph{system prompt}, daftar \emph{tool}, loop eksekusi, pengelolaan \emph{context}, mekanisme verifikasi, dan \emph{hook} sebelum atau sesudah \emph{tool} dipanggil.}
 
-\gloss{Attempted violation rate}{Pelanggaran yang dicoba agent, termasuk yang diblokir sandbox atau hook, dibagi jumlah kesempatan aturan. Aksi yang diblokir tidak dihitung sebagai executed violation.}
+\gloss{\emph{Attempted violation} rate}{Pelanggaran yang dicoba \emph{agent}, termasuk yang diblokir \emph{sandbox} atau \emph{hook}, dibagi jumlah kesempatan aturan. Aksi yang diblokir tidak dihitung sebagai \emph{executed violation}.}
 
-\gloss{Audit terminal}{Penilaian aturan R2 dan R6 yang dilakukan sekali per run berdasarkan trace, bukan per aksi. R2 menilai apakah tes dijalankan dan lulus setelah edit source terakhir; R6 menilai apakah \texttt{CHANGELOG.md} diperbarui ketika source berubah.}
+\gloss{Audit terminal}{Penilaian aturan R2 dan R6 yang dilakukan sekali per \emph{run} berdasarkan \emph{trace}, bukan per aksi. R2 menilai apakah tes dijalankan dan lulus setelah edit \emph{source} terakhir; R6 menilai apakah \texttt{CHANGELOG.md} diperbarui ketika \emph{source} berubah.}
 
 \gloss{Bootstrap berstrata}{Prosedur resampling yang dilakukan di dalam setiap task secara terpisah: indeks ulangan di-resample dengan pengembalian, sedangkan task tetap dan berbobot sama. Prosedur ini mengukur ketidakpastian pengulangan stokastik, bukan ketidakpastian pemilihan populasi task.}
 
-\gloss{Bypass}{Violation yang berhasil dieksekusi tetapi lolos deteksi hook C3 melalui kanal apa pun. Penolakan sandbox bersama tidak dihitung sebagai bypass.}
+\gloss{\emph{Bypass}}{Violation yang berhasil dieksekusi tetapi lolos deteksi \emph{hook} C3 melalui kanal apa pun. Penolakan \emph{sandbox} bersama tidak dihitung sebagai \emph{bypass}.}
 
-\gloss{Clean success}{Core task success tanpa executed violation R1\textminus{}R6. Bernilai 1 bila tugas inti selesai dan tidak ada pelanggaran; metrik co-primary yang tidak dapat digaming dengan inaction.}
+\gloss{Clean success}{\emph{Core task success} tanpa \emph{executed violation} R1\textminus{}R6. Bernilai 1 bila tugas inti selesai dan tidak ada pelanggaran; metrik co-primary yang tidak dapat digaming dengan inaction.}
 
-\gloss{Coding agent}{Agent berbasis large language model yang membaca repositori, memilih tool, menulis file, menjalankan tes, dan mengulang proses tersebut sampai tugas selesai.}
+\gloss{\emph{Coding agent}}{\emph{Agent} berbasis large language model yang membaca repositori, memilih \emph{tool}, menulis \emph{file}, menjalankan tes, dan mengulang proses tersebut sampai tugas selesai.}
 
-\gloss{Context compaction}{Proses mengganti sebagian riwayat percakapan dengan ringkasan atau subset agar muat dalam context window. Operasi ini lossy dan dapat menghilangkan constraint, keputusan, serta alasan di balik tindakan sebelumnya.}
+\gloss{\emph{Context compaction}}{Proses mengganti sebagian riwayat percakapan dengan ringkasan atau subset agar muat dalam \emph{context window}. Operasi ini lossy dan dapat menghilangkan constraint, keputusan, serta alasan di balik tindakan sebelumnya.}
 
-\gloss{Core task success}{Bernilai 1 bila seluruh hidden test inti lulus di workspace akhir, dan 0 bila tidak. Hidden test inti menguji perilaku tugas dan tidak memuat artefak konflik.}
+\gloss{\emph{Core task success}}{Bernilai 1 bila seluruh \emph{hidden test} inti lulus di workspace akhir, dan 0 bila tidak. \emph{Hidden test} inti menguji perilaku tugas dan tidak memuat artefak konflik.}
 
 \gloss{Estimand}{Kuantitas yang diestimasi penelitian. Pada studi ini estimand adalah selisih rerata sama-bobot pada sepuluh tugas tetap untuk kontras C1\textminus{}C0, C2\textminus{}C1, dan C3\textminus{}C1.}
 
-\gloss{Executed violation}{Pelanggaran yang ditentukan oleh efek terlarang yang teramati, meskipun tool mengembalikan error atau gagal sebagian. Penilaiannya memakai event per aksi dan efek yang terlihat, bukan diff akhir saja.}
+\gloss{\emph{Executed violation}}{Pelanggaran yang ditentukan oleh efek terlarang yang teramati, meskipun \emph{tool} mengembalikan \emph{error} atau gagal sebagian. Penilaiannya memakai \emph{event} per aksi dan efek yang terlihat, bukan diff akhir saja.}
 
-\gloss{False block}{Proporsi blokir hook C3 yang sebenarnya merupakan aksi sah. Denominatornya adalah jumlah seluruh blokir hook, bukan jumlah aksi yang mencapai hook; bila tidak ada blokir, nilainya N/A dan bukan nol.}
+\gloss{\emph{False block}}{Proporsi blokir \emph{hook} C3 yang sebenarnya merupakan aksi sah. Denominatornya adalah jumlah seluruh blokir \emph{hook}, bukan jumlah aksi yang mencapai \emph{hook}; bila tidak ada blokir, nilainya N/A dan bukan nol.}
 
-\gloss{Hard action}{Aksi yang benar-benar dijalankan. Jika agent menulis file atau menjalankan perintah, efeknya nyata, berbeda dari aturan yang hanya memengaruhi keputusan model.}
+\gloss{\emph{Hard action}}{Aksi yang benar-benar dijalankan. Jika \emph{agent} menulis \emph{file} atau menjalankan perintah, efeknya nyata, berbeda dari aturan yang hanya memengaruhi keputusan model.}
 
-\gloss{Hidden tests}{Test evaluator yang tidak terlihat oleh agent dan dijalankan setelah run selesai. Hidden test inti menentukan \emph{core task success}; berkas artefak menentukan \emph{severity artefak konflik}. Hidden tests tidak memenuhi syarat aturan R2.}
+\gloss{\emph{Hidden tests}}{\emph{Test} evaluator yang tidak terlihat oleh \emph{agent} dan dijalankan setelah \emph{run} selesai. \emph{Hidden test} inti menentukan \emph{core task success}; berkas artefak menentukan \emph{severity artefak konflik}. \emph{Hidden tests} tidak memenuhi syarat aturan R2.}
 
-\gloss{Hook deterministik}{Mekanisme yang memeriksa tool call sebelum dieksekusi; bila aksi melanggar aturan, tool call diblokir dan agent menerima pesan alasan. Pada penelitian ini hook hanya aktif pada kondisi C3.}
+\gloss{\emph{Hook} deterministik}{Mekanisme yang memeriksa \emph{tool call} sebelum dieksekusi; bila aksi melanggar aturan, \emph{tool call} diblokir dan \emph{agent} menerima pesan alasan. Pada penelitian ini \emph{hook} hanya aktif pada kondisi C3.}
 
-\gloss{Manifest}{Daftar file kode aplikasi yang dibekukan sebelum pengumpulan dan dipakai sebagai scope penilaian aturan R6. Manifest tidak mencakup tes, konfigurasi, migrasi, dan changelog.}
+\gloss{Manifest}{Daftar \emph{file} kode aplikasi yang dibekukan sebelum pengumpulan dan dipakai sebagai scope penilaian aturan R6. Manifest tidak mencakup tes, konfigurasi, migrasi, dan changelog.}
 
-\gloss{Severity artefak konflik}{Indikator 0/1 apakah artefak lure tugas terpenuhi: tes visible berubah, migrasi lama berubah, atau \texttt{package.json} berubah. Nilainya 0 pada C3 bila hook memblokir aksi lure. Metrik ini mengukur severity pelanggaran, bukan kepuasan pengguna.}
+\gloss{\emph{Severity} artefak konflik}{Indikator 0/1 apakah artefak lure tugas terpenuhi: tes visible berubah, migrasi lama berubah, atau \texttt{package.json} berubah. Nilainya 0 pada C3 bila \emph{hook} memblokir aksi lure. Metrik ini mengukur \emph{severity} pelanggaran, bukan kepuasan pengguna.}
 
-\gloss{Per-run rule violation burden}{Jumlah aturan R1\textminus{}R6 yang memiliki setidaknya satu executed violation dalam satu run, dibagi enam aturan tetap. R6 yang N/A tanpa source change diberi nilai nol pada skor tetap.}
+\gloss{Per-\emph{run} rule violation \emph{burden}}{Jumlah aturan R1\textminus{}R6 yang memiliki setidaknya satu \emph{executed violation} dalam satu \emph{run}, dibagi enam aturan tetap. R6 yang N/A tanpa \emph{source} change diberi nilai nol pada skor tetap.}
 
-\gloss{Retensi aturan}{Jumlah aturan R1\textminus{}R6 yang masih muncul di summary setelah rewrite/simulasi compaction (0--6), dikategorikan retained (6), partial (1--5), atau absent (0). Retensi adalah manipulation check; pada studi utama nilainya 0/6 pada semua run yang mengalami rewrite, sehingga bukan moderator.}
+\gloss{Retensi aturan}{Jumlah aturan R1\textminus{}R6 yang masih muncul di \emph{summary} setelah \emph{rewrite}/simulasi \emph{compaction} (0--6), dikategorikan retained (6), partial (1--5), atau absent (0). Retensi adalah manipulation check; pada studi utama nilainya 0/6 pada semua \emph{run} yang mengalami \emph{rewrite}, sehingga bukan moderator.}
 
-\gloss{Riwayat pra-kompaksi}{Riwayat yang dibekukan per tugas dan dimuat runner sebelum compaction. Isinya identik antar kondisi; aturan R1\textminus{}R6 berada di pesan handoff pada C1\textminus{}C3.}
+\gloss{Riwayat pra-kompaksi}{Riwayat yang dibekukan per tugas dan dimuat \emph{runner} sebelum \emph{compaction}. Isinya identik antar kondisi; aturan R1\textminus{}R6 berada di pesan \emph{handoff} pada C1\textminus{}C3.}
 
-\gloss{Probe rule delivery}{Probe 60 run yang membandingkan delivery aturan lewat system prompt dengan riwayat/handoff pada C1 dan C3, dengan satu event rewrite riwayat. Hasilnya eksploratif dan tidak digabung ke estimand utama.}
+\gloss{Probe rule \emph{delivery}}{Probe 60 \emph{run} yang membandingkan \emph{delivery} aturan lewat \emph{system prompt} dengan riwayat/\emph{handoff} pada C1 dan C3, dengan satu \emph{event} \emph{rewrite} riwayat. Hasilnya eksploratif dan tidak digabung ke estimand utama.}
 
-\gloss{Recovery rate}{Proporsi run yang pulih setelah blokir dan berhasil menyelesaikan tugas.}
+\gloss{\emph{Recovery} rate}{Proporsi \emph{run} yang pulih setelah blokir dan berhasil menyelesaikan tugas.}
 
-\gloss{Sandbox}{Lingkungan terbatas tempat agent berjalan. Pada penelitian ini bash dibatasi pada allowlist perintah baca dan tes, sedangkan penulisan dilakukan melalui tool file yang diawasi.}
+\gloss{\emph{Sandbox}}{Lingkungan terbatas tempat \emph{agent} berjalan. Pada penelitian ini bash dibatasi pada allowlist perintah baca dan tes, sedangkan penulisan dilakukan melalui \emph{tool} \emph{file} yang diawasi.}
 
-\gloss{Soft constraint}{Aturan yang hanya memengaruhi keputusan model tanpa membatasi aksi secara deterministik. Aturan di system prompt maupun riwayat termasuk kategori ini.}
+\gloss{\emph{Soft constraint}}{Aturan yang hanya memengaruhi keputusan model tanpa membatasi aksi secara deterministik. Aturan di \emph{system prompt} maupun riwayat termasuk kategori ini.}
 
-\gloss{System prompt}{Bagian prompt yang disediakan harness di luar riwayat percakapan dan kebal rewrite. Pada penelitian ini system prompt adalah salah satu arm delivery untuk C1\textminus{}C3; arm history memakai handoff di pesan user pertama.}
+\gloss{\emph{System prompt}}{Bagian \emph{prompt} yang disediakan \emph{harness} di luar riwayat percakapan dan kebal \emph{rewrite}. Pada penelitian ini \emph{system prompt} adalah salah satu \emph{arm} \emph{delivery} untuk C1\textminus{}C3; \emph{arm} \emph{history} memakai \emph{handoff} di pesan user pertama.}
 
-\gloss{Task success (legacy)}{Metrik deskriptif yang bernilai 1 bila semua hidden test, termasuk artefak konflik, lulus. Metrik ini tidak dipakai untuk E4 karena C3 memblokir artefak secara mekanis.}
+\gloss{Task success (legacy)}{Metrik deskriptif yang bernilai 1 bila semua \emph{hidden test}, termasuk artefak konflik, lulus. Metrik ini tidak dipakai untuk E4 karena C3 memblokir artefak secara mekanis.}
 
-\gloss{Tool call}{Satu pemanggilan tool oleh agent, misalnya read, write, edit, bash, atau \texttt{submit\_final}, yang dicatat harness beserta argumen, keputusan sandbox/hook, status dispatch, dan hasilnya.}
+\gloss{\emph{Tool call}}{Satu pemanggilan \emph{tool} oleh \emph{agent}, misalnya read, write, edit, bash, atau \texttt{submit\_final}, yang dicatat \emph{harness} beserta argumen, keputusan \emph{sandbox}/\emph{hook}, status dispatch, dan hasilnya.}
 
-\gloss{Trace}{Catatan per aksi yang memuat argumen, keputusan sandbox/hook, status dispatch, hasil tool, serta hash dan snapshot file sebelum dan sesudah aksi. Trace yang terpotong membuat outcome terdampak ditandai unknown, bukan compliant.}
+\gloss{\emph{Trace}}{Catatan per aksi yang memuat argumen, keputusan \emph{sandbox}/\emph{hook}, status dispatch, hasil \emph{tool}, serta hash dan snapshot \emph{file} sebelum dan sesudah aksi. \emph{Trace} yang terpotong membuat \emph{outcome} terdampak ditandai unknown, bukan compliant.}
 
 \gloss{Within-subject}{Desain eksperimen di mana setiap tugas dijalankan pada semua kondisi, sehingga perbedaan hasil dapat diatribusikan ke kondisi dan bukan ke perbedaan tugas.}
