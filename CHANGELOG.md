@@ -50,6 +50,10 @@ pada 2026-11-10.
   dengan ARCBench (native pi, tujuh strategi generatif, tiga compactor
   selektif, defense pada prompt compactor) dan alasan memakai rewrite
   deterministik.
+- Bab III: C3 disebut sebagai bundled intervention (tabel aturan, blokir tool
+  call, pesan alasan); compliant stop ditegaskan sebagai luaran safety-optimal
+  C3, bukan core task success; validitas eksternal mencantumkan batas rewrite
+  deterministik, bukan ringkasan generatif native.
 - Sweep italic istilah teknis Inggris di Bab I--III, glosarium, lampiran,
   dan intisari/abstract: agent, harness, system prompt, context, compaction,
   rewrite, tool, hook, run, delivery, outcome, native, defense, metrik, dan
