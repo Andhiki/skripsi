@@ -21,7 +21,10 @@ pada 2026-11-10.
   studi utama 400 run, C0$'$, dan bypass yang dipindahkan dari proposal.
 - `content/skripsi/README.md`: ringkasan bahan hasil dan sumber data untuk
   Bab IV skripsi.
-- `docs/pdf/proposal.pdf` diperbarui; build proposal 67 halaman, 0 error,
+- `docs/decision-log-20261120.md`: log keputusan desain (native vs
+  deterministic compaction, true-conflict, 2$\times$4, C0$'$, Y/S, bypass,
+  dan keputusan lain) untuk bahan bimbingan/sidang.
+- `docs/pdf/proposal.pdf` diperbarui; build proposal 68 halaman, 0 error,
   0 overfull box.
 
 #### Changed
@@ -43,12 +46,17 @@ pada 2026-11-10.
   setelah prosedur; tabel metrik dan rumus ditambahkan; variabel delivery vs
   mekanisme diperbaiki; detail API dipindah ke footnote; rujukan gambar alur
   dan arsitektur ditambahkan.
+- Bab III: paragraf “Mengapa bukan compaction native” menjelaskan perbedaan
+  dengan ARCBench (native pi, tujuh strategi generatif, tiga compactor
+  selektif, defense pada prompt compactor) dan alasan memakai rewrite
+  deterministik.
 - Sweep italic istilah teknis Inggris di Bab I--III, glosarium, lampiran,
   dan intisari/abstract: agent, harness, system prompt, context, compaction,
-  rewrite, tool, hook, run, delivery, outcome, metrik, dan istilah teknis
-  lain. Kode, nama produk, dan perintah LaTeX tidak diubah.
-- Build proposal 67 halaman (naik dari 65 karena tabel teori dan metrik),
-  laporan progres 11 halaman, 0 error, 0 overfull box.
+  rewrite, tool, hook, run, delivery, outcome, native, defense, metrik, dan
+  istilah teknis lain. Kode, nama produk, dan perintah LaTeX tidak diubah.
+- Build proposal 68 halaman (naik dari 65 karena tabel teori, metrik, dan
+  paragraf native compaction), laporan progres 11 halaman, 0 error,
+  0 overfull box.
 
 ### 2026-11-19
 
