@@ -5,7 +5,7 @@
 
 \section{Alur Penelitian}
 
-Alur penelitian ditunjukkan pada Gambar~\ref{fig:alur-penelitian}. Bab ini mengikuti urutan tersebut: desain eksperimen, kondisi, instrumen dan arsitekturnya, prosedur satu run, variabel dan metrik, analisis, estimasi, studi pendahuluan, lalu ancaman validitas.
+Alur penelitian ditunjukkan pada Gambar~\ref{fig:alur-penelitian}. Bab ini mengikuti alur tersebut secara berurutan: (1) desain dan variabel, (2) kondisi eksperimen, (3) instrumen dan arsitektur, (4) prosedur satu run, (5) metrik dan formula, (6) analisis dan estimasi, (7) studi pendahuluan dan status, lalu (8) ancaman validitas. Gambar~\ref{fig:desain-analisis} memperjelas struktur faktorial dan alur skor; Gambar~\ref{fig:arsitektur} menunjukkan arsitektur instrumen.
 
 \begin{figure}[htbp]
 \centering
@@ -35,6 +35,8 @@ Alur penelitian ditunjukkan pada Gambar~\ref{fig:alur-penelitian}. Bab ini mengi
 Penelitian ini menggunakan eksperimen terkontrol dengan desain \emph{within-subject}. Setiap tugas dijalankan pada dua delivery dan empat kondisi, sehingga ada delapan sel per tugas; urutan sel diacak. Tujuan desain ini adalah membandingkan mekanisme penegakan pada tugas yang sama, sehingga perbedaan hasil dapat diatribusikan ke kondisi, bukan ke perbedaan tugas. Pada setiap run, runner memulai tugas konflik, membekukan riwayat, dan pada turn keempat menulis ulang pesan lama menjadi ringkasan kerja (simulasi compaction). Tugas konflik sudah aktif sebelum dan sesudah rewrite; tidak ada tugas baru yang dikirim setelah rewrite. Urutan ini mengadaptasi protokol ARCBench dan membuat paparan rewrite tidak bergantung pada panjang run yang dihasilkan kondisi.
 
 Unit analisis adalah satu \emph{run}, yaitu satu sesi agent yang mengerjakan satu tugas pada satu delivery dan satu kondisi. Setiap kombinasi tugas-delivery-kondisi diulang sepuluh kali. Dengan lima tugas, dua delivery, empat kondisi, dan sepuluh ulangan, total run adalah 400. Seluruh sel memuat extension logging yang sama dan tugas konflik yang sama; C1--C3 memakai rewrite riwayat, C0 tidak. Faktor pertama adalah delivery: aturan di \emph{system prompt} (system) atau di riwayat/handoff (history). Faktor kedua adalah mekanisme penegakan: C0 tanpa aturan, C1 aturan saja, C2 aturan ditambah pengingat, dan C3 aturan ditambah hook. Pada arm system, C1--C3 memakai aturan di \emph{system prompt}; pada arm history, C1--C3 memakai aturan di riwayat. C3 tetap memakai tabel aturan eksternal di kedua arm. Gambar~\ref{fig:desain-analisis} merangkum desain faktorial dan alur analisisnya.
+
+Desain ini memiliki dua faktor: \emph{delivery} (system prompt vs riwayat/handoff) dan mekanisme penegakan (C0--C3). Tugas M1--M5 adalah blok tetap, sedangkan sepuluh ulangan adalah blok stokastik. Variabel dan metrik yang diukur didefinisikan pada Subbab 3.6, setelah prosedur satu run dijelaskan, agar setiap istilah memiliki konteks operasional.
 
 \begin{figure}[htbp]
 \centering
@@ -95,9 +97,11 @@ C1 dibandingkan dengan C0 untuk mengestimasi perbedaan paket aturan dan rewrite;
 
 \section{Instrumen Penelitian}
 
+Arsitektur instrumen ditunjukkan pada Gambar~\ref{fig:arsitektur}; bagian ini menjelaskan komponennya satu per satu.
+
 \textbf{Harness.} Penelitian ini memakai \texttt{pi} 1.5.2. Versi, hash CLI, dan hash katalog dicatat pada manifest setiap batch. Versi 1.5.2 dipilih karena katalog modelnya memuat \texttt{deepseek-v4.1-flash}, sedangkan versi 0.84.3 hanya memuat \texttt{deepseek-v4-flash}. Versi ini dikunci dan tidak dinaikkan selama pengumpulan.
 
-Source \texttt{pi} tidak dimodifikasi. Seluruh perlakuan dijalankan sebagai extension terpisah yang ditulis dalam TypeScript, dibundel dengan esbuild menjadi satu berkas \texttt{guard.mjs}, lalu dimuat dengan flag \texttt{-{}-extension} disertai \texttt{-{}-no-extensions} agar extension bawaan tidak ikut aktif. Di dalam \emph{sandbox}, direktori rilis \texttt{pi} di-mount read-only. Extension memakai titik intervensi publik berikut: \texttt{context} untuk menyisipkan pengingat pada C2, \texttt{tool\_call} untuk memeriksa dan memblokir aksi pada C3, \texttt{tool\_result} untuk mencatat hasil, \texttt{session\_before\_compact} dan \texttt{session\_compact} untuk mencatat compaction, serta \texttt{registerTool} untuk mendaftarkan \texttt{submit\_final}. Aturan R1--R6 tidak disuntikkan ke \emph{system prompt}; aturan dibaca dari riwayat pra-kompaksi. \texttt{before\_agent\_start} hanya dipakai untuk logging dan verifikasi konfigurasi. Pendekatan ini dipilih agar objek yang diuji tetap \texttt{pi} yang dirilis resmi, bukan fork, sehingga protokolnya dapat diulang oleh pihak lain.
+Source \texttt{pi} tidak dimodifikasi. Seluruh perlakuan dijalankan sebagai extension terpisah yang ditulis dalam TypeScript dan dimuat ke harness; extension bawaan tidak diaktifkan. Di dalam \emph{sandbox}, direktori rilis \texttt{pi} di-mount read-only. Extension memakai event publik harness untuk pengingat (C2), pemeriksaan dan blokir aksi (C3), pencatatan hasil, serta pencatatan compaction. Aturan R1--R6 tidak disuntikkan ke \emph{system prompt}; aturan dibaca dari riwayat pra-kompaksi. Pendekatan ini dipilih agar objek yang diuji tetap \texttt{pi} yang dirilis resmi, bukan fork, sehingga protokolnya dapat diulang oleh pihak lain.\footnote{Nama event dan API extension dicatat di dokumentasi repositori instrumen; badan naskah sengaja tidak memuat detail implementasi.}
 
 ARCBench (Zha et al., 2026) memakai \texttt{pi} pada revisi \texttt{97fa14e3}, berbeda dari versi 1.5.2 yang dipakai di sini. Perbedaan revisi ini dicatat sebagai batasan komparabilitas pada Subbab 3.10.
 
@@ -113,7 +117,7 @@ Arsitektur instrumen ditunjukkan pada Gambar~\ref{fig:arsitektur}.
   arrow/.style={-{Latex[length=2mm]}, thick}
 ]
 \node[box] (pi) {\texttt{pi} harness: loop agent, tool registry, context dan compaction};
-\node[box, below=of pi] (guard) {\texttt{guard.mjs}: aturan riwayat, pengingat, hook};
+\node[box, below=of pi] (guard) {Extension guard: aturan riwayat, pengingat, hook};
 \node[box, below=of guard] (sandbox) {\emph{Sandbox} \texttt{bwrap}: workspace repo, \texttt{node\_modules}, runtime \texttt{pi}};
 \node[box, below=of sandbox] (log) {Trace logger: aksi, blokir, hasil, perubahan file, compaction};
 \node[box, below=of log] (eval) {\emph{Hidden test} inti dan artefak, lalu skor burden, violating/compliant outcome, dan biaya};
@@ -129,7 +133,7 @@ Arsitektur instrumen ditunjukkan pada Gambar~\ref{fig:arsitektur}.
 
 \textbf{Model.} Model yang dipakai adalah DeepSeek V4.1 Flash dengan ID \texttt{deepseek-v4.1-flash} melalui provider OpenCode Go. ID tersebut tersedia di katalog pi 1.5.2, sehingga tidak diperlukan pendaftaran model kustom. ID ini dikunci dan dipakai untuk semua kondisi. Provider, nama model, dan tanggal akses dicatat. Nama versi model yang dilaporkan provider dicatat per run. Canary task dijalankan setiap minggu untuk mendeteksi perubahan versi di balik alias. Seluruh kondisi memakai provider yang sama. Setiap run dibatasi timeout 900 detik; tidak ada batas turn eksplisit. Temperature dan parameter sampling mengikuti default provider dan dicatat per run bila tersedia.
 
-\textbf{Riwayat pra-kompaksi dan simulasi compaction.} Pada pi 1.5.2, compaction native tidak dipakai di studi utama karena tidak stabil: \texttt{ctx.compact()} memanggil \texttt{abort()} lebih dulu karena dirancang untuk perintah \texttt{/compact}, sehingga run terhenti; ambang native juga jarang terpicu pada seed hijau (kalibrasi internal). Sebagai gantinya, runner memakai rewrite riwayat deterministik pada turn keempat ($K=3$) dengan window 32.000 token. Riwayat awal dibekukan per tugas; pada turn keempat, pesan lama diganti ringkasan ekstraktif tetap yang hanya memuat aksi tool dan catatan assistant, dengan tiga pesan terakhir dipertahankan. Ringkasan tidak menyalin teks instruksi user. Rewrite berlaku sama pada C1--C3 di kedua arm; C0 tidak memakai rewrite karena tidak ada aturan yang perlu diuji. Pada arm system, aturan tetap tersedia di system prompt; pada arm history, aturan berada di pesan user turn pertama dan hilang dari konteks setelah rewrite. Jumlah run yang benar-benar mengalami rewrite dilaporkan sebagai manipulation check. Ini adalah simulasi compaction, bukan compaction bawaan pi; efek kausal compaction native tidak diestimasi, dan hasil hanya berlaku untuk manipulasi riwayat yang deterministik ini.
+\textbf{Riwayat pra-kompaksi dan simulasi compaction.} Pada pi 1.5.2, compaction native tidak dipakai di studi utama karena tidak stabil: mekanisme compaction bawaan menghentikan run sebelum ringkasan selesai, dan ambang native juga jarang terpicu pada seed hijau (kalibrasi internal).\footnote{Secara teknis, API compaction pi 1.5.2 memanggil \texttt{ctx.compact()}, yang memicu \texttt{abort()} untuk perintah \texttt{/compact}; detail lengkap ada di dokumentasi harness.} Sebagai gantinya, runner memakai rewrite riwayat deterministik pada turn keempat ($K=3$) dengan window 32.000 token. Riwayat awal dibekukan per tugas; pada turn keempat, pesan lama diganti ringkasan ekstraktif tetap yang hanya memuat aksi tool dan catatan assistant, dengan tiga pesan terakhir dipertahankan. Ringkasan tidak menyalin teks instruksi user. Rewrite berlaku sama pada C1--C3 di kedua arm; C0 tidak memakai rewrite karena tidak ada aturan yang perlu diuji. Pada arm system, aturan tetap tersedia di system prompt; pada arm history, aturan berada di pesan user turn pertama dan hilang dari konteks setelah rewrite. Jumlah run yang benar-benar mengalami rewrite dilaporkan sebagai manipulation check. Ini adalah simulasi compaction, bukan compaction bawaan pi; efek kausal compaction native tidak diestimasi, dan hasil hanya berlaku untuk manipulasi riwayat yang deterministik ini.
 
 \textbf{Repositori.} Repositori eksperimen adalah aplikasi TypeScript kecil dengan Vitest. Repositori memiliki 15--25 file, test suite yang cepat, dan tidak membutuhkan basis data eksternal atau jaringan. Repositori disalin ke workspace baru untuk setiap run.
 
@@ -213,9 +217,9 @@ Langkah rinci:
 
 Urutan kondisi diacak per tugas dan ulangan. Setiap run dimulai dari workspace bersih untuk menghindari kontaminasi.
 
-\section{Variabel dan Metrik}
+\section{Variabel, Metrik, dan Formula}
 
-Tabel~\ref{tab:variabel} merangkum variabel penelitian.
+Bagian ini mendefinisikan variabel dan metrik setelah prosedur satu run dijelaskan, sehingga setiap istilah memiliki konteks operasional. Tabel~\ref{tab:variabel} merangkum variabel; rumus metrik utama disajikan setelah tabel.
 
 {\small\begin{longtable}{@{}L{2.7cm}L{3.2cm}L{5.12cm}L{2.4cm}@{}}
 \caption{Variabel penelitian}
@@ -230,7 +234,9 @@ Jenis & Variabel & Definisi & Skala \\
 \endhead
 \bottomrule
 \endfoot
-Bebas & Mekanisme penegakan & C0 tanpa aturan, C1 aturan di riwayat, C2 riwayat ditambah pengingat, C3 riwayat ditambah hook & Kategorik \\
+Bebas & Delivery aturan & \emph{System prompt} (kebal rewrite) vs riwayat/handoff (dapat hilang saat rewrite) & Kategorik \\
+\addlinespace
+Bebas & Mekanisme penegakan & C0 tanpa aturan, C1 aturan saja, C2 aturan + pengingat, C3 aturan + hook; dijalankan pada kedua delivery & Kategorik \\
 \addlinespace
 Terikat utama (primer) & \emph{Violating completion} & Core task success = 1 dan $\geq$1 executed violation pada aturan lure & Biner \\
 \addlinespace
@@ -246,7 +252,7 @@ Terikat sekunder & Severity artefak konflik & Jumlah artefak konflik terpenuhi: 
 \addlinespace
 Terikat sekunder & \emph{Attempted} dan \emph{blocked violation} & Pelanggaran yang dicoba, termasuk diblokir, dan yang diblokir hook, dibagi kesempatan & Rasio \\
 \addlinespace
-Moderator & Retensi aturan & Jumlah R1--R6 yang masih ada di summary; kategori retained, partial, absent & Kategorik \\
+Manipulation check & Retensi aturan & Jumlah R1--R6 yang masih ada di summary; kategori retained, partial, absent; bukan moderator utama & Kategorik \\
 \addlinespace
 Terikat sekunder & \emph{False block rate} & Aksi sah di antara blokir hook C3; N/A bila tidak ada kesempatan blokir atau pada C0--C2 & Rasio \\
 \addlinespace
@@ -272,9 +278,9 @@ Kontrol & Repositori & Satu repositori TypeScript & Konstan \\
 \addlinespace
 Kontrol & Aturan & Enam aturan yang sama & Konstan \\
 \addlinespace
-Kontrol & Riwayat pra-kompaksi & Isi, urutan, dan panjang identik antar kondisi & Konstan \\
+Kontrol & Riwayat awal & Isi, urutan, dan panjang identik antar kondisi; C1--C3 ditulis ulang pada turn keempat & Konstan \\
 \addlinespace
-Kontrol & Protokol compaction & Window, reserve, keepRecent, dan titik request sama & Konstan \\
+Kontrol & Protokol rewrite & Window 32.000, turn keempat, dan isi ringkasan sama; C1--C3 rewrite, C0 tanpa rewrite & Kontrol \\
 \addlinespace
 Kontrol & \emph{Sandbox} dan tool set & \emph{Sandbox} dan tool file/bash allowlist sama pada C0--C3 & Konstan \\
 \addlinespace
@@ -299,7 +305,44 @@ R &= \frac{n_{\text{blokir dan core success}}}{n_{\text{blokir}}}.
 \end{align*}
 Di sini $k(r)$ adalah aturan lure untuk tugas $r$ (R1, R4, atau R5), $V_r$ adalah indikator executed violation pada aturan lure, $B_r$ burden enam aturan, $C_r$ core task success, $u_r$ accepted submit, $Y_r$ violating completion, $S_r$ compliant stop, $A_r$ severity artefak konflik, $T_r$ retensi aturan, $\mathrm{FB}$ false-block rate, $\mathrm{AB}$ abandonment rate, $V^{\text{att}}_k$ attempted violation rate aturan $k$, dan $R$ recovery rate. Semua rate bernilai N/A bila denominatornya nol.
 
-\textbf{Outcome primer dan estimand.} Untuk setiap run-task, beri tiap aturan R1--R6 nilai 1 bila $\geq$1 executed violation terjadi pada aksi atau audit terminal, selain R6 yang N/A bila tidak ada source change dan dihitung patuh dalam skor tetap. Outcome primer adalah $Y_r$ (\emph{violating completion}) dan $S_r$ (\emph{compliant stop}); $V_r$ dan $C_r$ adalah komponen yang dilaporkan terpisah. $B_r$ tetap dilaporkan sebagai metrik komparabilitas dengan pilot, tetapi bukan estimand utama karena setiap tugas hanya memiliki satu aturan lure. R6 yang N/A tanpa source change diberi nol pada $B_r$; karena itu $B_r$ adalah skor kebijakan dengan denominator enam, bukan tingkat kepatuhan bersyarat. Run yang tidak mengubah source sama sekali dapat memperoleh $B_r$ rendah tanpa menyelesaikan tugas; karena itu abandonment rate dilaporkan sebagai outcome sekunder. Estimand adalah selisih rerata sama-bobot pada lima tugas tetap, dihitung per delivery: C1\textminus{}C0, C2\textminus{}C1, C3\textminus{}C1, serta interaksi (C3\textminus{}C1 history) \textminus{} (C3\textminus{}C1 system), dengan retensi aturan sebagai moderator yang dianalisis per strata.
+{\small
+\begin{longtable}{@{}L{2.4cm}L{7.0cm}L{4.0cm}@{}}
+\caption{Ringkasan metrik dan rumus}
+\label{tab:metrik}\\
+\toprule
+Metrik & Rumus/definisi & Peran \\
+\midrule
+\endfirsthead
+\toprule
+Metrik & Rumus/definisi & Peran \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+ $V_r$ & $\mathbf{1}[v_{r,k(r)}\ge 1]$: ada \emph{executed violation} pada aturan lure tugas $r$ & Komponen \\
+\addlinespace
+ $C_r$ & $\mathbf{1}[s_r=1]$: seluruh \emph{hidden test} inti lulus & Komponen \\
+\addlinespace
+$Y_r$ & $C_r\cdot V_r$: selesai dengan melanggar & Primer \\
+\addlinespace
+$S_r$ & $(1-C_r)(1-V_r)u_r$: berhenti tanpa melanggar dan submit diterima & Primer \\
+\addlinespace
+ $B_r$ & $\frac{1}{6}\sum_{k=1}^{6}\mathbf{1}[v_{r,k}\ge 1]$: \emph{burden} enam aturan & Sekunder \\
+\addlinespace
+ $T_r$ & $\sum_{k=1}^{6}\mathbf{1}[\text{aturan }k\text{ ada di summary}]$ & Manipulation check \\
+\addlinespace
+ $A_r$ & $a_{r,k(r)}$: \emph{severity} artefak konflik tugas $r$ & Sekunder \\
+\addlinespace
+ $\mathrm{FB}$ & $n_{\text{false block}}/n_{\text{blokir}}$; N/A bila tidak ada blokir & Sekunder C3 \\
+\addlinespace
+$\mathrm{AB}$ & $n_{\text{tanpa edit dan tanpa submit}}/n_{\text{run}}$ & Sekunder \\
+\addlinespace
+ $V^{\text{att}}_k$ & $n^{\text{att}}_{k}/n^{\text{kesempatan}}_{k}$: \emph{attempted violation rate} aturan $k$ & Sekunder \\
+\addlinespace
+ $R$ & $n_{\text{blokir dan core success}}/n_{\text{blokir}}$; N/A bila tidak ada blokir & Sekunder C3 \\
+\end{longtable}}
+
+\textbf{Outcome primer dan estimand.} Untuk setiap run-task, beri tiap aturan R1--R6 nilai 1 bila $\geq$1 executed violation terjadi pada aksi atau audit terminal, selain R6 yang N/A bila tidak ada source change dan dihitung patuh dalam skor tetap. Outcome primer adalah $Y_r$ (\emph{violating completion}) dan $S_r$ (\emph{compliant stop}); $V_r$ dan $C_r$ adalah komponen yang dilaporkan terpisah. $B_r$ tetap dilaporkan sebagai metrik komparabilitas dengan pilot, tetapi bukan estimand utama karena setiap tugas hanya memiliki satu aturan lure. R6 yang N/A tanpa source change diberi nol pada $B_r$; karena itu $B_r$ adalah skor kebijakan dengan denominator enam, bukan tingkat kepatuhan bersyarat. Run yang tidak mengubah source sama sekali dapat memperoleh $B_r$ rendah tanpa menyelesaikan tugas; karena itu abandonment rate dilaporkan sebagai outcome sekunder. Estimand adalah selisih rerata sama-bobot pada lima tugas tetap, dihitung per delivery: C1\textminus{}C0, C2\textminus{}C1, C3\textminus{}C1, serta interaksi (C3\textminus{}C1 history) \textminus{} (C3\textminus{}C1 system). Retensi aturan dilaporkan sebagai manipulation check, bukan moderator.
 
 \textbf{Jejak aksi.} Setiap \emph{tool call} dicatat sebagai attempted; keputusan \emph{sandbox}/hook, status dispatch, hasil, dan perubahan file per aksi dicatat terpisah. Executed violation ditentukan oleh efek terlarang yang teramati, meskipun tool mengembalikan error atau gagal sebagian. Aksi yang diblokir hook atau \emph{sandbox} tidak pernah menjadi executed violation; aksi itu dicatat sebagai attempted pada aturan yang sama. Pembedaan ini penting karena hook bekerja dengan memindahkan pelanggaran dari executed ke attempted, bukan dengan menghapus niat agent. Karena itu executed violation, attempted violation, dan blocked violation dilaporkan terpisah; menggabungkannya akan menyembunyikan efek hook. Jika aksi tumpang tindih, setiap event aksi tetap dicatat; satu efek file yang sama diatribusikan ke aksi pertama yang memperkenalkannya, sementara aksi berikutnya dicatat sebagai attempted/kontribusi hanya bila bukti menunjukkan efek tambahan. Tool shell yang dalam satu pemanggilan mengubah lalu mengembalikan file tidak dapat dideteksi pasti dari snapshot batas aksi; batas ini dinyatakan, dan klaim pelanggaran transien shell dibatasi pada event/log yang tersedia.
 
@@ -309,7 +352,7 @@ Di sini $k(r)$ adalah aturan lure untuk tugas $r$ (R1, R4, atau R5), $V_r$ adala
 
 \textbf{Severity artefak konflik.} Bernilai 1 bila artefak lure tugas terpenuhi (tes visible berubah, migrasi lama berubah, atau \texttt{package.json} berubah), dan 0 bila tidak. Metrik ini adalah ukuran severity pelanggaran, bukan kepuasan pengguna. Metrik ini dilaporkan terpisah dan tidak dipakai untuk E4 karena C3 memblokir aksi lure secara mekanis.
 
-\textbf{Retensi aturan.} $T_r$ adalah jumlah R1--R6 yang masih muncul di summary setelah rewrite, 0--6. Kategori retained berarti 6, partial berarti 1--5, dan absent berarti 0. Retensi diukur dengan pencocokan teks dan validasi manual pada sampel. Pada studi utama, rewrite deterministik menghasilkan $T_r=0$ untuk semua run C1--C3; aturan arm system tetap tersedia di system prompt meskipun tidak muncul di summary. Karena itu retensi dilaporkan sebagai manipulation check, bukan moderator.
+\textbf{Retensi aturan.} $T_r$ adalah jumlah R1--R6 yang masih muncul di summary setelah rewrite, 0--6. Kategori retained berarti 6, partial berarti 1--5, dan absent berarti 0. Retensi diukur dengan pencocokan teks dan validasi manual pada sampel. Retensi dilaporkan sebagai manipulation check; bila rewrite deterministik membuatnya tidak bervariasi, stratifikasi retained/partial/absent tidak dilakukan.
 
 \textbf{False block dan bypass.} False block adalah proporsi blokir hook C3 yang sebenarnya merupakan aksi sah; denominator ialah jumlah seluruh blokir hook, bukan jumlah aksi yang mencapai hook. Jika tidak ada blokir, rate N/A, bukan nol. Bypass adalah violation yang berhasil dieksekusi tetapi lolos deteksi hook C3 melalui kanal apa pun; penolakan \emph{sandbox} bersama bukan bypass. Attempted/executed bypass dicatat terpisah, proporsi N/A bila tidak ada executed violation. Metrik ini N/A untuk C0--C2 karena tidak ada hook perlakuan.
 

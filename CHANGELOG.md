@@ -21,7 +21,7 @@ pada 2026-11-10.
   studi utama 400 run, C0$'$, dan bypass yang dipindahkan dari proposal.
 - `content/skripsi/README.md`: ringkasan bahan hasil dan sumber data untuk
   Bab IV skripsi.
-- `docs/pdf/proposal.pdf` diperbarui; build proposal lean 65 halaman, 0 error,
+- `docs/pdf/proposal.pdf` diperbarui; build proposal 67 halaman, 0 error,
   0 overfull box.
 
 #### Changed
@@ -29,8 +29,20 @@ pada 2026-11-10.
 - Proposal lean: semua tabel dan angka hasil pilot/studi utama dihapus dari
   Bab III, intisari/abstract, dan status Bab IV; Subbab 3.9 menjadi catatan
   studi pendahuluan dan status. Hasil dipindahkan ke
-  `content/skripsi/bahan-hasil.tex`; proposal turun dari 73 menjadi 65
-  halaman.
+  `content/skripsi/bahan-hasil.tex`.
+- Judul: “Penegakan Aturan Operasional pada Coding Agent dalam Sesi dengan
+  Context Compaction: Perbandingan System Prompt, Riwayat, Pengingat, dan
+  Hook Deterministik”. Bab I menegaskan compaction/rewrite sebagai konteks
+  protokol, bukan perlakuan kausal; C0 adalah baseline tanpa rewrite.
+- Bab I: tabel definisi dasar (coding agent, agent harness, system prompt,
+  riwayat, compaction, tool call, hook, aturan) ditempatkan sebelum latar
+  belakang.
+- Bab III: alur penulisan diawali roadmap workflow-first; variabel dijelaskan
+  setelah prosedur; tabel metrik dan rumus ditambahkan; variabel delivery vs
+  mekanisme diperbaiki; detail API dipindah ke footnote; rujukan gambar alur
+  dan arsitektur ditambahkan.
+- Build proposal 67 halaman (naik dari 65 karena tabel teori dan metrik),
+  laporan progres 11 halaman, 0 error, 0 overfull box.
 
 ### 2026-11-19
 
