@@ -38,6 +38,11 @@ Ringkasan angka utama:
 Kontras C3−C1: −90 poin persentase di kedua delivery; interaksi delivery 0.
 C0′: Y 76/100; C1−C0′ +19 poin; C0−C0′ +24 poin.
 
+Catatan biaya: *token usage* tidak tersedia untuk 400 run utama karena runner
+memakai `--no-session` dan extension tidak mencatat *usage*. Bab IV melaporkan
+latensi dan jumlah *turn* sebagai biaya operasional; *token usage* hanya dapat
+dilaporkan dari batch terpisah yang menambahkan pencatatan *usage*.
+
 ## Status
 
 `content/skripsi/main.tex` belum dibuat. Setelah file itu ada:

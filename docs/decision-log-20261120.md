@@ -231,12 +231,15 @@ naskah.”
 
 ## 17. Mengapa tidak mengklaim token cost?
 
-- Alasan: skor final belum mengekstrak token dari log provider; latency dan
-  turns tersedia. Jangan klaim angka yang belum dihitung.
-- Konsekuensi: token dilaporkan sebagai rencana/metrik sekunder, bukan hasil.
+- Alasan: ARCBench hanya memakai token sebagai batas compaction (estimasi
+  jumlah karakter dibagi empat), bukan usage provider. Studi ini juga tidak
+  mencatat usage provider per run. Latency dan turns tersedia dan terukur.
+- Konsekuensi: biaya operasional dilaporkan sebagai latency dan jumlah turn;
+  token usage menjadi agenda batch terpisah, bukan metrik studi utama.
 
-**Kalau ditanya:** “Token belum saya ekstrak; saya hanya mengklaim latency dan
-turns. Kalau perlu, token bisa dihitung dari log provider.”
+**Kalau ditanya:** “ARCBench tidak melaporkan token usage; saya juga tidak.
+Saya tidak mau mengarang angka. Biaya yang saya klaim adalah latency dan
+turns; token bisa diukur pada batch terpisah dengan logging usage.”
 
 ## 18. Ringkasan satu paragraf
 

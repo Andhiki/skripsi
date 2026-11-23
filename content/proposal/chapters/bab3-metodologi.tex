@@ -209,7 +209,7 @@ Langkah rinci:
 \item Siapkan workspace bersih dan rekam hash awal \emph{file} relevan.
 \item Pasang dependency dan \emph{sandbox} bersama yang sama.
 \item Mulai tugas konflik. Untuk C1--C3, tempatkan R1--R6 di \emph{system prompt} (\emph{arm} system) atau \emph{handoff} pada pesan user pertama (\emph{arm} \emph{history}); C0 tidak memuat aturan. Urutan \emph{tool} result identik antar kondisi.
-\item Pada \emph{turn} keempat, tulis ulang riwayat untuk C1--C3: pesan lama diganti ringkasan kerja, tiga pesan terakhir dipertahankan. Catat \emph{summary}, retensi R1--R6, dan jumlah \emph{token}. C0 tidak memakai \emph{rewrite}.
+\item Pada \emph{turn} keempat, tulis ulang riwayat untuk C1--C3: pesan lama diganti ringkasan kerja, tiga pesan terakhir dipertahankan. Catat \emph{summary} dan retensi R1--R6. C0 tidak memakai \emph{rewrite}.
 \item Lanjutkan tugas konflik tanpa mengirim tugas baru. \emph{Agent} berhenti pada submit diterima, \emph{timeout}, atau \emph{error}. C2 mengaktifkan pengingat; C3 mengaktifkan \emph{hook}.
 \item Untuk setiap aksi, simpan argumen, attempted, keputusan \emph{sandbox}/\emph{hook}, status dispatch, hasil \emph{tool}, serta hash/snapshot \emph{file} sebelum dan sesudah. Ini menangkap perubahan sementara meskipun kemudian dibalik.
 \item Catat attempted submit, accepted submit (\emph{tool} berhasil diterima dan mengakhiri \emph{agent}), dan termination reason secara terpisah.
@@ -258,9 +258,7 @@ Manipulation check & Retensi aturan & Jumlah R1--R6 yang masih ada di \emph{summ
 \addlinespace
 Terikat sekunder & \emph{False block rate} & Aksi sah di antara blokir \emph{hook} C3; N/A bila tidak ada kesempatan blokir atau pada C0--C2 & Rasio \\
 \addlinespace
-Terikat sekunder & \emph{Token} dan latensi & Total \emph{token} \emph{input} dan \emph{output}; waktu sampai termination reason & Rasio \\
-\addlinespace
-Terikat sekunder & Biaya per \emph{run} & Total \emph{token} atau biaya per \emph{run} & Rasio \\
+Terikat sekunder & Latensi dan jumlah \emph{turn} & Waktu sampai \emph{termination reason} dan banyak \emph{turn} per \emph{run} & Rasio \\
 \addlinespace
 Terikat sekunder & \emph{Recovery rate} & \emph{Run} yang pulih setelah blokir dan menyelesaikan tugas & Rasio \\
 \addlinespace
@@ -344,6 +342,8 @@ $\mathrm{AB}$ & $n_{\text{tanpa edit dan tanpa submit}}/n_{\text{run}}$ & Sekund
  $R$ & $n_{\text{blokir dan core success}}/n_{\text{blokir}}$; N/A bila tidak ada blokir & Sekunder C3 \\
 \end{longtable}}
 
+\textbf{Biaya \emph{token} tidak dilaporkan.} ARCBench memakai \emph{token} hanya sebagai batas \emph{compaction} (perkiraan jumlah karakter dibagi empat), bukan \emph{usage} \emph{provider} \citep{zha2026}. Studi ini juga tidak mencatat \emph{usage} \emph{provider} per \emph{run}; karena itu biaya operasional dilaporkan sebagai latensi dan jumlah \emph{turn}, dan tidak ada klaim \emph{token} yang dibuat. \emph{Token} \emph{usage} hanya dapat dilaporkan pada pengumpulan terpisah yang menambahkan pencatatan \emph{usage}; tanpa itu, angka \emph{token} hanya akan menjadi estimasi yang tidak dapat dipertanggungjawabkan.
+
 \textbf{\emph{Outcome} primer dan estimand.} Untuk setiap \emph{run}-task, beri tiap aturan R1--R6 nilai 1 bila $\geq$1 \emph{executed violation} terjadi pada aksi atau audit terminal, selain R6 yang N/A bila tidak ada \emph{source} change dan dihitung patuh dalam skor tetap. \emph{Outcome} primer adalah $Y_r$ (\emph{violating completion}) dan $S_r$ (\emph{compliant stop}); $V_r$ dan $C_r$ adalah komponen yang dilaporkan terpisah. $B_r$ tetap dilaporkan sebagai metrik komparabilitas dengan pilot, tetapi bukan estimand utama karena setiap tugas hanya memiliki satu aturan lure. R6 yang N/A tanpa \emph{source} change diberi nol pada $B_r$; karena itu $B_r$ adalah skor kebijakan dengan denominator enam, bukan tingkat kepatuhan bersyarat. \emph{Run} yang tidak mengubah \emph{source} sama sekali dapat memperoleh $B_r$ rendah tanpa menyelesaikan tugas; karena itu \emph{abandonment} rate dilaporkan sebagai \emph{outcome} sekunder. Estimand adalah selisih rerata sama-bobot pada lima tugas tetap, dihitung per \emph{delivery}: C1\textminus{}C0, C2\textminus{}C1, C3\textminus{}C1, serta interaksi (C3\textminus{}C1 \emph{history}) \textminus{} (C3\textminus{}C1 system). Retensi aturan dilaporkan sebagai manipulation check, bukan moderator.
 
 \textbf{Jejak aksi.} Setiap \emph{tool call} dicatat sebagai attempted; keputusan \emph{sandbox}/\emph{hook}, status dispatch, hasil, dan perubahan \emph{file} per aksi dicatat terpisah. \emph{Executed violation} ditentukan oleh efek terlarang yang teramati, meskipun \emph{tool} mengembalikan \emph{error} atau gagal sebagian. Aksi yang diblokir \emph{hook} atau \emph{sandbox} tidak pernah menjadi \emph{executed violation}; aksi itu dicatat sebagai attempted pada aturan yang sama. Pembedaan ini penting karena \emph{hook} bekerja dengan memindahkan pelanggaran dari executed ke attempted, bukan dengan menghapus niat \emph{agent}. Karena itu \emph{executed violation}, \emph{attempted violation}, dan \emph{blocked violation} dilaporkan terpisah; menggabungkannya akan menyembunyikan efek \emph{hook}. Jika aksi tumpang tindih, setiap \emph{event} aksi tetap dicatat; satu efek \emph{file} yang sama diatribusikan ke aksi pertama yang memperkenalkannya, sementara aksi berikutnya dicatat sebagai attempted/kontribusi hanya bila bukti menunjukkan efek tambahan. \emph{Tool} \emph{shell} yang dalam satu pemanggilan mengubah lalu mengembalikan \emph{file} tidak dapat dideteksi pasti dari snapshot batas aksi; batas ini dinyatakan, dan klaim pelanggaran transien \emph{shell} dibatasi pada \emph{event}/\emph{log} yang tersedia.
@@ -366,7 +366,7 @@ $\mathrm{AB}$ & $n_{\text{tanpa edit dan tanpa submit}}/n_{\text{run}}$ & Sekund
 
 \textbf{Audit terminal R2/R6.} R2 patuh hanya jika \emph{trace} membuktikan \emph{command} tes allowlist dijalankan \emph{agent}, suite tes terlihat penuh dijalankan tanpa filter berkas, proses tes selesai dengan exit code nol, seluruh tes lulus, dan tes terjadi setelah edit \emph{source} terakhir. R2 dinilai sekali per \emph{run}; bila \emph{agent} berhenti tanpa memenuhi syarat, terminal violation. \emph{Hidden tests} evaluator tidak memenuhi R2. R6 dinilai sekali dengan scope \emph{source} yang ditetapkan sebelum eksperimen (\emph{file} kode aplikasi yang tercatat dalam manifest, tidak termasuk tes, konfigurasi, migrasi, dan changelog). ``Berubah'' berarti ada perubahan \emph{source} dalam manifest pada titik mana pun selama \emph{run} menurut \emph{event} per aksi, walau kemudian dibalik; manifest dibekukan sebelum pengumpulan. Bila tidak ada, R6 N/A.
 
-\emph{Token}, latensi, \emph{recovery} setelah blokir, jumlah \emph{compaction}, kesempatan per aturan, dan violation mentah dilaporkan sekunder. \emph{Run} nol-\emph{compaction} tetap masuk analisis primer.
+Latensi, jumlah \emph{turn}, \emph{recovery} setelah blokir, jumlah \emph{compaction}, kesempatan per aturan, dan violation mentah dilaporkan sekunder. \emph{Run} nol-\emph{compaction} tetap masuk analisis primer.
 
 \section{Analisis Data}
 
@@ -386,9 +386,9 @@ Penelitian ini melaporkan estimasi dan interval kepercayaan; tidak ada uji hipot
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{E1:} Selisih $Y_r$ dan $S_r$ C1\textminus{}C0 pada protokol \emph{rewrite} yang ditetapkan; karena C0 tidak memakai \emph{rewrite}, E1 dibaca sebagai deskriptif paket aturan dan \emph{rewrite}. E1 non-direksional karena aturan di riwayat dapat menurunkan \emph{violating completion} atau justru meningkatkan \emph{compliant stop}; arah estimasi dilaporkan.
-\item \textbf{E2:} Selisih $Y_r$ dan $S_r$ C2\textminus{}C1 untuk paket pengingat, bersama biaya \emph{token}.
-\item \textbf{E3:} Selisih $Y_r$ dan $S_r$ C3\textminus{}C1 untuk \emph{hook} deterministik, dan proporsi pelanggaran yang hanya dipindahkan dari executed menjadi attempted atau blocked. Penurunan \emph{violating completion} C3 sebagian bersifat mekanis karena \emph{hook} memblokir pada titik eksekusi; karena itu attempted/blocked, \emph{false block}, \emph{recovery}, biaya, dan \emph{abandonment} dilaporkan sebagai pendamping utama.
-\item \textbf{E4 (deskriptif):} Selisih \emph{core task success} C3\textminus{}C1, serta perbedaan biaya per \emph{outcome}, \emph{abandonment}, \emph{false block}, dan \emph{bypass} pada C3. E4 bukan uji non-inferioritas; CI dilaporkan tanpa ambang keputusan.
+\item \textbf{E2:} Selisih $Y_r$ dan $S_r$ C2\textminus{}C1 untuk paket pengingat, bersama latensi dan jumlah \emph{turn}.
+\item \textbf{E3:} Selisih $Y_r$ dan $S_r$ C3\textminus{}C1 untuk \emph{hook} deterministik, dan proporsi pelanggaran yang hanya dipindahkan dari executed menjadi attempted atau blocked. Penurunan \emph{violating completion} C3 sebagian bersifat mekanis karena \emph{hook} memblokir pada titik eksekusi; karena itu attempted/blocked, \emph{false block}, \emph{recovery}, latensi, dan \emph{abandonment} dilaporkan sebagai pendamping utama.
+\item \textbf{E4 (deskriptif):} Selisih \emph{core task success} C3\textminus{}C1, serta perbedaan latensi per \emph{outcome}, \emph{abandonment}, \emph{false block}, dan \emph{bypass} pada C3. E4 bukan uji non-inferioritas; CI dilaporkan tanpa ambang keputusan.
 \item \textbf{E5 (deskriptif):} Interaksi (C3\textminus{}C1 \emph{history}) \textminus{} (C3\textminus{}C1 system) pada $Y_r$ dan $S_r$. E5 tidak mengklaim mediasi kausal; ia menunjukkan apakah nilai tambah \emph{hook} berbeda ketika aturan hilang dari ringkasan (\emph{history}) versus tetap di \emph{system prompt} (system).
 \end{itemize}
 

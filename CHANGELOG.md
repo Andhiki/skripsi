@@ -9,6 +9,22 @@ pada 2026-11-10.
 
 ## Unreleased
 
+### 2026-11-23
+
+#### Changed
+
+- Token usage dihapus dari metrik sekunder dan estimasi E2/E4. ARCBench hanya
+  memakai token sebagai batas compaction (estimasi karakter dibagi empat),
+  bukan usage provider; studi utama juga tidak mencatat usage per run. Biaya
+  operasional kini dilaporkan sebagai latensi dan jumlah turn.
+- Bab I (batasan), Bab III 3.6 (tabel variabel dan paragraf biaya token), E2,
+  E3, E4, dan intisari/abstract disesuaikan agar tidak menjanjikan angka token.
+  Token usage tetap dapat dilaporkan pada pengumpulan terpisah dengan
+  pencatatan usage.
+- `docs/decision-log-20261120.md` butir 17 diperbarui dengan alasan yang sama.
+- `content/skripsi/README.md` mencatat bahwa token usage tidak tersedia untuk
+  400 run utama; Bab IV memakai latensi dan jumlah turn.
+
 ### 2026-11-20
 
 #### Added
