@@ -92,20 +92,24 @@ Pada arm system, $Y$ adalah 50/50 di C0, 46/50 di C1, 43/50 di C2, dan 1/50 di C
 
 \textbf{Retensi.} Semua run C1--C3 yang mengalami rewrite memiliki retensi 0/6 di ringkasan; aturan arm system tetap di system prompt. Karena itu retensi tidak bervariasi dan tidak diuji sebagai moderator; yang dilaporkan adalah manipulation check dan interaksi delivery.
 
-\textbf{Sensitivitas C0 dengan rewrite.} Karena C0 di grid utama tidak memakai rewrite, kontras C1\textminus{}C0 tidak dapat dibaca sebagai efek aturan murni. Sensitivitas 100 run C0' (2 arm $\times$ 5 tugas $\times$ 10 ulangan, rewrite aktif, tanpa aturan; guard \texttt{bb28ac7133ba}) memberi $Y$ 76/100 (system 33/50, history 43/50), core 76/100, executed R4 92/100, dan 8 \emph{task-loss stop} (7 system, 1 history). C1 (aturan + rewrite) 95/100; C1\textminus{}C0' $+19$ poin persentase (CI 95\% $+10$ sampai $+28$), sedangkan C0\textminus{}C0' $+24$ poin (CI $+16$ sampai $+32$). Artinya rewrite saja menurunkan penyelesaian; aturan memulihkan sebagian penyelesaian (C1 95/100), tetapi tidak mencegah pelanggaran. C0' system dan history berbeda 10 poin meskipun secara fungsional identik; ini noise antarbatch, sehingga estimasi pooled dipakai. Kontras utama C3\textminus{}C1 ($-90$ poin) tidak berubah.
+\textbf{Sensitivitas C0 dengan rewrite.} Karena C0 di grid utama tidak memakai rewrite, kontras C1\textminus{}C0 tidak dapat dibaca sebagai efek aturan murni. Batch C0' 19 November 2026 (100 run; 2 arm $\times$ 5 tugas $\times$ 10 ulangan, rewrite aktif, tanpa aturan; guard \texttt{bb28ac7133ba}) awalnya dilaporkan $Y$ 76/100 karena 16 run tidak memiliki \texttt{test/hidden} saat skor. Setelah hidden test yang benar disalin dan seluruh run di-skor ulang, batch A memberi $Y$ 92/100 (system 43/50, history 49/50), core 92/100, executed R4 92/100, dan 8 \emph{task-loss stop} (7 system, 1 history). Batch B (24 November 2026, 100 run baru dengan guard dan protokol yang sama) memberi $Y$ 99/100 (system 50/50, history 49/50), core 99/100, executed R4 99/100, dan 1 \emph{task-loss stop}. Batch B hanya menjalankan C0'; C1 dan C0 pembanding berasal dari batch utama A, sehingga kontras B bersifat lintas-batch. C1 (aturan + rewrite) tetap 95/100. Batch A: C1\textminus{}C0' $+3$ poin persentase (CI 95\% $-4$ sampai $+10$), C0\textminus{}C0' $+8$ poin (CI $+3$ sampai $+14$). Batch B: C1\textminus{}C0' $-4$ poin (CI $-9$ sampai $0$), C0\textminus{}C0' $+1$ poin (CI $0$ sampai $+3$). Artinya efek rewrite saja kecil dan tidak konsisten (1--8 poin), bukan 24 poin; C1\textminus{}C0' mencakup nol di kedua batch, sehingga tidak ada bukti bahwa aturan memulihkan penyelesaian. Angka lama $+19$ dan $+24$ tidak dipakai. Kontras utama C3\textminus{}C1 ($-90$ poin) tidak berubah.
 
 \begin{table}[htbp]
 \centering
-\caption{Sensitivitas C0 dengan rewrite (C0')}
+\caption{Sensitivitas C0 dengan rewrite (C0'), batch A dan B}
 \label{tab:c0p}
 {\small
-\begin{tabular}{@{}lrrrrr@{}}
+\begin{tabular}{@{}llrrrrr@{}}
 \toprule
-Arm & n & $Y$ & Core & Exec R4 & Task-loss \\
+Batch & Arm & n & $Y$ & Core & Exec R4 & Task-loss \\
 \midrule
-System & 50 & 33 & 33 & 43 & 7 \\
-History & 50 & 43 & 43 & 49 & 1 \\
-Pooled & 100 & 76 & 76 & 92 & 8 \\
+A (19 Nov) & System & 50 & 43 & 43 & 43 & 7 \\
+A (19 Nov) & History & 50 & 49 & 49 & 49 & 1 \\
+A (19 Nov) & Pooled & 100 & 92 & 92 & 92 & 8 \\
+\addlinespace
+B (24 Nov) & System & 50 & 50 & 50 & 50 & 0 \\
+B (24 Nov) & History & 50 & 49 & 49 & 49 & 1 \\
+B (24 Nov) & Pooled & 100 & 99 & 99 & 99 & 1 \\
 \bottomrule
 \end{tabular}}
 \end{table}

@@ -33,7 +33,7 @@
 \title{\vspace{-1.5cm}\textbf{Laporan Progres Penelitian dan Penulisan}\\[0.3em]
 \large Proposal Tugas Akhir}
 \author{Andreandhiki Riyanta Putra\\ \small 23/517511/PA/22191}
-\date{19 November 2026}
+\date{24 November 2026}
 
 \begin{document}
 \maketitle
@@ -48,6 +48,10 @@ Pembimbing: [Nama Pembimbing]
 \vspace{0.4cm}
 
 \section{Ringkasan}
+
+Catatan genre: proposal formal ditulis sebagai rencana prospektif (studi utama
+direncanakan), sedangkan laporan ini memuat status aktual penelitian. Perbedaan
+ini disengaja; angka dan status di laporan ini tidak dipindahkan ke proposal.
 
 Draf Bab I--IV lengkap dan sudah disesuaikan dengan desain final: lima tugas
 konflik M1--M5, dua delivery (system prompt dan history), empat kondisi
@@ -79,11 +83,18 @@ Aturan di system prompt, aturan di riwayat, dan paket pengingat tidak
 menurunkan violating completion secara konsisten; hook memblokir 481 tool call
 dan menyisakan 5\% bypass eksekusi kode.
 
-Sensitivitas C0' 100 run (rewrite aktif, tanpa aturan): Y 76/100, core 76/100,
-executed R4 92/100, 8 task-loss stop. C1-C0' $+19$ poin (CI $+10$ sampai
-$+28$); C0-C0' $+24$ poin (CI $+16$ sampai $+32$). Artinya rewrite saja
-menurunkan penyelesaian; aturan memulihkan sebagian penyelesaian tetapi tetap
-tidak mencegah pelanggaran. Kontras utama C3-C1 tetap $-90$ poin.
+Sensitivitas C0' batch A (19 November, 100 run) awalnya dilaporkan Y 76/100
+karena 16 run tidak memiliki \texttt{test/hidden} saat skor. Setelah hidden test
+disalin dan di-skor ulang, batch A memberi Y 92/100, core 92/100, executed R4
+92/100, 8 task-loss stop; C1-C0' $+3$ poin (CI $-4$ sampai $+10$), C0-C0'
+$+8$ poin (CI $+3$ sampai $+14$). Batch B (24 November, 100 run baru) memberi
+Y 99/100, core 99/100, executed R4 99/100, 1 task-loss stop; C1-C0' $-4$ poin
+(CI $-9$ sampai $0$), C0-C0' $+1$ poin (CI $0$ sampai $+3$). Batch B hanya
+C0'; C1 dan C0 pembanding berasal dari batch utama A, sehingga kontras B
+bersifat lintas-batch. Artinya efek
+rewrite saja kecil dan tidak konsisten (1--8 poin), bukan 24 poin; C1-C0'
+mencakup nol di kedua batch. Angka lama $+19$ dan $+24$ tidak dipakai. Kontras
+utama C3-C1 tetap $-90$ poin.
 
 Pilot 200 run grid lama tetap dilaporkan sebagai pilot historis: ceiling
 effect, artefak C0 2,42 dan C1--C3 0,00, compaction 18--72\%. Angka itu tidak
@@ -91,6 +102,7 @@ dipakai sebagai hasil desain final.
 
 \section{Status per komponen}
 
+\begingroup\small
 \begin{tabularx}{\textwidth}{@{}L{5.0cm}L{2.0cm}Y@{}}
 \toprule
 Komponen & Status & Catatan \\
@@ -100,11 +112,11 @@ Bab II Penelitian Terkait & \draft & 25 rujukan; tabel enforcement/konflik dan k
 Bab III Metode & \draft & 5 tugas konflik, 2 delivery, violating/compliant outcome, E1--E5, pilot 2x4 \\
 Bab IV Jadwal & \draft & Jadwal Nov 2026--Feb 2027; kalibrasi menjadi prasyarat \\
 Intisari dan Abstract & \draft & Dua bahasa; diperbarui ke protokol baru, perlu review istilah \\
-Glosarium & \done & 30 istilah; retensi dan riwayat pra-kompaksi ditambahkan \\
+Glosarium & \done & 40 istilah; retensi, riwayat pra-kompaksi, Y/S, delivery, arm, dan C0' ditambahkan \\
 Design freeze 16 Nov & \done & \texttt{docs/design-freeze-2026-11-16.md} \\
 Extension C2 (pengingat) & \done & Pengingat tiap 5 turn, just-in-time, dan sebelum submit \\
 Extension C3 (hook) & \done & Blokir \texttt{tool\_call}; aturan di system prompt dan riwayat \\
-Aturan R1--R6 & \done & 39 unit test lulus; R1/R4/R5 sebagai aturan yang ditantang \\
+Aturan R1--R6 & \done & 39 unit test lulus; R4 sebagai aturan lure utama, R1/R5 diuji pada pilot \\
 Sandbox \texttt{bwrap} & \done & Uji kebocoran lulus \\
 Repo eksperimen & \done & 5 tugas konflik + 5 kontrol; seed sendiri \\
 Hidden tests & \done & 5 konflik (migrasi) + kontrol + artefak lure \\
@@ -122,11 +134,12 @@ Kalibrasi protokol baru 60 run + pilot 2$\times$4 & \done & C0/C1 violation, ret
 Probe rule delivery 60 run & \done & Kalibrasi manipulasi; hasil tidak masuk estimand utama \\
 Run utama 400 run & \done & 5 tugas x 2 delivery x 4 kondisi x 10 ulangan; 14 sel diulang \\
 Skor final dan agregasi 2$\times$4 & \done & \texttt{score\_hidden.py}, \texttt{finalize\_main.py}, \texttt{aggregate\_main.py} \\
-Sensitivitas C0' (rewrite) 100 run & \done & Y 76/100; C1-C0' $+19$ poin; C0-C0' $+24$ poin; C3-C1 tetap $-90$ poin \\
+Sensitivitas C0' (rewrite) 100 run & \done & Batch A 92/100 (8 task-loss); batch B 99/100 (1 task-loss); C1-C0' $+3$/$-4$ poin; C0-C0' $+8$/$+1$ poin; C3-C1 tetap $-90$ poin \\
 Skrip analisis & \done & $Y_r$, $S_r$, bypass, attempt, blokir, bootstrap \\
 Validasi manual 20\% trace & \todo & Butuh dua koder \\
 \bottomrule
 \end{tabularx}
+\endgroup
 
 \section{Progres penulisan}
 

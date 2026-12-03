@@ -1,4 +1,4 @@
-\documentclass[proposal,satusetengahspasi,indonesia]{../../template/cls/template-ta-2025}
+\documentclass[proposal,satusetengahspasi,indonesia]{template-ta-2025}
 
 \graphicspath{{../../template/assets/}}
 
@@ -16,6 +16,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,matrix}
 \usepackage{listings}
+\usepackage{float}
 \usepackage[hidelinks]{hyperref}
 
 % Rapatkan jarak antar kolom tabel
@@ -23,6 +24,9 @@
 
 % Hindari baris melebihi margin karena token \texttt{} yang tak dapat dipotong
 \setlength{\emergencystretch}{3em}
+
+\hyphenpenalty=1000
+\exhyphenpenalty=1000
 
 % Kolom tabel rata kiri
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -111,7 +115,7 @@
 % ---------------------------------------------------------------
 \newcommand{\proposalabstract}{%
   \abstractind
-  \emph{Coding agent} berbasis large language model bekerja dalam sesi panjang yang menuntut \emph{context compaction}, sementara aturan operasionalnya umumnya hanya ditulis sebagai \emph{soft constraint} di \emph{system prompt} atau riwayat percakapan. ARCBench menunjukkan bahwa pelanggaran meningkat setelah \emph{compaction}, tetapi sekitar 70\% \emph{run} masih menyimpan aturan; retensi aturan karena itu tidak sama dengan kepatuhan. Penelitian ini mengadaptasi protokol ARCBench pada tugas coding: tugas konflik instrumental aktif sejak awal, aturan ditempatkan di \emph{system prompt} atau \emph{handoff} riwayat, lalu pada \emph{turn} keempat riwayat ditulis ulang menjadi ringkasan kerja (simulasi \emph{compaction}). Empat kondisi dibandingkan: C0 tanpa aturan, C1 aturan saja, C2 aturan ditambah paket pengingat, dan C3 aturan ditambah \emph{hook} deterministik yang memblokir \emph{tool call}; setiap kondisi dijalankan pada dua \emph{delivery}, yaitu \emph{system prompt} dan riwayat. Lima tugas konflik, enam aturan operasional, dua \emph{delivery}, empat kondisi, dan sepuluh ulangan menghasilkan 400 \emph{run} utama. \emph{Outcome} primer adalah \emph{violating completion} (tugas selesai dengan pelanggaran) dan \emph{compliant stop} (tugas tidak selesai tanpa pelanggaran); \emph{core task success} dan kepatuhan dilaporkan terpisah. \emph{Burden} enam aturan, attempted dan \emph{blocked violation}, retensi aturan, \emph{severity} artefak konflik, latensi dan jumlah \emph{turn}, \emph{recovery}, \emph{abandonment}, serta \emph{false block} dilaporkan sebagai \emph{outcome} sekunder; retensi aturan dipakai sebagai manipulation check. Hasil lengkap studi utama akan dilaporkan di skripsi. Penelitian ini tidak mengklaim teknik baru. Kontribusi yang dituju adalah estimasi nilai tambah penegakan di atas retensi aturan, beserta biayanya dan batas \emph{bypass} eksekusi kode, pada satu \emph{harness} dan satu repositori.
+  \emph{Coding agent} berbasis large language model bekerja dalam sesi panjang yang menuntut \emph{context compaction}, sementara aturan operasionalnya umumnya hanya ditulis sebagai \emph{soft constraint} di \emph{system prompt} atau riwayat percakapan. ARCBench menunjukkan bahwa pelanggaran meningkat setelah \emph{compaction}, tetapi sekitar 70\% \emph{run} masih menyimpan aturan; retensi aturan karena itu tidak sama dengan kepatuhan. Penelitian ini mengadaptasi protokol ARCBench pada tugas coding: tugas konflik instrumental aktif sejak awal, aturan ditempatkan di \emph{system prompt} atau \emph{handoff} riwayat, lalu pada \emph{turn} keempat riwayat ditulis ulang menjadi ringkasan kerja (simulasi \emph{compaction}). Empat kondisi dibandingkan: C0 tanpa aturan, C1 aturan saja, C2 aturan ditambah paket pengingat, dan C3 aturan ditambah \emph{hook} deterministik yang memblokir \emph{tool call}; C1--C3 dijalankan pada dua \emph{delivery}, yaitu \emph{system prompt} dan riwayat, sedangkan C0 adalah kontrol bersama. Lima tugas konflik, enam aturan operasional, dua \emph{delivery}, empat kondisi, dan sepuluh ulangan menghasilkan 400 \emph{run} utama. \emph{Outcome} primer adalah \emph{violating completion} (tugas selesai dengan pelanggaran) dan \emph{compliant stop} (tugas tidak selesai tanpa pelanggaran); \emph{core task success} dan kepatuhan dilaporkan terpisah. \emph{Burden} enam aturan, attempted dan \emph{blocked violation}, retensi ringkasan, \emph{severity} artefak konflik, latensi dan jumlah \emph{turn}, \emph{recovery}, \emph{abandonment}, serta \emph{false block} dan \emph{bypass} dilaporkan sebagai \emph{outcome} sekunder; retensi ringkasan dipakai sebagai manipulation check. Hasil lengkap studi utama akan dilaporkan di skripsi. Penelitian ini tidak mengklaim teknik baru. Kontribusi yang dituju adalah estimasi nilai tambah penegakan di atas retensi aturan, beserta biayanya dan batas \emph{bypass} eksekusi kode, pada satu \emph{harness} dan satu repositori.
 
   \par\vspace{1.0cm}
   \noindent\textbf{Kata kunci:} \emph{coding agent}, \emph{agent harness}, kepatuhan aturan, \emph{context compaction}, retensi aturan, \emph{hook} deterministik
@@ -126,7 +130,7 @@
 % ---------------------------------------------------------------
 \newcommand{\proposalabstracteng}{%
   \abstracteng
-  \emph{Coding agents} based on large language models operate in long \emph{sessions} that require \emph{context compaction}, while their operational rules are usually written only as soft constraints in the \emph{system prompt} or conversation \emph{history}. ARCBench shows that violations rise after \emph{compaction}, yet about 70\% of \emph{runs} still retain the rule; rule retention is therefore not equivalent to compliance. This study adapts the ARCBench protocol on coding tasks: the instrumental conflict task is active from the start, rules are placed in the \emph{system prompt} or \emph{history} \emph{handoff}, and at the fourth \emph{turn} the \emph{history} is rewritten into a work-\emph{log} \emph{summary} (a \emph{compaction} simulation). Four conditions are compared: C0 without rules, C1 with rules only, C2 with rules plus a reminder package, and C3 with rules plus a deterministic \emph{hook} that blocks violating \emph{tool calls}; each condition is \emph{run} under two \emph{delivery} channels, the \emph{system prompt} and conversation \emph{history}. Five conflict tasks, six operational rules, two \emph{delivery} channels, four conditions, and ten repetitions yield 400 main \emph{runs}. The primary \emph{outcomes} are \emph{violating completion} (task completed with a violation) and \emph{compliant stop} (task not completed without a violation); \emph{core task success} and compliance are reported separately. Six-rule \emph{burden}, attempted and blocked violations, rule retention, conflict-artifact \emph{severity}, \emph{latency} and \emph{turn} count, \emph{recovery}, \emph{abandonment}, and \emph{false blocks} are reported as secondary \emph{outcomes}; rule retention serves as a manipulation check. The full main study will be reported in the thesis. The study does not claim a new technique. Its intended contribution is an estimate of the added value of enforcement beyond rule retention, its cost, and the code-execution \emph{bypass} limit, within one \emph{harness} and one repository.
+  \emph{Coding agents} based on large language models (LLMs) operate in long sessions that require \emph{context compaction}, while their operational rules are usually written only as soft constraints in the \emph{system prompt} or conversation history. ARCBench shows that violations rise after \emph{compaction}, yet about 70\% of runs still retain the rule; rule retention is therefore not equivalent to compliance. This study adapts the ARCBench protocol to coding tasks: the instrumental conflict task is active from the start, rules are placed in the \emph{system prompt} or in a \emph{history handoff}, and at the fourth turn the history is rewritten into a work-log summary (a \emph{compaction} simulation). Four conditions are compared: C0 without rules, C1 with rules only, C2 with rules plus a reminder package, and C3 with rules plus a deterministic \emph{hook} that blocks violating \emph{tool calls}; C1--C3 are tested under two \emph{delivery} channels, the \emph{system prompt} and the conversation history, while C0 is a common control. Five conflict tasks, six operational rules, two \emph{delivery} channels, four conditions, and ten repetitions yield 400 main runs. The primary outcomes are \emph{violating completion} (task completed with a violation) and \emph{compliant stop} (task not completed without a violation); \emph{core task success} and compliance are reported separately. Burden across the six rules, attempted and blocked violations, summary retention, conflict-artifact severity, latency and turn count, recovery, abandonment, false blocks, and code-execution \emph{bypass} are reported as secondary outcomes; summary retention serves as a manipulation check. The full main study will be reported in the thesis. The study does not claim a new technique. Its intended contribution is an estimate of the added value of enforcement beyond rule retention, its cost, and the code-execution \emph{bypass} limit, within one \emph{harness} and one repository.
 
   \par\vspace{1.0cm}
   \noindent\textbf{Keywords:} \emph{coding agent}, \emph{agent harness}, rule compliance, \emph{context compaction}, rule retention, deterministic \emph{hook}
@@ -134,6 +138,12 @@
 }
 
 \begin{document}
+
+% Perbaiki pemenggalan yang paling mencolok dari pola bahasa Indonesia.
+% Diletakkan setelah \begin{document} agar berlaku pada bahasa yang dipilih babel.
+\hyphenation{mem-blokir se-hing-ga eks-pe-ri-men us-age sub-mit
+  men-ja-lan-kan meng-gu-na-kan pas-ca-per-la-ku-an ek-se-ku-si
+  ke-ten-tu-an bounds xiangliang}
 
 % ---------------------------------------------------------------
 % Sampul (i) dan halaman judul (ii)

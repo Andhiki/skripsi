@@ -103,4 +103,12 @@ repo, inferensi fixed-task; generalisasi tidak diklaim.
 \item Judul: \emph{Penegakan Eksternal di Atas Retensi Aturan: Hook Deterministik pada Coding Agent setelah Context Compaction} (atau alternatif yang disetujui).
 \end{enumerate}
 
+\textbf{Koreksi 24 November 2026.} Angka C0$'$ di atas (76/100; $+19$; $+24$)
+adalah artefak 16 \emph{run} yang tidak memiliki \texttt{test/hidden} saat skor.
+Setelah di-skor ulang dengan hidden test lengkap, batch A memberi $Y$ 92/100
+dan 8 \emph{task-loss}; batch B (100 \emph{run} baru) memberi $Y$ 99/100 dan
+1 \emph{task-loss}. Kontras batch A: C1$-$C0$'$ $+3$ poin, C0$-$C0$'$ $+8$
+poin; batch B: $-4$ dan $+1$ poin. Efek \emph{rewrite} saja kecil dan tidak
+konsisten; angka lama tidak dipakai. Kontras C3$-$C1 tetap $-90$ poin.
+
 \end{document}

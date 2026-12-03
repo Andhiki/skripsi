@@ -7,6 +7,11 @@ ifneq ($(TINYTEX_BIN),)
 export PATH := $(TINYTEX_BIN):$(PATH)
 endif
 
+# Cari kelas resmi tanpa menulis path relatif di \documentclass, agar tidak
+# memicu warning "requested class ... but the class provides ...".
+TEXINPUTS := $(abspath template/cls):$(TEXINPUTS)
+export TEXINPUTS
+
 LATEXMK := latexmk
 TEX     := content/proposal/main.tex
 PDF     := content/proposal/main.pdf

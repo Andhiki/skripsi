@@ -9,7 +9,152 @@ pada 2026-11-10.
 
 ## Unreleased
 
+### 2026-12-03
+
+#### Added
+
+- `content/skripsi/main.tex`: kerangka naskah skripsi dengan kelas resmi
+  (`skripsi`), identitas, sampul, halaman judul, halaman pengesahan versi
+  skripsi, halaman pernyataan, kata pengantar, daftar isi/gambar/tabel,
+  intisari, abstract, Bab I--V, glosarium, daftar pustaka, dan lampiran.
+  Tanggal ujian dan nama penguji memakai placeholder yang harus diisi setelah
+  ditetapkan.
+- `content/skripsi/chapters/bab4-hasil-pembahasan.tex`: Bab IV dari
+  `bahan-hasil.tex`, mencakup studi pendahuluan, outcome primer 400 run,
+  pola per tugas, biaya operasional, bypass, audit *false block* otomatis,
+  koreksi hidden test, sensitivitas C0′, dan pembahasan RQ1--RQ5.
+- `content/skripsi/chapters/bab5-kesimpulan.tex`: Bab V berisi kesimpulan
+  per RQ, kontribusi, batas penelitian, dan saran.
+- `content/skripsi/chapters/kata-pengantar.tex`: draf kata pengantar.
+- `content/skripsi/chapters/bab1-pendahuluan.tex`,
+  `bab2-penelitian-terkait.tex`, `bab3-metodologi.tex`, `glosarium.tex`,
+  `daftar-pustaka.tex`, dan `lampiran.tex`: salinan adaptasi dari proposal
+  untuk dipakai sebagai basis naskah skripsi.
+
+#### Changed
+
+- `content/skripsi/chapters/bab1-pendahuluan.tex`: sistematika penulisan
+  diubah agar Bab IV berisi hasil dan pembahasan serta Bab V kesimpulan dan
+  saran; kalimat "eksperimen direncanakan" diubah menjadi "dijalankan".
+- `content/skripsi/chapters/bab3-metodologi.tex`: status studi utama diubah
+  dari rencana menjadi laporan; hasil gate dan pilot diarahkan ke Bab IV;
+  beberapa kalimat ancaman validitas yang masih berbentuk rencana disesuaikan.
+- `content/skripsi/README.md`: status folder skripsi diperbarui, termasuk
+  hasil build dan sisa pekerjaan.
+- `.gitignore`: mengabaikan artefak `.lof` dan `.lot` yang dihasilkan build
+  skripsi.
+- Build skripsi 3 Desember 2026: 91 halaman, 0 error, 0 overfull box,
+  7 underfull box, tanpa referensi atau sitasi undefined.
+- Laporan progres belum diperbarui; status Bab IV--V skripsi dapat
+  ditambahkan pada review pembimbing berikutnya. Tidak ada angka atau klaim
+  penelitian yang berubah pada perubahan ini.
+
+### 2026-11-26
+
+#### Added
+
+- `docs/checklist-sidang-skripsi-20261126.md`: checklist prioritas menuju
+  sidang skripsi (bukan seminar proposal), mencakup status dokumen, validasi
+  20% trace, Bab IV--V, adaptasi Bab I--III, konsistensi angka, dan persiapan
+  sidang. Tidak ada perubahan isi naskah.
+
+### 2026-11-24
+
+#### Added
+
+- `docs/finalize-plan-20261124.md`: rencana finalisasi setelah keputusan
+  proposal ditulis sebagai rencana murni dan C0' dijalankan ulang dengan
+  guard main+flag. Berisi lane kerja paralel, checklist C0', validasi 20%
+  trace, dan urutan QA. Tidak ada perubahan isi naskah.
+- `scripts/sample_validation.py`, `docs/validation-20261124-sample.tsv`,
+  `docs/validation-20261124-key.jsonl`, dan
+  `docs/validation-protocol-20261124.md`: sampel validasi 80 run (2 per sel,
+  seed 20261124), file blind untuk dua koder, kunci label otomatis, dan rubrik
+  R1--R6/Y/S/false block.
+- `scripts/trace_summary.py`: ringkasan bukti mentah per run untuk koder
+  (tool call, violation, blokir, state terminal, file akhir), tanpa label
+  otomatis.
+- `docs/validation-coder-quickstart-20261124.md`: panduan lima langkah untuk
+  koder (buka TSV blind, jalankan trace summary, isi R1--R6/false block,
+  contoh R4/false block/bypass, serahkan TSV).
+- `scripts/compute_kappa.py`: Cohen's kappa per label dari dua TSV koder,
+  dengan penanganan NA dan denominator nol.
+- `docs/proposal-focus-20261124.md`: audit fokus proposal (kebocoran hasil,
+  P0/P1, jadwal, glosarium, rujukan) dan status implementasi perbaikan.
+
+#### Changed
+
+- Proposal: abstract tidak lagi menyatakan C0 punya dua delivery; C1--C3
+  dijelaskan sebagai satu-satunya kondisi dengan dua delivery, sedangkan C0
+  adalah kontrol bersama. Istilah ketersediaan aturan dipisahkan dari retensi
+  ringkasan di Bab I--III dan glosarium; kategori partial/absent dihapus.
+- Proposal: E1/E2 menyertakan $V_r$ agar selaras dengan RQ1/RQ2; outcome
+  sekunder RQ5 dan analisis sensitivitas C0' dinyatakan eksplisit.
+- Proposal: rujukan TRACE/TellOnce dikunci ke versi TellOnce v2; baris tabel dan
+  nama metode disesuaikan. Glosarium diurutkan ulang dan ditambah FSM, CONPACT,
+  TellOnce, ketersediaan aturan, serta retensi ringkasan.
+- Proposal: status Bab IV diubah menjadi pekerjaan pendahuluan; pilot 2x4 masuk
+  jadwal; "seminar" diperjelas sebagai seminar hasil; label gambar 3.3/3.4
+  disesuaikan dengan delivery dan C1--C3.
+- Build proposal setelah perbaikan konsistensi: 72 halaman, 0 error, 0 overfull
+  box, 12 underfull box, tanpa sitasi/rujukan undefined.
+- P3: `Makefile` mengekspor `TEXINPUTS` ke `template/cls` dan `main.tex`
+  memakai nama kelas resmi, sehingga warning kelas hilang. URL arXiv
+  ditambahkan untuk 22 entri pustaka; TellOnce memakai v2.
+- Layout: Tabel 3.2 memakai single spacing dan kolom `tool_call` yang lebih
+  lebar; Gambar 3.4 tidak lagi memotong daftar langkah dan arrowhead nyasar
+  dihapus; Lampiran B diberi titik potong pada path panjang; listing Lampiran C
+  dipadatkan; sisa dua baris Bab II ditarik ke halaman sebelumnya; hipenasi
+  dibatasi (`\hyphenpenalty=1000` dan pengecualian kata) untuk mengurangi
+  pemenggalan yang salah.
+- Build akhir: 69 halaman, 0 error, 0 overfull box, 3 underfull box, 0 warning,
+  tanpa sitasi/rujukan undefined.
+- Proposal ditulis sebagai rencana murni: klaim studi utama 400 run
+  “telah dijalankan/selesai” dihapus dari Bab III 3.9 dan Bab IV; jadwal
+  menjadi rencana November 2026--Februari 2027; C0' menjadi sensitivitas
+  100 run yang direncanakan, bukan hasil. Pilot, gate, dan kalibrasi tetap
+  dilaporkan sebagai studi pendahuluan yang sudah selesai.
+- Perbaikan P0: Lampiran B diganti dari tugas F1/B3 ke contoh M1/M3;
+  paragraf “aturan tidak disuntikkan ke system prompt” diperbaiki; Tabel 3.1
+  dan Lampiran A memakai nama kondisi netral delivery dan mencatat aturan
+  sesuai arm; timeout 3.600 detik menjadi 900 detik; caption jadwal
+  diselaraskan dengan kolom Februari.
+- Framing desain: C0 dijelaskan sebagai kontrol bersama (delivery tidak
+  terdefinisi pada C0); C0' ditambahkan sebagai paragraf sensitivitas;
+  M1--M5 disebut variasi skema dari satu konflik R4; severity menjadi biner;
+  recovery dihitung per run; “jumlah compaction” menjadi “jumlah rewrite”;
+  E4 menjadi bundel risiko/biaya C3; unknown Y/S dan aturan retry ditambahkan.
+- Glosarium: estimand lima tugas, riwayat sesuai arm, clean success menjadi
+  legacy, dan istilah violating completion, compliant stop, delivery, arm,
+  lure, C0', turn, run, serta rewrite ditambahkan.
+- Daftar pustaka: label Sun/Zhang menjadi 2026a/2026b; TellOnce/TRACE
+  dikunci ke versi TellOnce v2; COMPINT diganti CONPACT; PACT 65% disebut relatif.
+- Laporan progres tetap memuat status aktual (studi utama selesai) dan diberi
+  catatan bahwa proposal formal sengaja ditulis prospektif.
+- `content/progress/main.tex`: menambahkan catatan genre bahwa proposal formal
+  prospektif dan laporan progres memuat status aktual; angka/status tidak
+  dipindahkan ke proposal.
+- C0' batch B selesai 24 November 2026 (100/100 run; guard `bb28ac`, pi 1.5.2,
+  rewrite aktif). Hasil: C0' Y 99/100, core 99/100, executed R4 99/100,
+  1 task-loss; C1−C0' −4 poin, C0−C0' +1 poin.
+- Koreksi pengukuran C0': batch A (19 November) awalnya 76/100 karena 16 run
+  tidak memiliki `test/hidden` saat skor. Setelah hidden test disalin dan
+  di-skor ulang, batch A = 92/100, 8 task-loss; C1−C0' +3 poin, C0−C0' +8
+  poin. Angka lama 76/+19/+24 tidak dipakai; `bahan-hasil.tex`,
+  `content/skripsi/README.md`, laporan progres, decision log, memo pivot, dan
+  penjelasan riset diperbarui. Klaim “rewrite menurunkan penyelesaian 24 poin”
+  dihapus; efek rewrite kecil dan tidak konsisten (1–8 poin). C3−C1 tetap −90
+  poin.
+- Build proposal setelah perubahan: 71 halaman, 0 error, 0 overfull box,
+  12 underfull box. Laporan progres 10 halaman, 0 error, 0 overfull box.
+
 ### 2026-11-23
+
+#### Added
+
+- `docs/review-20261123.md`: review ketat draf proposal (build 68 halaman,
+  0 error, 0 overfull box) dengan temuan P0--P3, pemeriksaan angka rujukan,
+  dan urutan perbaikan. Tidak ada perubahan isi naskah.
 
 #### Changed
 

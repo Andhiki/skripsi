@@ -36,7 +36,10 @@ Ringkasan angka utama:
 | History | 50/50 | 49/50 | 50/50 | 4/50 | 46/50 | 4 |
 
 Kontras C3−C1: −90 poin persentase di kedua delivery; interaksi delivery 0.
-C0′: Y 76/100; C1−C0′ +19 poin; C0−C0′ +24 poin.
+C0′ batch A (di-skor ulang dengan hidden test lengkap): Y 92/100, 8 task-loss;
+C1−C0′ +3 poin, C0−C0′ +8 poin. Batch B (24 Nov): Y 99/100, 1 task-loss;
+C1−C0′ −4 poin, C0−C0′ +1 poin. Angka lama 76/100 dan +19/+24 adalah artefak
+16 run tanpa `test/hidden`; jangan dipakai.
 
 Catatan biaya: *token usage* tidak tersedia untuk 400 run utama karena runner
 memakai `--no-session` dan extension tidak mencatat *usage*. Bab IV melaporkan
@@ -45,12 +48,29 @@ dilaporkan dari batch terpisah yang menambahkan pencatatan *usage*.
 
 ## Status
 
-`content/skripsi/main.tex` belum dibuat. Setelah file itu ada:
+`content/skripsi/main.tex` sudah ada dan dapat dibangun dengan:
 
 ```sh
 make skripsi      # build PDF skripsi
 make publish-pdf  # salin ke docs/pdf/skripsi.pdf
 ```
 
-Sementara ini, proposal lean ada di `content/proposal` (65 halaman) dan bahan
-hasil di `content/skripsi/bahan-hasil.tex`.
+Build 3 Desember 2026: 91 halaman, 0 error, 0 overfull box, 7 underfull box.
+
+Status isi:
+
+- Front matter: sampul, halaman judul, halaman pengesahan, pernyataan, kata
+  pengantar, daftar isi/gambar/tabel, intisari, dan abstract sudah ada.
+  Tanggal ujian dan nama penguji masih placeholder dan **harus diisi** setelah
+  ditetapkan.
+- Bab I--III masih merupakan adaptasi dari proposal. Tense dan klaim sudah
+  diubah sebagian, tetapi perlu penyuntingan penuh sebelum sidang.
+- Bab IV diambil dari `bahan-hasil.tex` dan dilengkapi outcome sekunder,
+  audit *false block*, koreksi pengukuran, sensitivitas C0′, serta pembahasan
+  RQ1--RQ5.
+- Bab V berisi kesimpulan, kontribusi, batas, dan saran.
+- Glosarium, daftar pustaka, dan lampiran masih memakai versi proposal; label
+  tabel lampiran perlu dicek ulang.
+
+Validasi manual 20% *trace* oleh dua koder masih belum selesai. Angka
+*false block* 0/481 di Bab IV adalah audit otomatis, bukan hasil kappa.

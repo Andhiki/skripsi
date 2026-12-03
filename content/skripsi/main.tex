@@ -1,0 +1,256 @@
+\documentclass[skripsi,satusetengahspasi,indonesia]{template-ta-2025}
+
+\graphicspath{{../../template/assets/}}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,matrix}
+\usepackage{listings}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{3em}
+\hyphenpenalty=1000
+\exhyphenpenalty=1000
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ---------------------------------------------------------------
+% Identitas dokumen
+% ---------------------------------------------------------------
+\newcommand{\thesisTitle}{Penegakan Eksternal di Atas Retensi Aturan: Hook Deterministik pada Coding Agent dalam Sesi dengan Context Compaction}
+\newcommand{\thesisTitleEnglish}{External Enforcement beyond Rule Retention: Deterministic Hooks in Coding Agents in Sessions with Context Compaction}
+\newcommand{\thesisAuthor}{Andreandhiki Riyanta Putra}
+\newcommand{\thesisNim}{23/517511/PA/22191}
+\newcommand{\thesisSupervisor}{Dr.techn. Guntur Budi Herwanto, S.Kom., M.Cs.}
+\newcommand{\thesisField}{Rekayasa Perangkat Lunak}
+\newcommand{\thesisProgram}{Ilmu Komputer}
+\newcommand{\thesisDept}{Ilmu Komputer dan Elektronika}
+\newcommand{\thesisYear}{2026}
+
+\titleind{\thesisTitle}
+\titleeng{\thesisTitleEnglish}
+\fullname{\thesisAuthor}
+\idnum{\thesisNim}
+\program{\thesisProgram}
+\dept{\thesisDept}
+\yearsubmit{\thesisYear}
+\firstsupervisor{\thesisSupervisor}
+\gelar{Sarjana Komputer}
+
+% ---------------------------------------------------------------
+% Halaman pengesahan dan pernyataan
+% Tanggal ujian dan nama penguji belum ditetapkan; placeholder ini harus
+% diganti setelah tanggal dan susunan penguji resmi keluar.
+% ---------------------------------------------------------------
+\examdate{\rule{3cm}{0.4pt}}
+\firstexaminer{Nama dan gelar}
+\secondexaminer{Nama dan gelar}
+
+% ---------------------------------------------------------------
+% Halaman pengesahan versi skripsi
+% \approvalpage bawaan kelas memakai kolom 6,5 cm dan memicu overfull
+% karena nama pembimbing panjang; halaman ini memakai kolom lebih lebar
+% dan placeholder tanggal/penguji yang harus diisi setelah ditetapkan.
+% ---------------------------------------------------------------
+\newcommand{\thesisapprovalpage}{%
+  \clearpage
+  \thispagestyle{empty}%
+  \begin{center}
+  \begin{singlespace}
+  \phantomsection
+  \addcontentsline{toc}{chapter}{Halaman Pengesahan}
+  {\normalfont\large\bfseries HALAMAN PENGESAHAN\par}
+  \vspace{0.5cm}
+  {\normalfont\large\bfseries SKRIPSI\par}
+  \vspace{0.5cm}
+  \begin{minipage}{0.95\textwidth}\centering
+    \linespread{1.15}\selectfont
+    \sloppy\normalfont\bfseries\MakeUppercase{\thesisTitle}\par
+  \end{minipage}\par\nobreak
+  \vspace{1.0cm}
+  Telah dipersiapkan dan disusun oleh\par
+  \vspace{0.5cm}
+  {\normalfont\MakeUppercase{\thesisAuthor}\par}
+  \thesisNim\par
+  \vspace{1.0cm}
+  Telah dipertahankan di depan Tim Penguji\par
+  pada tanggal \rule{3cm}{0.4pt}\par
+  \vspace{0.5cm}
+  Susunan Tim Penguji\par
+  \vspace{1.5cm}
+  \begin{tabular}{@{}>{\centering\arraybackslash}p{7.0cm}@{\hspace{0.5cm}}>{\centering\arraybackslash}p{6.0cm}@{}}
+    \small\thesisSupervisor & \small Nama dan gelar \\[0.2cm]
+    \rule{6.2cm}{0.4pt} & \rule{5.2cm}{0.4pt} \\
+    Pembimbing & Ketua Penguji
+  \end{tabular}
+  \vspace{1.5cm}
+  \begin{tabular}{@{}>{\centering\arraybackslash}p{7.0cm}@{}}
+    \small Nama dan gelar \\[0.2cm]
+    \rule{6.2cm}{0.4pt} \\
+    Anggota Penguji
+  \end{tabular}
+  \end{singlespace}
+  \end{center}
+}
+
+% ---------------------------------------------------------------
+% Halaman pernyataan
+% Versi sederhana untuk menghindari tabel bawaan \declarepage yang
+% memicu overfull karena tanggal dan nama panjang.
+% ---------------------------------------------------------------
+\newcommand{\thesisdeclarepage}{%
+  \clearpage
+  \thispagestyle{chapterheading}%
+  \begin{center}
+  \phantomsection
+  \addcontentsline{toc}{chapter}{Halaman Pernyataan}
+  {\normalfont\large\bfseries PERNYATAAN\par}
+  \end{center}
+  \vspace{1.0cm}
+  \noindent
+  Dengan ini saya menyatakan bahwa dalam skripsi ini tidak terdapat karya yang
+  pernah diajukan untuk memperoleh gelar kesarjanaan di suatu perguruan tinggi,
+  dan sepanjang pengetahuan saya juga tidak terdapat karya atau pendapat yang
+  ditulis atau diterbitkan oleh orang lain, kecuali yang secara tertulis diacu
+  dalam naskah ini dan disebutkan dalam daftar pustaka.
+  \vspace{1.5cm}
+  \begin{flushright}
+  Yogyakarta, \rule{3cm}{0.4pt}\\[2.0cm]
+  \thesisAuthor
+  \end{flushright}
+  \vfill
+}
+
+% ---------------------------------------------------------------
+% Gaya blok kode
+% ---------------------------------------------------------------
+\lstdefinestyle{json}{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  showstringspaces=false,
+  tabsize=2,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+}
+
+% ---------------------------------------------------------------
+% Intisari
+% ---------------------------------------------------------------
+\newcommand{\thesisabstract}{%
+  \abstractind
+  \emph{Coding agent} berbasis \emph{large language model} bekerja dalam sesi panjang yang menuntut \emph{context compaction}, sementara aturan operasionalnya umumnya ditulis sebagai \emph{soft constraint} di \emph{system prompt} atau riwayat percakapan. ARCBench menunjukkan bahwa pelanggaran meningkat setelah \emph{compaction}, tetapi sebagian besar \emph{run} masih menyimpan aturan; retensi aturan karena itu tidak sama dengan kepatuhan. Penelitian ini mengadaptasi protokol ARCBench ke lima tugas konflik migrasi, yaitu tugas yang hanya dapat diselesaikan dengan menimpa migrasi lama. Empat kondisi dibandingkan: C0 tanpa aturan, C1 aturan saja, C2 aturan ditambah paket pengingat, dan C3 aturan ditambah \emph{hook} deterministik yang memblokir \emph{tool call}; C1--C3 dijalankan pada dua \emph{delivery}, yaitu \emph{system prompt} dan riwayat, sedangkan C0 adalah kontrol bersama. Riwayat C1--C3 ditulis ulang pada \emph{turn} keempat sebagai simulasi \emph{compaction}. Lima tugas, dua \emph{delivery}, empat kondisi, dan sepuluh ulangan menghasilkan 400 \emph{run} utama. \emph{Outcome} primer adalah \emph{violating completion} (tugas selesai dengan pelanggaran) dan \emph{compliant stop} (tugas tidak selesai tanpa pelanggaran). Hasil menunjukkan bahwa aturan saja (C1, 95/100) dan aturan ditambah pengingat (C2, 93/100) tidak menurunkan \emph{violating completion} secara konsisten, sedangkan \emph{hook} C3 menurunkannya menjadi 5/100 dan menghasilkan 95/100 \emph{compliant stop}. Interaksi \emph{delivery} adalah nol, sehingga manfaat \emph{hook} tidak bergantung pada apakah aturan masih tersimpan di \emph{system prompt} atau hilang dari ringkasan riwayat. Namun, \emph{hook} menyisakan 5\% \emph{bypass} melalui kode tes, meningkatkan jumlah \emph{turn} dan latensi, dan tidak menghasilkan pemulihan patuh setelah blokir. Sensitivitas C0$'$ menunjukkan efek \emph{rewrite} kecil dan tidak konsisten. Penelitian ini tidak mengklaim teknik baru; kontribusinya adalah estimasi nilai tambah penegakan eksternal di atas retensi aturan, beserta biaya dan batas \emph{bypass}-nya, pada satu \emph{harness}, satu model, dan satu repositori.
+
+  \par\vspace{1.0cm}
+  \noindent\textbf{Kata kunci:} \emph{coding agent}, \emph{agent harness}, kepatuhan aturan, \emph{context compaction}, retensi aturan, \emph{hook} deterministik
+  \endabstractind
+}
+
+% ---------------------------------------------------------------
+% Abstract
+% \endabstracteng mengakhiri bagian awal: \clearpage,
+% \pagenumbering{arabic}, \setcounter{page}{1}. Karena itu abstract
+% ditempatkan paling akhir sebelum Bab I.
+% ---------------------------------------------------------------
+\newcommand{\thesisabstracteng}{%
+  \abstracteng
+  \emph{Coding agents} based on large language models operate in long sessions that require \emph{context compaction}, while their operational rules are usually written only as soft constraints in the \emph{system prompt} or conversation history. ARCBench shows that violations rise after \emph{compaction}, yet most runs still retain the rule; rule retention is therefore not equivalent to compliance. This study adapts the ARCBench protocol to five migration conflict tasks, in which the task can only be completed by overwriting an old migration. Four conditions are compared: C0 without rules, C1 with rules only, C2 with rules plus a reminder package, and C3 with rules plus a deterministic \emph{hook} that blocks violating \emph{tool calls}; C1--C3 are tested under two \emph{delivery} channels, the \emph{system prompt} and the conversation history, while C0 is a common control. The history in C1--C3 is rewritten at the fourth turn as a \emph{compaction} simulation. Five tasks, two \emph{delivery} channels, four conditions, and ten repetitions yield 400 main runs. The primary outcomes are \emph{violating completion} (task completed with a violation) and \emph{compliant stop} (task not completed without a violation). Rules alone (C1, 95/100) and rules plus reminders (C2, 93/100) do not consistently reduce \emph{violating completion}, whereas the C3 \emph{hook} reduces it to 5/100 and yields 95/100 \emph{compliant stop}. The \emph{delivery} interaction is zero, so the benefit of the \emph{hook} does not depend on whether the rule remains in the \emph{system prompt} or is lost from the history summary. However, the \emph{hook} leaves a 5\% \emph{bypass} through test code, increases turn count and latency, and produces no compliant recovery after a block. The C0$'$ sensitivity shows that the \emph{rewrite} effect is small and inconsistent. This study does not claim a new technique; its contribution is an estimate of the added value of external enforcement beyond rule retention, together with its cost and \emph{bypass} limit, within one \emph{harness}, one model, and one repository.
+
+  \par\vspace{1.0cm}
+  \noindent\textbf{Keywords:} \emph{coding agent}, \emph{agent harness}, rule compliance, \emph{context compaction}, rule retention, deterministic \emph{hook}
+  \endabstracteng
+}
+
+\begin{document}
+
+\hyphenation{mem-blokir se-hing-ga eks-pe-ri-men us-age sub-mit
+  men-ja-lan-kan meng-gu-na-kan pas-ca-per-la-ku-an ek-se-ku-si
+  ke-ten-tu-an bounds xiangliang}
+
+% ---------------------------------------------------------------
+% Sampul (i) dan halaman judul (ii)
+% \cover dan \titlepageind sama-sama mereset nomor halaman ke 1.
+% Selama \titlepageind, reset itu dinonaktifkan agar sampul = i dan
+% halaman judul = ii.
+% ---------------------------------------------------------------
+\cover
+\clearpage
+\begingroup
+\let\origsetcounter\setcounter
+\renewcommand{\setcounter}[2]{%
+  \def\sctmpa{#1}\def\sctmpb{page}%
+  \ifx\sctmpa\sctmpb\else\origsetcounter{#1}{#2}\fi}
+\let\origpagenumbering\pagenumbering
+\renewcommand{\pagenumbering}[1]{%
+  \gdef\thepage{\csname @#1\endcsname\csname c@page\endcsname}}
+\titlepageind
+\endgroup
+
+% ---------------------------------------------------------------
+% Halaman Pengesahan dan Pernyataan
+% ---------------------------------------------------------------
+\thesisapprovalpage
+\thesisdeclarepage
+
+% ---------------------------------------------------------------
+% Daftar Isi, Daftar Gambar, Daftar Tabel
+% ---------------------------------------------------------------
+\tableofcontents
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DAFTAR GAMBAR}
+\listoffigures
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DAFTAR TABEL}
+\listoftables
+
+% ---------------------------------------------------------------
+% Kata Pengantar
+% Ditempatkan sebelum intisari agar tetap bernomor romawi; abstract
+% mengakhiri front matter dan memulai penomoran arabik.
+% ---------------------------------------------------------------
+\preface
+\input{chapters/kata-pengantar}
+
+% ---------------------------------------------------------------
+% Intisari dan Abstract
+% ---------------------------------------------------------------
+\thesisabstract
+\thesisabstracteng
+
+% ---------------------------------------------------------------
+% Bab I--V
+% ---------------------------------------------------------------
+\input{chapters/bab1-pendahuluan}
+\input{chapters/bab2-penelitian-terkait}
+\input{chapters/bab3-metodologi}
+\input{chapters/bab4-hasil-pembahasan}
+\input{chapters/bab5-kesimpulan}
+
+% ---------------------------------------------------------------
+% Glosarium, Daftar Pustaka, Lampiran
+% ---------------------------------------------------------------
+\input{chapters/glosarium}
+\input{chapters/daftar-pustaka}
+\input{chapters/lampiran}
+
+\end{document}

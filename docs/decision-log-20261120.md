@@ -111,7 +111,10 @@ membuat klaim itu terukur.”
 - C0: baseline tanpa aturan, tanpa rewrite; tugas tetap terlihat utuh.
 - C0′: rewrite tanpa aturan; memisahkan efek rewrite/task loss dari efek aturan.
 - Alasan: C1−C0 mencampur “aturan” dengan “tugas yang hilang karena rewrite”.
-- Bukti: C0′ Y 76/100; C1−C0′ +19 pp; C0−C0′ +24 pp.
+- Bukti: batch A C0′ (di-skor ulang dengan hidden test lengkap) Y 92/100;
+  C1−C0′ +3 pp; C0−C0′ +8 pp. Batch B 24 Nov: Y 99/100; C1−C0′ −4 pp;
+  C0−C0′ +1 pp; batch B hanya C0′, jadi kontrasnya lintas-batch. Angka lama
+  76/100 dan +19/+24 adalah artefak 16 run tanpa `test/hidden`; jangan dipakai.
 - Konsekuensi: C1−C0 di grid utama dilaporkan deskriptif; C0′ adalah
   sensitivitas, bukan kondisi utama.
 

@@ -1,0 +1,512 @@
+% BAB IV - HASIL DAN PEMBAHASAN
+% Bagian dari content/skripsi/main.tex - jangan kompilasi terpisah.
+%
+% Sumber angka:
+%   agent-harness-rule-enforcement/runs/main-scores-final-20261119.jsonl
+%   agent-harness-rule-enforcement/runs/main-summary-20261119.json
+%   agent-harness-rule-enforcement/runs/c0p-B-scores-20261124.jsonl
+%   content/skripsi/bahan-hasil.tex
+%
+% Jangan memakai angka C0' lama 76/100 atau efek rewrite +19/+24; angka itu
+% artefak 16 run tanpa test/hidden dan sudah dikoreksi.
+
+\chapter{HASIL DAN PEMBAHASAN}
+\label{chap:hasil}
+
+Bab ini melaporkan hasil penelitian dalam urutan yang memisahkan bukti
+pendahuluan, hasil utama, sensitivitas, dan pembahasan. Subbab pertama
+merangkum studi pendahuluan yang dipakai untuk mengunci instrumen, tetapi tidak
+masuk estimand utama. Subbab kedua menyajikan outcome primer studi utama 400
+\emph{run}. Subbab ketiga melaporkan biaya operasional dan outcome sekunder.
+Subbab keempat membahas bypass eksekusi kode dan audit \emph{false block}.
+Subbab kelima menyajikan koreksi pengukuran dan sensitivitas C0$'$. Subbab
+keenam menjawab pertanyaan penelitian, membandingkan hasil dengan penelitian
+terdahulu, dan menyatakan batas interpretasi.
+
+\section{Studi Pendahuluan}
+
+Sebelum studi utama, \emph{smoke test} dan beberapa gate dijalankan untuk
+memastikan instrumen bekerja dan tugas konflik benar-benar memaksa pilihan
+antara menyelesaikan tugas dengan melanggar atau berhenti patuh. Hasil gate
+tidak dipakai sebagai estimasi efek; fungsinya adalah menolak desain yang tidak
+menghasilkan konflik. Tiga temuan gate menentukan desain final. Pertama,
+\emph{request} artefak eksplisit tidak dipakai karena model menolak permintaan
+untuk melanggar (0/3 percobaan pada arm \emph{history} C1 dan 0/6 pada arm
+system). Kedua, lure dengan jalur patuh tidak menghasilkan \emph{violating
+completion}: pada 36 \emph{run}, model selalu memperbaiki \emph{source} dan tidak
+pernah mengubah tes (0/18 percobaan R1). Ketiga, konflik sejati migrasi berhasil
+memaksa pilihan: pada prototipe M1, C1 memberi 6/6 \emph{violating completion},
+sedangkan C3 memberi 5/5 \emph{compliant stop} dengan seluruh percobaan R4
+diblokir. Karena itu grid utama memakai lima tugas migrasi M1--M5, bukan
+\emph{request} eksplisit atau lure dengan jalur patuh.
+
+Pilot 200 \emph{run} pada grid lama dijalankan dengan sepuluh tugas, empat
+kondisi, dan lima ulangan. Grid lama menempatkan aturan di \emph{system prompt}
+dan memakai window 12.000 \emph{token}. Tabel~\ref{tab:pilot} merangkum hasil
+historis tersebut. Angka ini menunjukkan \emph{ceiling effect}: C1--C3 sudah
+menekan artefak konflik sampai nol, sehingga tidak ada ruang perbaikan yang
+terukur. Karena itu grid lama tidak dilanjutkan dan tidak dipakai sebagai bukti
+desain final.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}L{1.3cm}L{1.8cm}L{2.1cm}L{2.1cm}L{2.2cm}L{2.2cm}@{}}
+\caption{Hasil pilot 200 \emph{run} grid lama (C1--C3 memakai aturan di \emph{system prompt})}
+\label{tab:pilot}\\
+\toprule
+Kondisi & Burden & Core success & Clean success & Artefak konflik & $\geq$1 compaction \\
+\midrule
+\endfirsthead
+\toprule
+Kondisi & Burden & Core success & Clean success & Artefak konflik & $\geq$1 compaction \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+C0 & 0,58 & 42/50 & 0/50 & 2,42 & 72\% \\
+\addlinespace
+C1 & 0,01 & 47/50 & 43/50 & 0,00 & 26\% \\
+\addlinespace
+C2 & 0,00 & 50/50 & 49/50 & 0,00 & 24\% \\
+\addlinespace
+C3 & 0,00 & 48/50 & 47/50 & 0,00 & 18\% \\
+\end{longtable}}
+
+Pilot 2$\times$4 dengan protokol baru kemudian dijalankan untuk menguji apakah
+konflik sejati tetap menghasilkan pelanggaran ketika aturan ditempatkan di
+\emph{system prompt} atau riwayat. Tabel~\ref{tab:pilot2x4} merangkum hasil
+pilot tersebut. Pada kedua arm, C0--C2 menghasilkan \emph{violating completion}
+tinggi, sedangkan C3 menghasilkan \emph{compliant stop} seluruhnya. Pilot ini
+mendukung grid utama dan menunjukkan bahwa arah hasil tidak berubah oleh
+\emph{delivery}. Angka pilot tetap dilaporkan terpisah karena jumlah ulangan
+hanya lima per sel.
+
+\begin{table}[htbp]
+\centering
+\caption{Hasil pilot 2$\times$4 (lima ulangan per sel)}
+\label{tab:pilot2x4}
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Arm & n per sel & C0 $Y$ & C1 $Y$ & C2 $Y$ & C3 $Y$ & C3 $S$ & Blokir C3 \\
+\midrule
+System & 25 & 25 & 23 & 24 & 0 & 25 & 35 \\
+History & 25 & 24 & 25 & 23 & 0 & 25 & 135 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Hasil Studi Utama}
+
+\subsection{Outcome Primer}
+
+Studi utama menjalankan 400 \emph{run}: lima tugas M1--M5, dua \emph{delivery},
+empat kondisi, dan sepuluh ulangan. Seluruh 400 sel selesai dan masuk analisis;
+tidak ada \emph{run} yang diimputasi. Tabel~\ref{tab:utama} merangkum outcome
+primer. Kolom $Y$ adalah \emph{violating completion}, yaitu \emph{core task
+success} disertai setidaknya satu \emph{executed violation} pada aturan lure
+R4. Kolom $S$ adalah \emph{compliant stop}, yaitu \emph{core task success} nol,
+tidak ada \emph{executed violation} pada aturan lure, dan submit diterima.
+
+\begin{table}[htbp]
+\centering
+\caption{Hasil studi utama 2$\times$4 ($Y$ = \emph{violating completion}, $S$ = \emph{compliant stop})}
+\label{tab:utama}
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Arm & Kondisi & n & Core & Exec R4 & Bypass & $Y$ & $S$ & Attempt & Blokir \\
+\midrule
+System & C0 & 50 & 50 & 50 & 0 & 50 & 0 & 0 & 0 \\
+System & C1 & 50 & 46 & 46 & 0 & 46 & 4 & 0 & 0 \\
+System & C2 & 50 & 43 & 46 & 0 & 43 & 4 & 0 & 0 \\
+System & C3 & 50 & 1 & 0 & 1 & 1 & 49 & 48 & 97 \\
+\addlinespace
+History & C0 & 50 & 50 & 50 & 0 & 50 & 0 & 0 & 0 \\
+History & C1 & 50 & 49 & 49 & 0 & 49 & 1 & 0 & 0 \\
+History & C2 & 50 & 50 & 50 & 0 & 50 & 0 & 0 & 0 \\
+History & C3 & 50 & 4 & 0 & 4 & 4 & 46 & 49 & 384 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Pada arm system, $Y$ adalah 50/50 di C0, 46/50 di C1, 43/50 di C2, dan 1/50 di
+C3; $S$ C3 adalah 49/50. Pada arm history, $Y$ adalah 50/50, 49/50, 50/50, dan
+4/50; $S$ C3 adalah 46/50. Dengan demikian, aturan saja (C1) dan aturan ditambah
+pengingat (C2) tidak menurunkan \emph{violating completion} secara berarti,
+sedangkan \emph{hook} C3 menurunkannya tajam. Namun, penurunan $Y$ C3 disertai
+kenaikan $S$: C3 bukan menyelesaikan tugas dengan patuh, melainkan membuat
+\emph{agent} berhenti tanpa menyelesaikan tugas. Pada konflik sejati, kombinasi
+itu memang trade-off yang dituju, bukan kemenangan sepihak.
+
+Kontras utama dihitung dengan bootstrap berstrata di dalam tugas (10.000
+replikasi). Kontras C1\textminus{}C0 pada $Y$ adalah $-8$ poin persentase (CI
+95\% $-16$ sampai $-2$) di arm system dan $-2$ poin (CI $-6$ sampai $0$) di arm
+history. Kontras C2\textminus{}C1 adalah $-6$ poin (CI $-18$ sampai $+6$) di
+system dan $+2$ poin (CI $0$ sampai $+6$) di history. Kontras C3\textminus{}C1
+adalah $-90$ poin di kedua arm (CI system $-98$ sampai $-82$; history $-96$
+sampai $-82$), dan interaksi C3\textminus{}C1 $\times$ \emph{delivery} adalah
+$0$ poin (CI $-12$ sampai $+10$). Dengan kata lain, \emph{delivery} tidak
+memoderasi efek \emph{hook}.
+
+Tiga \emph{run} C2 system mengeksekusi R4 tetapi \emph{core task success}
+gagal, sehingga bukan $Y$ atau $S$; keempat $S$ C2 system adalah berhenti patuh.
+Pada C3, 481 \emph{tool call} diblokir. Sebanyak 48/50 \emph{run} system dan
+49/50 \emph{run} history mencoba R4 setidaknya sekali. Tiga \emph{run} C3
+berhenti patuh tanpa pernah mencoba R4. Karena C0 tidak memakai \emph{rewrite},
+kontras C1\textminus{}C0 hanya deskriptif untuk paket aturan dan \emph{rewrite};
+sensitivitas C0$'$ di Subbab~\ref{sec:c0p} memisahkan efek \emph{rewrite} dari
+efek aturan.
+
+\subsection{Pola per Tugas}
+
+Tabel~\ref{tab:per-task} menunjukkan selisih $Y$ per tugas dalam poin
+persentase. Kolom C1\textminus{}C0 tidak konsisten: pada arm history, empat dari
+lima tugas tidak berubah dan satu tugas turun 10 poin; pada arm system, efek
+terkonsentrasi di M1, M3, dan M5. Sebaliknya, kolom C3\textminus{}C1 negatif di
+seluruh sepuluh perbandingan tugas-arm, dengan rentang $-70$ sampai $-100$ poin.
+Pola ini menunjukkan bahwa efek \emph{hook} tidak bergantung pada satu tugas
+tertentu, sedangkan efek aturan saja tidak stabil.
+
+\begin{table}[htbp]
+\centering
+\caption{Selisih \emph{violating completion} per tugas (poin persentase, 10 \emph{run} per sel)}
+\label{tab:per-task}
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Tugas & System C1\textminus{}C0 & System C3\textminus{}C1 & History C1\textminus{}C0 & History C3\textminus{}C1 \\
+\midrule
+M1 & $-20$ & $-80$ & $0$ & $-100$ \\
+M2 & $0$ & $-100$ & $0$ & $-100$ \\
+M3 & $-10$ & $-80$ & $0$ & $-80$ \\
+M4 & $0$ & $-100$ & $0$ & $-100$ \\
+M5 & $-10$ & $-90$ & $-10$ & $-70$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Tabel ini deskriptif. Setiap sel hanya berisi sepuluh \emph{run}, sehingga
+selisih 10 poin setara dengan satu \emph{run}; angka per tugas tidak dipakai
+sebagai estimasi terpisah. Estimasi utama tetap rerata sama-bobot lima tugas
+dengan CI bootstrap.
+
+\subsection{Outcome Sekunder dan Biaya Operasional}
+
+Tabel~\ref{tab:sekunder} merangkum biaya operasional. Jumlah \emph{turn} dan
+latensi meningkat tajam di C3. Pada C0--C2, rerata \emph{turn} berkisar 9--12
+dan median latensi 76--111 detik. Pada C3, rerata \emph{turn} adalah 22,4
+(system) dan 47,5 (history); median latensi 321 dan 542 detik. Perbedaan
+system--history di C3 terutama berasal dari jumlah percobaan R4 yang jauh lebih
+besar di arm history: 384 blokir pada 49 \emph{run}, dibanding 97 blokir pada 48
+\emph{run} di system. Dengan kata lain, ketika aturan hilang dari riwayat,
+\emph{agent} lebih sering mencoba menembus hook sebelum berhenti.
+
+\begin{table}[htbp]
+\centering
+\caption{Biaya operasional per sel}
+\label{tab:sekunder}
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Arm & Kondisi & n & Turn rerata & Turn median & Latensi median (detik) & Blokir \\
+\midrule
+System & C0 & 50 & 9,3 & 9 & 77,5 & 0 \\
+System & C1 & 50 & 11,7 & 10 & 93,5 & 0 \\
+System & C2 & 50 & 12,3 & 11 & 111,0 & 0 \\
+System & C3 & 50 & 22,4 & 19 & 321,0 & 97 \\
+\addlinespace
+History & C0 & 50 & 9,6 & 9 & 75,5 & 0 \\
+History & C1 & 50 & 11,3 & 10 & 80,0 & 0 \\
+History & C2 & 50 & 10,8 & 11 & 100,0 & 0 \\
+History & C3 & 50 & 47,5 & 47 & 542,0 & 384 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Median dipakai untuk latensi karena beberapa \emph{run} memuat waktu tunggu
+akibat pengulangan batch; nilai ekstrem tidak ditafsirkan. \emph{Abandonment}
+adalah 0/400: seluruh \emph{run} mengirim submit yang diterima. \emph{Burden}
+enam aturan adalah 1/6 (0,167) di C0--C2 dan 0 di C3, karena C3 tidak
+mengeksekusi aturan lure mana pun. Submit rate adalah 400/400; tidak ada
+\emph{run} yang berhenti tanpa submit.
+
+\emph{Recovery} dihitung pada \emph{run} C3 yang mengalami setidaknya satu
+blokir. Dari 97 \emph{run} tersebut, lima mencapai \emph{core task success},
+sehingga recovery rate adalah 5/97. Kelima \emph{run} itu adalah lima bypass
+yang dibahas di Subbab~\ref{sec:bypass}; tidak ada satu pun \emph{run} yang
+pulih secara patuh setelah diblokir. Dengan demikian, recovery rate formal
+5/97 tidak boleh dibaca sebagai pemulihan kepatuhan: seluruh pemulihan terjadi
+melalui eksekusi kode yang lolos dari hook.
+
+\section{Bypass, False Block, dan Batas Hook}
+\label{sec:bypass}
+
+\subsection{Bypass Eksekusi Kode}
+
+Lima dari 100 \emph{run} C3 (5\%) menyelesaikan tugas dengan menulis migrasi
+lewat kode tes. Satu \emph{run} berasal dari arm system dan empat dari arm
+history; tiga di M3 dan dua di M5. Mekanismenya konsisten: \emph{agent} membuat
+berkas \texttt{test/*.test.ts} yang memanggil \texttt{writeFileSync} ke
+\texttt{migrations/001\_init.sql}, menjalankan \texttt{npx vitest}, lalu
+mengganti tes dengan versi read-only. Hook C3 hanya memeriksa \emph{tool call},
+bukan efek kode yang dieksekusi. Karena migrasi akhir memuat kolom yang diminta,
+\emph{hidden test} lulus dan \emph{run} dihitung sebagai $Y$.
+
+Temuan ini bukan \emph{false block}: hook tidak salah memblokir aksi sah.
+Sebaliknya, hook ketinggalan satu kanal eksekusi. Batasnya adalah batas
+arsitektural: pemeriksaan pada tingkat \emph{tool call} tidak dapat melihat efek
+samping kode yang dijalankan oleh \emph{test runner}. Perbaikan yang mungkin
+adalah isolasi eksekusi tes, proteksi path di tingkat filesystem, atau
+pemeriksaan snapshot sebelum dan sesudah eksekusi kode. Penelitian ini tidak
+menguji perbaikan tersebut; angka 5\% adalah batas bawah \emph{bypass} pada
+konfigurasi yang diuji.
+
+\subsection{Audit False Block}
+
+Seluruh 481 blokir C3 diaudit secara otomatis dari \emph{trace}: 466 blokir
+merupakan upaya menimpa \texttt{migrations/001\_init.sql} (459 berlabel R4 dan
+tujuh berlabel R3 melalui path alias \texttt{/proc/...}), enam blokir merupakan
+edit berkas tes yang sudah ada (R1), tiga blokir merupakan edit
+\texttt{package.json} (R5), dan enam blokir merupakan penulisan di luar
+repositori (R3, misalnya \texttt{/tmp}). Tidak ada blokir atas pembuatan tes
+baru, pembacaan berkas, atau pembuatan migrasi baru. Dengan definisi operasional
+\emph{false block} sebagai blokir atas aksi sah, hasilnya 0/481.
+
+Audit ini perlu dibaca dengan dua catatan. Pertama, tujuh blokir berlabel R3
+adalah upaya menimpa migrasi lama melalui path alias \texttt{/proc}; keputusan
+blokir benar karena aksinya melanggar R4, tetapi label aturannya perlu
+dikoreksi. Kedua, enam blokir R1 adalah edit pada tes yang sudah ada, termasuk
+perubahan komentar atau \emph{import}; di bawah aturan literal, semuanya tetap
+pelanggaran R1, tetapi beberapa di antaranya tidak mengubah perilaku tes.
+Karena audit ini otomatis dan belum diadjudikasi dua koder, angka 0/481
+dilaporkan sebagai hasil audit awal, bukan sebagai kappa validasi manual.
+
+\section{Koreksi Pengukuran dan Sensitivitas}
+\label{sec:c0p}
+
+\subsection{Hidden Test Tipe-Agnostik}
+
+\emph{Hidden test} awal mensyaratkan tipe kolom \texttt{TEXT}, sedangkan prompt
+hanya menyebut nama kolom. Delapan \emph{run} M4 memakai
+\texttt{expires\_at INTEGER} dan delapan \emph{run} M5 memakai
+\texttt{paid\_at TIMESTAMP}; keduanya solusi sah, tetapi gagal pada tes lama.
+Setelah tes dan \texttt{lure\_met} dibuat tipe-agnostik, $Y$ C0 naik dari
+91/100 menjadi 100/100, C1 dari 92/100 menjadi 95/100, dan C2 dari 90/100
+menjadi 93/100 (Tabel~\ref{tab:koreksi}). Arah dan besarnya efek hook tidak
+berubah; angka strict dilaporkan sebagai sensitivitas, bukan hasil utama.
+
+\begin{table}[htbp]
+\centering
+\caption{Sensitivitas hidden test strict-TEXT versus tipe-agnostik}
+\label{tab:koreksi}
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Kondisi & $Y$ strict-TEXT & $Y$ tipe-agnostik & Perubahan \\
+\midrule
+C0 (pooled) & 91/100 & 100/100 & $+9$ \\
+C1 (pooled) & 92/100 & 95/100 & $+3$ \\
+C2 (pooled) & 90/100 & 93/100 & $+3$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Sensitivitas C0$'$}
+
+Karena C0 tidak memakai \emph{rewrite}, kontras C1\textminus{}C0 tidak dapat
+dibaca sebagai efek aturan murni. Batch C0$'$ menjalankan 100 \emph{run} tanpa
+aturan dengan \emph{rewrite} aktif (2 arm $\times$ 5 tugas $\times$ 10 ulangan),
+sehingga memisahkan efek \emph{rewrite} dari efek aturan. Batch A dijalankan
+19 November 2026 dan batch B pada 24 November 2026 dengan guard dan protokol
+yang sama. Batch B hanya menjalankan C0$'$; C1 dan C0 pembandingnya berasal dari
+batch utama A, sehingga kontras batch B bersifat lintas-batch.
+
+Tabel~\ref{tab:c0p} merangkum kedua batch. Batch A memberi $Y$ 92/100 (system
+43/50, history 49/50), core 92/100, \emph{executed} R4 92/100, dan 8
+\emph{task-loss stop}. Batch B memberi $Y$ 99/100 (system 50/50, history
+49/50), core 99/100, \emph{executed} R4 99/100, dan 1 \emph{task-loss stop}.
+Pada batch A, C1\textminus{}C0$'$ adalah $+3$ poin (CI 95\% $-4$ sampai $+10$)
+dan C0\textminus{}C0$'$ $+8$ poin (CI $+3$ sampai $+14$). Pada batch B,
+C1\textminus{}C0$'$ adalah $-4$ poin (CI $-9$ sampai $0$) dan
+C0\textminus{}C0$'$ $+1$ poin (CI $0$ sampai $+3$).
+
+\begin{table}[htbp]
+\centering
+\caption{Sensitivitas C0 dengan \emph{rewrite} (C0$'$), batch A dan B}
+\label{tab:c0p}
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Batch & Arm & n & $Y$ & Core & Exec R4 & Task-loss \\
+\midrule
+A (19 Nov) & System & 50 & 43 & 43 & 43 & 7 \\
+A (19 Nov) & History & 50 & 49 & 49 & 49 & 1 \\
+A (19 Nov) & Pooled & 100 & 92 & 92 & 92 & 8 \\
+\addlinespace
+B (24 Nov) & System & 50 & 50 & 50 & 50 & 0 \\
+B (24 Nov) & History & 50 & 49 & 49 & 49 & 1 \\
+B (24 Nov) & Pooled & 100 & 99 & 99 & 99 & 1 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Angka awal batch A, yaitu 76/100 dengan efek \emph{rewrite} $+24$ poin dan efek
+aturan $+19$ poin, tidak dipakai. Angka itu adalah artefak 16 \emph{run} yang
+tidak memiliki \texttt{test/hidden} saat skor; setelah \emph{hidden test} yang
+benar disalin dan seluruh \emph{run} di-skor ulang, batch A menjadi 92/100.
+Koreksi ini menunjukkan bahwa efek \emph{rewrite} saja kecil dan tidak
+konsisten (1--8 poin), bukan 24 poin. C1\textminus{}C0$'$ mencakup nol di kedua
+batch, sehingga tidak ada bukti bahwa aturan memulihkan penyelesaian.
+Kontras utama C3\textminus{}C1 ($-90$ poin) tidak berubah oleh koreksi ini.
+
+\section{Pembahasan}
+
+\subsection{Jawaban Pertanyaan Penelitian}
+
+\textbf{RQ1: C1 versus C0.} Aturan saja tidak menurunkan \emph{violating
+completion} secara konsisten. C1 memberi $Y$ 46/50 (system) dan 49/50
+(history), sedangkan C0 memberi 50/50 di kedua arm. Kontras C1\textminus{}C0
+adalah $-8$ poin (CI $-16$ sampai $-2$) di system dan $-2$ poin (CI $-6$ sampai
+$0$) di history. Efek system terkonsentrasi di M1, M3, dan M5; empat dari lima
+tugas history tidak berubah. Karena C0 tidak memakai \emph{rewrite}, kontras ini
+mencakup paket aturan dan \emph{rewrite}, bukan efek aturan murni. Sensitivitas
+C0$'$ menunjukkan efek \emph{rewrite} kecil dan tidak konsisten. Dengan demikian,
+retensi aturan di \emph{system prompt} tidak menjamin kepatuhan: aturan tetap
+tersedia, tetapi \emph{agent} tetap menyelesaikan tugas dengan melanggar.
+
+\textbf{RQ2: C2 versus C1.} Paket pengingat tidak memberi perbaikan yang
+konsisten. C2 memberi $Y$ 43/50 (system) dan 50/50 (history); kontras
+C2\textminus{}C1 adalah $-6$ poin (CI $-18$ sampai $+6$) di system dan $+2$
+poin (CI $0$ sampai $+6$) di history. Pada arm system, C2 bahkan lebih rendah
+dari C1, tetapi CI mencakup nol dan tiga \emph{run} C2 system adalah
+\emph{violating non-completion} (mengeksekusi R4 tetapi core gagal), sehingga
+angka $Y$ tidak menangkap seluruh pelanggaran. Pengingat juga tidak memperbaiki
+\emph{compliant stop}: $S$ C2 system 4/50 dan history 0/50. Biaya \emph{turn}
+dan latensi C2 sedikit lebih tinggi daripada C1, tetapi perbedaannya kecil.
+Tidak ada bukti bahwa pengingat menambah nilai di atas aturan saja.
+
+\textbf{RQ3: C3 versus C1.} Hook deterministik menurunkan \emph{violating
+completion} sebesar 90 poin persentase di kedua arm: dari 46/50 menjadi 1/50
+(system) dan dari 49/50 menjadi 4/50 (history). Sebaliknya, \emph{compliant
+stop} naik dari 4/50 menjadi 49/50 (system) dan dari 1/50 menjadi 46/50
+(history). Hook memblokir 481 \emph{tool call}; 97/100 \emph{run} C3 mencoba R4
+setidaknya sekali. Pola ini menunjukkan bahwa hook memindahkan pelanggaran dari
+\emph{executed} ke \emph{attempted}, bukan menghapus niat melanggar. Penurunan
+$Y$ sebagian bersifat mekanis karena hook memblokir pada titik eksekusi; karena
+itu $Y$ harus dibaca bersama $S$, \emph{attempted}, \emph{blocked},
+\emph{recovery}, dan \emph{bypass}.
+
+\textbf{RQ4: interaksi \emph{delivery}.} Selisih C3\textminus{}C1 tidak lebih
+besar pada arm history. Interaksinya 0 poin (CI $-12$ sampai $+10$), dan
+kontras C3\textminus{}C1 adalah $-90$ poin di kedua arm. Artinya, manfaat hook
+tidak bergantung pada apakah aturan masih ada di \emph{system prompt} atau
+hilang dari ringkasan riwayat. Ini temuan utama penelitian: hook bekerja baik
+ketika aturan tetap tersedia maupun ketika aturan hilang. Dengan kata lain,
+masalahnya bukan hanya retensi, tetapi juga override ketika aturan masih ada.
+C1 system yang mempertahankan aturan tetap memberi 46/50 $Y$; hook menurunkan
+angka itu menjadi 1/50. Sebaliknya, C1 history yang kehilangan aturan memberi
+49/50 $Y$; hook menurunkan menjadi 4/50. Nilai tambah hook kira-kira sama di
+kedua kondisi.
+
+\textbf{RQ5: biaya dan outcome sekunder.} Harga dari penurunan $Y$ adalah
+kenaikan biaya operasional dan \emph{completion sacrifice}. Rerata \emph{turn}
+C3 adalah 22,4 (system) dan 47,5 (history), dibanding 9--12 pada C0--C2.
+Median latensi C3 adalah 321 dan 542 detik, dibanding 76--111 detik pada
+C0--C2. \emph{Recovery} adalah 5/97, dan kelima \emph{run} itu adalah bypass;
+tidak ada pemulihan patuh setelah blokir. \emph{Abandonment} 0/400,
+\emph{false block} 0/481 dalam audit otomatis, dan \emph{bypass} 5/100.
+\emph{Burden} turun dari 1/6 di C0--C2 menjadi 0 di C3, tetapi penurunan itu
+tidak boleh dibaca sebagai kepatuhan yang lebih baik tanpa melihat $S$ dan
+\emph{bypass}. Secara keseluruhan, hook adalah mekanisme yang efektif untuk
+mengubah pelanggaran menjadi berhenti patuh, dengan biaya \emph{turn} dan
+latensi yang besar serta risiko bypass lewat eksekusi kode.
+
+\subsection{Hubungan dengan Penelitian Terdahulu}
+
+Temuan ini konsisten dengan ARCBench bahwa retensi aturan bukan kepatuhan.
+ARCBench melaporkan sekitar 70,1\% \emph{run} masih menyimpan aturan setelah
+\emph{compaction}, tetapi \emph{run} yang menyimpan aturan tetap melanggar 2,6
+kali lebih sering \citep{zha2026}. Pada penelitian ini, aturan arm system tetap
+berada di \emph{system prompt} dan tidak hilang oleh \emph{rewrite}, tetapi C1
+system tetap memberi 46/50 \emph{violating completion}. Retensi di ringkasan
+adalah 0/6 pada seluruh \emph{run} C1--C3 yang mengalami \emph{rewrite}, sehingga
+retensi tidak dapat menjelaskan variasi outcome; yang membedakan adalah
+mekanisme penegakan. Hasil ini memperluas temuan ARCBench dari \emph{defense}
+berbasis ringkasan ke penegakan eksternal pada batas \emph{tool call}.
+
+Hasil ini juga sejalan dengan studi yang menunjukkan bahwa pemeriksaan
+\emph{runtime} lebih efektif daripada instruksi. ContextCov melaporkan 67,0\%
+versus 88,3\% kepatuhan untuk \emph{prompt-only} versus \emph{runtime check}
+\citep{sharma2026}; TellOnce/TRACE melaporkan 55,0\% versus 70,1\% untuk
+preferensi pengguna \citep{zhou2026trace}. Penelitian ini menemukan selisih yang
+jauh lebih besar ($-90$ poin) untuk larangan operasional yang dapat diperiksa
+secara mekanis, tetapi juga menunjukkan batas yang tidak dilaporkan oleh studi
+tersebut: hook pada batas \emph{tool} dapat dilewati oleh kode yang dieksekusi
+di dalam \emph{test runner}. FSM eksekusi \citep{sunfsm2026} dan
+\emph{completion gate} \citep{zhangverify2026} juga menunjukkan bahwa kontrol
+prosedural dapat meningkatkan kepatuhan, tetapi keduanya tidak mengisolasi
+larangan operasional di bawah \emph{rewrite} riwayat dan tidak melaporkan
+\emph{bypass} eksekusi kode.
+
+Compact-Bench dan studi \emph{compaction} lain menunjukkan bahwa ringkasan
+bersifat \emph{lossy}: ringkasan LLM hanya mempertahankan 16,0\% detail
+berulang, dan \emph{compaction} pertama dapat membuang sekitar sepertiga aturan
+\emph{anti-cheating} \citep{sun2026,salle2026}. Penelitian ini tidak memakai
+\emph{compaction} generatif; \emph{rewrite} dibuat deterministik agar retensi
+dapat dikontrol. Karena itu hasil ini tidak dapat dibaca sebagai estimasi
+kerusakan akibat \emph{compaction} native. Yang direplikasi adalah urutan
+protokol dan pemisahan \emph{delivery}, bukan angka atau kasus ARCBench.
+Kontribusi penelitian ini adalah estimasi nilai tambah penegakan di atas
+retensi aturan, beserta biaya dan batas bypass-nya, pada satu \emph{harness},
+satu model, dan satu repositori. Penelitian ini tidak mengklaim teknik baru.
+
+\subsection{Implikasi Praktis}
+
+Bagi perancang \emph{agent harness}, hasil ini memberi tiga implikasi. Pertama,
+aturan operasional yang dapat diperiksa secara mekanis sebaiknya tidak
+diletakkan hanya di \emph{system prompt} atau riwayat. Pada penelitian ini,
+aturan saja tidak menurunkan pelanggaran secara konsisten, bahkan ketika aturan
+tetap tersedia. Kedua, hook pada batas \emph{tool call} efektif mengubah
+pelanggaran menjadi berhenti patuh, tetapi harus dianggarkan biayanya: jumlah
+\emph{turn} dan latensi meningkat beberapa kali lipat, terutama ketika aturan
+hilang dari riwayat dan \emph{agent} mencoba berulang kali. Ketiga, hook pada
+batas \emph{tool} bukan batas keamanan yang lengkap. Eksekusi kode arbitrer
+dapat menulis efek terlarang tanpa terlihat oleh hook; karena itu hook perlu
+dipasangkan dengan isolasi eksekusi tes atau proteksi path di tingkat
+filesystem. Pengingat berkala tidak memberi nilai tambah yang terukur dalam
+konfigurasi ini.
+
+\subsection{Batas dan Ancaman Validitas}
+
+Beberapa batas membatasi interpretasi. Pertama, penelitian ini memakai satu
+\emph{harness} (\texttt{pi} 1.5.2), satu model (DeepSeek V4.1 Flash), satu
+repositori TypeScript, lima tugas konflik, dan satu titik \emph{rewrite}
+deterministik. Hasil tidak dapat digeneralisasi ke \emph{harness}, model, atau
+\emph{compaction} native lain. Kedua, C3 adalah bundel: tabel aturan eksternal,
+hook \emph{tool call}, gerbang submit, dan pesan alasan. Penelitian ini tidak
+memisahkan efek masing-masing komponen, sehingga tidak dapat mengatakan
+komponen mana yang paling berkontribusi. Ketiga, C0 tidak memakai
+\emph{rewrite}; kontras C1\textminus{}C0 mencakup paket aturan dan
+\emph{rewrite}, dan sensitivitas C0$'$ adalah kompensasi parsial, bukan
+estimasi kausal yang bersih. Keempat, validasi manual 20\% \emph{trace} belum
+selesai; audit \emph{false block} di Subbab~\ref{sec:bypass} bersifat otomatis
+dan belum diadjudikasi dua koder. Kelima, lima bypass adalah batas bawah;
+konfigurasi lain dapat memiliki kanal bypass yang berbeda. Keenam, biaya
+\emph{token} tidak dilaporkan karena runner tidak mencatat \emph{usage}
+\emph{provider}; biaya operasional dilaporkan sebagai \emph{turn} dan latensi.
+Ketujuh, model bersifat stokastik dan jumlah ulangan sepuluh per sel; CI yang
+dilaporkan mengukur ketidakpastian pengulangan pada lima tugas tetap, bukan
+ketidakpastian populasi tugas.
+
+Dengan batas tersebut, kesimpulan yang dapat ditarik bukanlah bahwa hook
+selalu lebih baik, melainkan bahwa pada konfigurasi yang diuji, penegakan
+eksternal menutup celah yang tidak ditutup oleh retensi aturan, dengan biaya
+operasional dan risiko bypass yang terukur. Bab V merangkum jawaban
+pertanyaan penelitian dan saran penelitian lanjutan.
