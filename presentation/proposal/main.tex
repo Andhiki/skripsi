@@ -1,0 +1,133 @@
+% !TEX program = xelatex
+% Deck Seminar Proposal, tema Beamer UGM dari github.com/vityasyyy/skripsi.
+% Konten mengikuti naskah content/skripsi (Bab I--V); angka tidak diubah.
+\documentclass[11pt,aspectratio=169,table]{beamer}
+
+\usepackage{fix-cm}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,calc,arrows.meta}
+\usepackage{listings}
+
+\usetheme{ugm1}
+
+\hypersetup{
+    pdftitle={Penegakan Eksternal di Atas Retensi Aturan: Hook Deterministik pada Coding Agent dalam Sesi dengan Context Compaction},
+    pdfauthor={Andreandhiki Riyanta Putra},
+    pdfsubject={Seminar Proposal},
+}
+\pdfstringdefDisableCommands{\def\translate#1{#1}}
+
+% ---------------------------------------------------------------
+% Palet dan tipografi
+% ---------------------------------------------------------------
+\definecolor{muted}{HTML}{5A6B7B}
+\definecolor{hookred}{HTML}{B03A2E}
+\definecolor{okgreen}{HTML}{2E7D32}
+\definecolor{softblue}{HTML}{E8EFF6}
+
+% Judul tema 16 pt terlalu besar untuk judul skripsi yang panjang.
+\setbeamerfont{title}{size=\fontsize{12.6pt}{14.4}\selectfont,family=\gamasans,series=\bfseries}
+\setbeamerfont{subtitle}{size=\fontsize{12pt}{14}\selectfont,family=\gamasans}
+\setbeamerfont{frametitle}{size=\fontsize{19pt}{22pt}\selectfont,family=\gamasans,series=\bfseries}
+\setbeamerfont{normal text}{size=\fontsize{14.6pt}{18pt}\selectfont,family=\gamasans}
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{14.6pt}{18pt}\selectfont,family=\gamasans}
+\setbeamerfont{itemize/enumerate subbody}{size=\fontsize{12.4pt}{15.5pt}\selectfont,family=\gamasans}
+
+% ---------------------------------------------------------------
+% Identitas
+% ---------------------------------------------------------------
+\title{\texorpdfstring{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 Penegakan Eksternal di Atas Retensi Aturan: Hook Deterministik pada Coding Agent dalam Sesi dengan Context Compaction}{Penegakan Eksternal di Atas Retensi Aturan: Hook Deterministik pada Coding Agent dalam Sesi dengan Context Compaction}}
+\subtitle{Seminar Proposal}
+\author{Andreandhiki Riyanta Putra\texorpdfstring{\quad}{, }NIM 23/517511/PA/22191\texorpdfstring{\\}{, }%
+Pembimbing: Dr.techn. Guntur Budi Herwanto, S.Kom., M.Cs.\texorpdfstring{\\}{, }%
+Program Studi Ilmu Komputer, FMIPA UGM}
+\date{2026}
+
+\newcommand{\lead}[1]{%
+    \vspace{0.04cm}%
+    \begingroup\raggedright\fontsize{12.2}{14.8}\selectfont\color{muted}#1\par\endgroup
+    \vspace{0.18cm}%
+}
+\renewcommand{\note}[1]{%
+    \par\vfill
+    \begingroup\raggedright\fontsize{9.4}{11.6}\selectfont\color{muted}#1\par\endgroup
+    \vspace{0.08cm}%
+}
+
+\newcommand{\statcard}[3]{%
+    \begin{minipage}[t]{0.31\textwidth}\centering
+        {\color{ugmblue}\bfseries\fontsize{31}{34}\selectfont #1\par}
+        \vspace{0.06cm}
+        {\fontsize{10.6}{13}\selectfont #2\par}
+        \vspace{0.04cm}
+        {\fontsize{9.0}{11.2}\selectfont\color{muted} #3\par}
+    \end{minipage}%
+}
+
+\newcommand{\bigquote}[1]{%
+    \begingroup\raggedright\fontsize{17}{22}\selectfont\color{ugmblue}\bfseries #1\par\endgroup
+}
+
+\newcommand{\metriccard}[2]{%
+    \begin{minipage}[t]{0.475\textwidth}
+    \begin{tikzpicture}[baseline=(current bounding box.north)]
+        \node[flowbox, text width=6.2cm, minimum height=1.55cm, align=left, inner sep=4pt] {\hyphenpenalty=10000\exhyphenpenalty=10000 \textbf{\color{ugmblue}#1}\\[2pt]{\fontsize{9.6}{12.2}\selectfont #2}};
+    \end{tikzpicture}
+    \end{minipage}}
+
+
+% ---------------------------------------------------------------
+% Halaman judul: susunan tema dipertahankan, ukuran teks disesuaikan.
+% ---------------------------------------------------------------
+\setbeamertemplate{title page}{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw [fill=ugmbackgroundblue,draw=none] (current page.south west) rectangle (\paperwidth,\paperheight);
+        \draw [white,thick] (current page.south west) +(5.25, 7.75) -- +(15.25,7.75);
+        \draw [white,very thick] (current page.south west) +(0.75, 3.75) -- +(1.75,3.75);
+        \draw (current page.south west) +(0.6, 8.5) node[anchor=north west] {
+            \includegraphics[width=4cm]{themes/ugm1/images/ugm-horizontal-white.png}};
+        \draw (current page.south west) +(\paperwidth+0.2cm, -0.1) node[anchor=south east] {
+            \includegraphics[width=11.5cm]{themes/ugm1/images/title-image.png}};
+        \draw [fill=ugmyellow,draw=none] (current page.south west) +(0,0) rectangle +(\paperwidth+0.3,0.25);
+        \draw (current page.south west) +(0.6, 0.9) node[anchor=north west]
+            {\usebeamerfont{title page ugmurl}\usebeamercolor[fg]{title page ugmurl}ugm.ac.id};
+        \draw (current page.south west) +(8.85, 0.9) node[anchor=north west]
+            {\usebeamerfont{title page ugmtagline}\usebeamercolor[fg]{title page ugmtagline}LOCALLY ROOTED, GLOBALLY RESPECTED};
+        \draw (current page.south west) +(0.6, 6.25) node[anchor=north west] {\usebeamerfont{title}\usebeamercolor[fg]{title}
+        \begin{minipage}[c]{12.2cm}
+        \inserttitle
+        \end{minipage}};
+        \draw (current page.south west) +(0.6, 3.76) node[anchor=north west] {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}
+        \begin{minipage}[c]{7.4cm}
+        \insertsubtitle
+        \end{minipage}};
+        \draw (current page.south west) +(0.6, 2.86) node[anchor=north west] {\fontsize{8.4pt}{10.4pt}\selectfont\gamasans\color{white}
+        \begin{minipage}[c]{12.2cm}
+        \insertauthor
+        \end{minipage}};
+    \end{tikzpicture}
+}
+
+\setbeamertemplate{frametitle}{%
+    \vspace*{0.22cm}\hspace*{-0.30cm}%
+    \begin{beamercolorbox}[wd=0.88\textwidth, dp=0.06cm]{frametitle}
+        \usebeamerfont{frametitle}\insertframetitle\strut
+    \end{beamercolorbox}%
+    \vspace*{0.04cm}%
+}
+
+\tikzset{
+    flowbox/.style={draw=ugmblue!40, fill=softblue, rounded corners=2pt, align=center, inner sep=4pt},
+    flowarrow/.style={-{Latex[length=2.2mm]}, thick, draw=ugmblue!75},
+    hookbox/.style={draw=hookred!60, fill=hookred!8, rounded corners=2pt, align=center, inner sep=4pt},
+}
+
+\begin{document}
+
+\input{contents/slides}
+
+\end{document}

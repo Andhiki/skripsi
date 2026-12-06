@@ -72,6 +72,8 @@ Tidak ada CI otomatis. Semua build dilakukan lokal:
 make rebuild      # PDF proposal
 make progress     # PDF laporan progres
 make skripsi      # PDF skripsi (content/skripsi/main.tex)
+make presentation # deck Seminar Hasil (presentation/skripsi)
+make presentation-proposal # deck Seminar Proposal (presentation/proposal)
 make markdown     # Markdown proposal + progress + skripsi (butuh pandoc)
 make publish-pdf  # salin PDF ke docs/pdf untuk review di GitHub
 make install-hooks# pre-push build check (opsional)

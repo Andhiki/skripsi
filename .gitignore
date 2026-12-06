@@ -21,6 +21,8 @@
 content/**/main.pdf
 content/**/build/
 content/**/render/
+presentation/**/main.pdf
+presentation/**/build/
 
 # Local backups and temporary QA outputs.
 archive/local-backups/

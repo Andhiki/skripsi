@@ -9,6 +9,41 @@ pada 2026-11-10.
 
 ## Unreleased
 
+### 2026-12-04
+
+#### Added
+
+- `presentation/skripsi/`: deck Seminar Hasil berbasis Beamer (27 slide: 20
+  slide utama, satu slide penutup, dan enam slide backup) dengan tema UGM
+  dari `github.com/vityasyyy/skripsi`. Tema dan font disalin ke
+  `presentation/skripsi/themes/` dan `presentation/skripsi/fonts/` agar build
+  mandiri. Isi mengikuti `content/skripsi` (Bab I--V): masalah retensi versus
+  penegakan, RQ1--RQ5, desain 400 run, hasil utama, biaya, batas bypass, dan
+  kesimpulan. Tidak ada angka atau klaim penelitian yang diubah.
+- `presentation/proposal/`: deck Seminar Proposal berbasis Beamer (22 slide:
+  17 slide utama, satu slide penutup, dan empat slide backup) dengan tema dan
+  font yang sama. Isi mengikuti `content/proposal` (Bab I--IV): latar
+  belakang, celah penelitian, RQ1--RQ5, kontribusi, desain 400 run, kondisi
+  C0--C3, konflik M1--M5, instrumen, metrik, analisis, status pekerjaan
+  pendahuluan, jadwal, dan ancaman validitas. Tidak ada hasil studi utama
+  yang diklaim; pilot hanya dilaporkan sebagai kelayakan protokol.
+
+#### Changed
+
+- `Makefile`: target `make presentation` dan `make presentation-proposal`
+  untuk membangun kedua deck dan memanggil pembersihan build presentasi dari
+  `make clean`.
+- `presentation/skripsi/Makefile`, `presentation/proposal/Makefile`, dan
+  `latexmkrc`: build XeLaTeX dengan keluaran di `build/` masing-masing deck.
+- `.gitignore`: mengabaikan `presentation/**/main.pdf` dan
+  `presentation/**/build/`.
+- `README.md`: menambahkan perintah `make presentation` dan
+  `make presentation-proposal` pada daftar build.
+- Build deck 4 Desember 2026: Seminar Hasil 27 halaman dan Seminar Proposal
+  22 halaman; 0 error, 0 overfull box, 0 underfull box. Laporan progres tidak
+  perlu disesuaikan karena tidak ada perubahan angka, klaim, atau cakupan
+  penelitian.
+
 ### 2026-12-03
 
 #### Added
