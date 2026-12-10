@@ -35,9 +35,13 @@ tersedia, jalankan workflow **Compile Slides** sekali dari tab Actions.
 │       │   └── lampiran.tex
 │       ├── figures/                    # gambar khusus proposal
 │       └── diagrams/                   # diagram sumber (tikz/mermaid)
+├── presentation/
+│   ├── proposal/                       # deck Seminar Proposal
+│   └── skripsi/                        # deck Seminar Hasil
 ├── template/
 │   ├── cls/                            # LaTeX class UGM
 │   └── assets/                         # logo dan aset bersama
+├── .github/workflows/compile-slides.yml
 ├── Makefile                            # build automation
 └── README.md
 ```

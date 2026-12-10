@@ -111,6 +111,6 @@ clean:
 	@if [ -f "$(SKRIPSI)" ]; then $(LATEXMK) -cd -C $(SKRIPSI); fi
 	$(MAKE) -C presentation/skripsi clean
 	$(MAKE) -C presentation/proposal clean
-	@if [ -d presentation/sidang ]; then $(MAKE) -C presentation/sidang clean; fi
+	@if [ -f presentation/sidang/Makefile ]; then $(MAKE) -C presentation/sidang clean; fi
 	rm -f content/proposal/main.nlo content/proposal/main.nls
 	rm -rf $(MDDIR)
