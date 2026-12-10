@@ -1,7 +1,5 @@
 # Skripsi Workspace
 
-[![Compile Slides](https://github.com/Andhiki/skripsi/actions/workflows/compile-slides.yml/badge.svg)](https://github.com/Andhiki/skripsi/actions/workflows/compile-slides.yml)
-
 Source LaTeX untuk proposal tugas akhir. Template bersama dipisahkan dari
 dokumen supaya class dan aset tidak terduplikasi.
 
