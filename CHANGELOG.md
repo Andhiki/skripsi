@@ -9,6 +9,29 @@ pada 2026-11-10.
 
 ## Unreleased
 
+### 2026-12-10
+
+#### Added
+
+- `.github/workflows/compile-slides.yml`: CI GitHub Actions untuk membangun
+  deck Seminar Proposal dan Seminar Hasil, plus `presentation/sidang` bila
+  folder itu sudah ada. PDF diterbitkan sebagai aset release
+  `slides-latest` dengan nama `sempro.pdf`, `semhas.pdf`, dan
+  `sidang-skripsi.pdf` (bila tersedia). Pull request hanya menghasilkan
+  artifact, bukan release.
+- `README.md`: tabel tautan PDF slide dari release `slides-latest` dan badge
+  status workflow.
+
+#### Changed
+
+- `Makefile`: target `make slides` untuk membangun semua deck yang tersedia;
+  `make clean` ikut membersihkan `presentation/sidang` bila ada.
+- README bagian build lokal menjelaskan bahwa CI hanya membangun slide,
+  sedangkan dokumen naskah tetap dibangun lokal.
+- Build `make slides` 10 Desember 2026: Seminar Proposal 22 halaman dan
+  Seminar Hasil 27 halaman, 0 error, 0 overfull box. Deck sidang belum ada
+  dan dilewati. Tidak ada angka atau klaim penelitian yang berubah.
+
 ### 2026-12-04
 
 #### Added

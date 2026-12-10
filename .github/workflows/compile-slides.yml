@@ -1,0 +1,85 @@
+name: Compile Slides
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'presentation/**'
+      - 'Makefile'
+      - '.github/workflows/compile-slides.yml'
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - 'presentation/**'
+      - 'Makefile'
+      - '.github/workflows/compile-slides.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build slide PDFs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            latexmk \
+            texlive-xetex \
+            texlive-latex-extra \
+            texlive-fonts-recommended
+
+      - name: Build all available decks
+        run: make slides
+
+      - name: Collect PDFs
+        run: |
+          mkdir -p release-assets
+          cp presentation/proposal/build/main.pdf release-assets/sempro.pdf
+          cp presentation/skripsi/build/main.pdf release-assets/semhas.pdf
+          if [ -f presentation/sidang/build/main.pdf ]; then
+            cp presentation/sidang/build/main.pdf release-assets/sidang-skripsi.pdf
+          fi
+          ls -lh release-assets
+
+      - name: Upload slide PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: slide-pdfs
+          path: release-assets/*.pdf
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: Publish preview release
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download slide PDFs
+        uses: actions/download-artifact@v4
+        with:
+          name: slide-pdfs
+          path: release-assets
+
+      - name: Update slides-latest release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: slides-latest
+          name: Slide Presentasi
+          body: |
+            PDF slide yang dibangun otomatis dari commit terbaru.
+
+            - Seminar Proposal: `sempro.pdf`
+            - Seminar Hasil: `semhas.pdf`
+            - Sidang Skripsi: `sidang-skripsi.pdf` (tersedia setelah deck sidang ditambahkan)
+          files: release-assets/*.pdf
+          fail_on_unmatched_files: true

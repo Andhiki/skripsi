@@ -1,7 +1,24 @@
 # Skripsi Workspace
 
+[![Compile Slides](https://github.com/Andhiki/skripsi/actions/workflows/compile-slides.yml/badge.svg)](https://github.com/Andhiki/skripsi/actions/workflows/compile-slides.yml)
+
 Source LaTeX untuk proposal tugas akhir. Template bersama dipisahkan dari
 dokumen supaya class dan aset tidak terduplikasi.
+
+## Slide presentasi
+
+PDF slide dibangun otomatis oleh GitHub Actions dan diterbitkan sebagai aset
+release `slides-latest`, jadi tidak perlu build lokal untuk melihatnya.
+
+| Slide | PDF | Sumber |
+| --- | --- | --- |
+| Seminar Proposal | [sempro.pdf](https://github.com/Andhiki/skripsi/releases/download/slides-latest/sempro.pdf) | `presentation/proposal/` |
+| Seminar Hasil | [semhas.pdf](https://github.com/Andhiki/skripsi/releases/download/slides-latest/semhas.pdf) | `presentation/skripsi/` |
+| Sidang Skripsi | menyusul | `presentation/sidang/` |
+
+Workflow: [`.github/workflows/compile-slides.yml`](.github/workflows/compile-slides.yml).
+Build lokal semua deck yang tersedia: `make slides`. Kalau tautan PDF belum
+tersedia, jalankan workflow **Compile Slides** sekali dari tab Actions.
 
 ## Repository structure
 
@@ -66,7 +83,7 @@ TikZ, layout halaman, atau tabel kompleks ikut sempurna.
 
 ## Build lokal
 
-Tidak ada CI otomatis. Semua build dilakukan lokal:
+CI hanya membangun slide. Dokumen naskah tetap dibangun lokal:
 
 ```sh
 make rebuild      # PDF proposal
@@ -74,14 +91,15 @@ make progress     # PDF laporan progres
 make skripsi      # PDF skripsi (content/skripsi/main.tex)
 make presentation # deck Seminar Hasil (presentation/skripsi)
 make presentation-proposal # deck Seminar Proposal (presentation/proposal)
+make slides       # semua deck yang tersedia
 make markdown     # Markdown proposal + progress + skripsi (butuh pandoc)
 make publish-pdf  # salin PDF ke docs/pdf untuk review di GitHub
 make install-hooks# pre-push build check (opsional)
 ```
 
-Target `make skripsi` sudah disiapkan; tinggal tambahkan
-`content/skripsi/main.tex`. `make markdown` dan `make publish-pdf` otomatis
-menyertakan skripsi bila file itu ada.
+`make slides` membangun `presentation/proposal`, `presentation/skripsi`, dan
+`presentation/sidang` bila folder itu sudah ada. `make markdown` dan
+`make publish-pdf` otomatis menyertakan skripsi bila file itu ada.
 
 ## Git hooks (opsional)
 
