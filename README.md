@@ -18,6 +18,8 @@ Workflow: [`.github/workflows/compile-slides.yml`](.github/workflows/compile-sli
 Halaman release: [slides-latest](https://github.com/Andhiki/skripsi/releases/tag/slides-latest).
 Build lokal semua deck yang tersedia: `make slides`. Kalau tautan PDF belum
 tersedia, jalankan workflow **Compile Slides** sekali dari tab Actions.
+Workflow otomatis menambahkan `sidang-skripsi.pdf` begitu folder
+`presentation/sidang/` tersedia.
 
 ## Repository structure
 
