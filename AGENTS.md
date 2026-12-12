@@ -46,6 +46,16 @@ menjalankannya.
 - Kalau `make build` gagal sekali, `latexmk` menolak membangun ulang. Pakai
   `make rebuild`.
 
+## Arsip versi slide
+
+Setiap kali deck slide dipublikasikan sebagai versi baru:
+
+- simpan PDF di `docs/slides/<deck>-v<N>-<YYYYMMDD>.pdf`;
+- tambahkan baris ke tabel `Riwayat versi slide` di `README.md` dengan versi,
+  tanggal, tautan PDF, dan catatan singkat;
+- jangan menimpa PDF arsip versi lama;
+- catat perubahan deck di `CHANGELOG.md`.
+
 ## Batas klaim
 
 Naskah ini menyebut penelitian sebagai replikasi dengan perluasan. Jangan

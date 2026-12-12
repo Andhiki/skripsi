@@ -11,7 +11,19 @@ pada 2026-11-10.
 
 ### 2026-12-12
 
+#### Added
+
+- `docs/slides/`: arsip PDF slide v1 (Sempro 22 halaman, Semhas 27 halaman)
+  dan v2 (Sempro 15 halaman, Semhas 17 halaman), supaya versi lama tetap
+  dapat dibuka tanpa menimpa versi baru. Sumber tiap versi tersimpan di
+  riwayat git.
+- `README.md`: tabel `Riwayat versi slide` dengan nomor versi, tanggal,
+  tautan PDF, dan catatan singkat.
+
 #### Changed
+
+- `AGENTS.md`: aturan arsip versi slide baru; setiap versi yang
+  dipublikasikan harus disimpan di `docs/slides/` dan dicatat di README.
 
 - `presentation/proposal/main.tex` dan `contents/slides.tex`: tata letak
   dirapatkan mengikuti pola deck pembanding: teks 7--9 pt per frame, kolom,

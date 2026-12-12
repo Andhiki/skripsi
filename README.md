@@ -21,6 +21,16 @@ tersedia, jalankan workflow **Compile Slides** sekali dari tab Actions.
 Workflow otomatis menambahkan `sidang-skripsi.pdf` begitu folder
 `presentation/sidang/` tersedia.
 
+## Riwayat versi slide
+
+| Versi | Tanggal | Seminar Proposal | Seminar Hasil | Catatan |
+| --- | --- | --- | --- | --- |
+| v2 | 2026-12-12 | [PDF](docs/slides/sempro-v2-20261212.pdf) | [PDF](docs/slides/semhas-v2-20261212.pdf) | Tata letak padat: 15 dan 17 slide |
+| v1 | 2026-12-04 | [PDF](docs/slides/sempro-v1-20261204.pdf) | [PDF](docs/slides/semhas-v1-20261204.pdf) | Versi awal: 22 dan 27 slide |
+
+Arsip PDF lama tidak ditimpa. Sumber tiap versi tersimpan di riwayat git:
+v1 pada `e8e4ffe`; v2 pada `c482d8e` (Sempro) dan `07b839f` (Semhas).
+
 ## Repository structure
 
 ```text
