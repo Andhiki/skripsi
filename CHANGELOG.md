@@ -22,6 +22,9 @@ pada 2026-11-10.
 - `docs/manuscripts/`: arsip PDF proposal v1 (69 halaman), proposal v2
   (67 halaman), dan skripsi v1 (91 halaman).
 - `README.md`: tabel `Riwayat versi manuskrip` untuk proposal dan skripsi.
+- `docs/slides/sempro-v3-20261212.pdf`: arsip deck Seminar Proposal yang
+  disamakan dengan PDF submitted 68 halaman (status 20 November 2026);
+  16 slide.
 - `docs/pdf/`: review copy proposal dan skripsi diperbarui dari build
   terbaru.
 
@@ -45,6 +48,12 @@ pada 2026-11-10.
   (12 utama + 5 cadangan), isi dan angka tidak berubah.
 - Build Seminar Hasil 12 Desember 2026: 17 halaman, 0 error, 0 overfull box,
   0 underfull box.
+- `presentation/proposal/contents/slides.tex`: RQ, tujuan, desain 2×4 penuh,
+  status penelitian, jadwal November--Januari, dan ancaman validitas
+  disamakan dengan PDF submitted 68 halaman. RQ memakai lima pertanyaan dan
+  enam tujuan; C0 dijalankan pada dua arm; status menyebut studi utama 400
+  run telah dijalankan. Build Seminar Proposal 16 halaman, 0 error, 0
+  overfull box, 0 underfull box.
 
 ### 2026-12-10
 

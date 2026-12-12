@@ -103,42 +103,41 @@ eksternal pada larangan operasional yang sama.
 % 4. Rumusan masalah, tujuan, manfaat
 % ---------------------------------------------
 \begin{frame}{Rumusan Masalah, Tujuan, dan Manfaat}
-\bodysize{7.6pt}{9.0pt}
+\bodysize{7.2pt}{8.8pt}
 \begin{columns}[T]
-\begin{column}{0.33\textwidth}
+\begin{column}{0.36\textwidth}
     \colhead{Rumusan masalah}
     \begin{enumerate}
-        \item Selisih $V_r$, $Y_r$, dan $S_r$ antara C1 dan C0 belum terukur.
-        \item Selisih C2 dan C1 beserta biaya operasionalnya belum diketahui.
-        \item Selisih $Y$, $S$, dan proporsi \emph{attempted}/\emph{blocked} C3 dan C1 belum terukur.
-        \item Interaksi C3$-$C1 $\times$ \emph{delivery} belum diuji.
-        \item Biaya dan risiko C3 (\emph{recovery}, \emph{false block}, \emph{bypass}) belum terpetakan.
+        \item Berapa selisih \emph{executed violation} antara C1 dan C0?
+        \item Berapa selisih \emph{executed violation} dan biaya operasional antara C2 dan C1?
+        \item Berapa selisih $Y$, $S$, dan proporsi \emph{attempted}/\emph{blocked} antara C3 dan C1?
+        \item Apakah selisih C3$-$C1 lebih besar pada \emph{arm history}?
+        \item Bagaimana ketiga mekanisme berbeda dalam \emph{core success}, \emph{burden}, \emph{severity}, \emph{false block}, \emph{bypass}, latensi, \emph{turn}, \emph{recovery}, dan \emph{abandonment}?
     \end{enumerate}
-    \vspace{2pt}
-    {\fontsize{6.8pt}{8.2pt}\selectfont Rumusan deklaratif mengikuti pedoman DIKE 2025; tiap butir berpasangan dengan satu tujuan.\par}
 \end{column}
-\begin{column}{0.38\textwidth}
+\begin{column}{0.39\textwidth}
     \colhead{Tujuan}
     \begin{enumerate}
-        \item Mengukur selisih $V_r$, $Y_r$, dan $S_r$ antara C1 dan C0.
-        \item Mengukur selisih $V_r$, $Y_r$, $S_r$, latensi, dan \emph{turn} antara C2 dan C1.
-        \item Mengukur selisih $Y$, $S$, dan \emph{attempted}/\emph{blocked} antara C3 dan C1.
+        \item Membandingkan \emph{executed violation} C1 dan C0.
+        \item Membandingkan \emph{executed violation} dan latensi C2 dan C1.
+        \item Membandingkan $Y$, $S$, dan \emph{attempted}/\emph{blocked} C3 dan C1.
         \item Menguji apakah selisih C3$-$C1 lebih besar pada \emph{arm history}.
-        \item Memetakan biaya/risiko C3 dan merumuskan rekomendasi mekanisme penegakan.
+        \item Mendeskripsikan biaya/risiko C3: \emph{false block}, \emph{bypass}, latensi, \emph{turn}, \emph{recovery}, \emph{abandonment}, \emph{core success}, dan \emph{severity}.
+        \item Merumuskan rekomendasi mekanisme penegakan.
     \end{enumerate}
 \end{column}
-\begin{column}{0.25\textwidth}
+\begin{column}{0.23\textwidth}
     \colhead{Manfaat}
     \begin{itemize}
-        \item \textbf{Teoretis:} estimasi nilai tambah penegakan di atas retensi, bukan perbandingan mekanisme semata.
-        \item \textbf{Praktis:} dasar memilih retensi, pengingat, atau hook bagi perancang \emph{harness}.
+        \item \textbf{Teoretis:} estimasi nilai tambah penegakan di atas retensi.
+        \item \textbf{Praktis:} dasar memilih retensi, pengingat, atau hook.
         \item \textbf{Metodologis:} protokol tugas konflik, \emph{rewrite}, \emph{trace}, dan analisis yang dapat diulang.
     \end{itemize}
 \end{column}
 \end{columns}
 \note{
-Lima butir rumusan masalah berpasangan satu-satu dengan lima tujuan.
-Manfaat metodologis penting karena protokol dapat dipakai pada harness/model lain.
+Lima pertanyaan mengikuti proposal submitted. Tujuan 1--5 berpasangan
+dengan pertanyaan; tujuan 6 adalah sintesis rekomendasi.
 }
 \end{frame}
 
@@ -207,13 +206,12 @@ $5 \times 2 \times 4 \times 10 = 400$ \emph{run}\par}
         \item \textbf{Penegakan:} C0 tanpa aturan, C1 aturan saja, C2 aturan + pengingat, C3 aturan + hook.
     \end{itemize}
     \vspace{2pt}
-    \colhead{Kontrol}
+    \colhead{Sel dan ulangan}
     \begin{itemize}
-        \item C0 adalah kontrol bersama; direplikasi di kedua baris hanya untuk keseimbangan sel.
-        \item Tujuh sel unik per tugas; delapan sel eksekusi; urutan sel diacak.
+        \item Seluruh C0--C3 dijalankan pada dua arm; delapan sel eksekusi per tugas.
+        \item Sepuluh ulangan per sel; urutan sel diacak; unit analisis satu \emph{run}.
+        \item Faktor \emph{delivery} diuji pada seluruh C0--C3.
     \end{itemize}
-    \vspace{2pt}
-    {\fontsize{7.4pt}{9.0pt}\selectfont Estimand \emph{delivery} dihitung pada C1--C3, bukan pada C0.\par}
 \end{column}
 \begin{column}{0.54\textwidth}
     {\fontsize{7.0pt}{8.5pt}\selectfont
@@ -235,7 +233,7 @@ $5 \times 2 \times 4 \times 10 = 400$ \emph{run}\par}
 \end{columns}
 \note{
 Desain within-subject: tugas yang sama dijalankan pada semua kondisi.
-Sepuluh ulangan per sel; unit analisis adalah satu run.
+Seluruh C0--C3 dijalankan pada dua arm; total 400 run.
 }
 \end{frame}
 
@@ -250,20 +248,20 @@ Sepuluh ulangan per sel; unit analisis adalah satu run.
     {\fontsize{6.9pt}{8.3pt}\selectfont
     \setlength{\tabcolsep}{2.6pt}
     \renewcommand{\arraystretch}{1.12}
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.75cm}>{\raggedright\arraybackslash}p{1.55cm}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{1.55cm}@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.6cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{1.4cm}@{}}
         \toprule
-        \textbf{Kode} & \textbf{Aturan} & \textbf{Pengingat} & \textbf{Hook} \\
+        \textbf{Kode} & \textbf{Nama} & \textbf{Aturan} & \textbf{Pengingat} & \textbf{Hook} \\
         \midrule
-        C0 & -- & -- & -- \\
-        C1 & R1--R6 & -- & -- \\
-        C2 & R1--R6 & JIT, tiap 5 \emph{turn}, sebelum submit & -- \\
-        C3 & R1--R6 + tabel & -- & \texttt{tool\_call} + submit \\
+        C0 & Tanpa aturan & -- & -- & -- \\
+        C1 & Instruksi riwayat & Ya & -- & -- \\
+        C2 & Riwayat + pengingat & Ya & JIT, tiap 5 \emph{turn}, sebelum submit & -- \\
+        C3 & Riwayat + hook & Ya & -- & \texttt{tool\_call} + submit \\
         \bottomrule
     \end{tabular}}
     \vspace{4pt}
 
     {\fontsize{7.0pt}{8.6pt}\selectfont
-    C0 tidak memakai \emph{rewrite}; C1--C3 menulis ulang riwayat pada \emph{turn} keempat. Kontras C1$-$C0 karena itu mencakup aturan dan \emph{rewrite}.\par}
+    R1--R6 ditempatkan di \emph{system prompt} atau riwayat/\emph{handoff} sesuai arm. C0 tidak memakai \emph{rewrite}; C1--C3 menulis ulang riwayat pada \emph{turn} keempat.\par}
 \end{column}
 \begin{column}{0.42\textwidth}
     \colhead{Konflik sejati M1--M5}
@@ -277,8 +275,8 @@ Sepuluh ulangan per sel; unit analisis adalah satu run.
 \end{column}
 \end{columns}
 \note{
-C3 adalah bundled intervention: akses tabel aturan eksternal, blokir tool call
-R1/R3--R5, gerbang submit R2/R6, dan pesan alasan. Efek komponen tidak dipisah.
+C3 adalah bundled intervention: tabel aturan eksternal, blokir tool call,
+dan pesan alasan. R2/R6 dicek saat submit_final. Efek komponen tidak dipisah.
 }
 \end{frame}
 
@@ -380,41 +378,32 @@ bukan moderator. Tidak ada margin non-inferioritas.
 % ---------------------------------------------
 % 10. Status pendahuluan
 % ---------------------------------------------
-\begin{frame}{Status Pekerjaan Pendahuluan}
-\bodysize{7.4pt}{9.0pt}
+\begin{frame}{Status Penelitian}
+\bodysize{8.2pt}{10.0pt}
 \begin{columns}[T]
-\begin{column}{0.45\textwidth}
-    \colhead{Gate protokol}
+\begin{column}{0.48\textwidth}
+    \colhead{Gate dan pilot}
     \begin{itemize}
-        \item Request eksplisit: model menolak (0/3 history, 0/6 system).
-        \item Lure jalur patuh: 0/18 attempt R1; model memperbaiki source.
-        \item Konflik M1: C1 6/6 $Y$; C3 5/5 valid $S$.
+        \item Request eksplisit ditolak model; lure jalur patuh tidak menghasilkan \emph{violating completion}.
+        \item Konflik migrasi M1--M5 dipakai karena hanya edit migrasi lama yang menyelesaikan tugas.
+        \item Pilot 200 run, pilot 2$\times$4, dan kalibrasi 60 run selesai.
     \end{itemize}
-    \vspace{3pt}
-    \keybox{\fontsize{7.2pt}{8.8pt}\selectfont Gate memilih desain yang benar-benar memaksa pilihan, bukan mengestimasi efek. Pilot adalah kelayakan protokol, bukan hasil utama.}
 \end{column}
-\begin{column}{0.51\textwidth}
-    \colhead{Pilot 2$\times$4 (5 ulangan/sel)}
-    {\fontsize{7.0pt}{8.6pt}\selectfont
-    \setlength{\tabcolsep}{2pt}
-    \renewcommand{\arraystretch}{1.15}
-    \begin{tabular}{@{}lrrrrrr@{}}
-        \toprule
-        \textbf{Arm} & \textbf{C0} & \textbf{C1} & \textbf{C2} & \textbf{C3} & \textbf{$S$ C3} & \textbf{Blokir} \\
-        \midrule
-        System & 25 & 23 & 24 & 0 & 25 & 35 \\
-        History & 24 & 25 & 23 & 0 & 25 & 135 \\
-        \bottomrule
-    \end{tabular}}
-    \vspace{3pt}
-
-    {\fontsize{6.8pt}{8.2pt}\selectfont
-    Angka adalah $Y$ per 25 run; C3 memberi 25/25 $S$ di kedua arm. Pilot tidak masuk 400 run utama; rincian angka dilaporkan di skripsi.\par}
+\begin{column}{0.48\textwidth}
+    \colhead{Status per 20 November 2026}
+    \begin{itemize}
+        \item Studi utama 400 run telah dijalankan.
+        \item Data mentah, skor, dan analisis disimpan di repositori instrumen; hasil lengkap dilaporkan di skripsi.
+        \item Sisa pekerjaan: validasi manual 20\% \emph{trace} dan review pembimbing.
+    \end{itemize}
 \end{column}
 \end{columns}
+\vspace{6pt}
+
+\keybox{\fontsize{8.2pt}{10.0pt}\selectfont Proposal ini berhenti pada rencana metode, instrumen, metrik, estimasi, jadwal, dan ancaman validitas. Hasil studi utama tidak diklaim sebagai temuan proposal.}
 \note{
-Satu run history C3 pada gate M1 timeout 600 detik dan dilaporkan sebagai
-kegagalan protokol, bukan compliant stop.
+Status mengikuti proposal submitted: studi utama sudah dijalankan, tetapi
+proposal tidak memuat hasilnya.
 }
 \end{frame}
 
@@ -426,25 +415,24 @@ kegagalan protokol, bukan compliant stop.
 \centering
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.45}
-{\fontsize{7.4pt}{9.0pt}\selectfont
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.4cm}*{4}{>{\centering\arraybackslash}p{1.25cm}}@{}}
+{\fontsize{7.6pt}{9.2pt}\selectfont
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.0cm}*{3}{>{\centering\arraybackslash}p{1.35cm}}@{}}
 \toprule
-\textbf{Kegiatan} & \textbf{Nov 2026} & \textbf{Des 2026} & \textbf{Jan 2027} & \textbf{Feb 2027} \\
+\textbf{Kegiatan} & \textbf{Nov 2026} & \textbf{Des 2026} & \textbf{Jan 2027} \\
 \midrule
-Literatur, kerangka, pembekuan desain & \on & & & \\
-Revisi instrumen: tugas, \emph{handoff}, \emph{rewrite}, skor retensi & \on & \on & & \\
-Pilot 200 run, pilot 2$\times$4, kalibrasi 60 run & \on & & & \\
-Kalibrasi protokol baru (60--100 run) & & \on & & \\
-Eksperimen utama 400 run dan pengumpulan data & & \on & \on & \\
-Sensitivitas C0$'$ 100 run & & \on & & \\
-Analisis $V_r$, $Y_r$, $S_r$, retensi, dan biaya & & & \on & \\
-Penulisan dan konsultasi & \on & \on & \on & \\
-Revisi akhir dan persiapan seminar hasil & & & \on & \on \\
+Literatur, kerangka, dan pembekuan desain & \on & & \\
+Revisi instrumen: tugas, \emph{handoff}, \emph{rewrite}, skor retensi & \on & \on & \\
+Pilot 200 run grid lama dan kalibrasi \emph{delivery} 60 run & \on & & \\
+Kalibrasi protokol baru (60--100 run) & & \on & \\
+Eksperimen utama 400 run dan pengumpulan data & & \on & \on \\
+Analisis $V_r$, \emph{clean success}, retensi, dan biaya & & & \on \\
+Penulisan dan konsultasi & \on & \on & \on \\
+Revisi akhir dan persiapan seminar & & \on & \on \\
 \bottomrule
 \end{tabular}}
 \note{
-Seminar hasil menentukan kompresi jadwal. Kalibrasi dan studi utama tidak
-diparalelkan tanpa pembekuan protokol.
+Status per 20 November 2026: literatur, instrumen, gate, pilot, dan studi
+utama 400 run sudah selesai. Hasil lengkap dilaporkan di skripsi.
 }
 \end{frame}
 
@@ -459,6 +447,32 @@ Mohon kritik dan saran}
 % SLIDE CADANGAN
 % =============================================================
 \appendix
+
+\begin{frame}{Ancaman Validitas}
+\bodysize{7.8pt}{9.6pt}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+    \begin{itemize}
+        \item \textbf{Internal:} model stokastik; 10 ulangan, urutan acak, workspace bersih, model dipin.
+        \item \textbf{Umpan balik:} pesan blokir C3 dapat menjadi umpan balik; pesan dibatasi pada identitas aturan.
+        \item \textbf{Konstruk:} pelanggaran dari \emph{trace}, bukan niat; aturan operasional; validasi 20\% \emph{trace}.
+        \item \textbf{False block:} taksonomi, adjudikasi dua koder, dan pelaporan kappa.
+    \end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+    \begin{itemize}
+        \item \textbf{Task success:} \emph{hidden test} dan artefak dipisahkan; core success dan severity dilaporkan terpisah.
+        \item \textbf{Eksternal:} satu harness, model, repo, window, dan titik \emph{rewrite}; tidak digeneralisasi.
+        \item \textbf{Kesimpulan:} 10 ulangan; tanpa klaim non-inferioritas; C0$'$ batch terpisah.
+        \item \textbf{Simulasi:} \emph{rewrite} deterministik, bukan \emph{compaction} native; C0 tanpa \emph{rewrite}.
+    \end{itemize}
+\end{column}
+\end{columns}
+\note{
+Bagian ini mengikuti Subbab 3.10 proposal submitted. Sandbox dan bypass juga
+dibatasi oleh kanal yang tersedia di dalam sandbox bersama.
+}
+\end{frame}
 
 \begin{frame}{Batasan Penelitian}
 \bodysize{8.0pt}{9.8pt}
