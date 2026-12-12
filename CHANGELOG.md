@@ -9,6 +9,19 @@ pada 2026-11-10.
 
 ## Unreleased
 
+### 2026-12-12
+
+#### Changed
+
+- `presentation/proposal/main.tex` dan `contents/slides.tex`: tata letak
+  dirapatkan mengikuti pola deck pembanding: teks 7--9 pt per frame, kolom,
+  `\colhead`, `\keybox`, sitasi `\src`, tabel padat, dan jadwal Gantt.
+  Jumlah slide turun dari 22 menjadi 15 (12 utama + 3 cadangan); isi dan
+  angka tidak berubah.
+- `presentation/proposal/main.tex`: `\note` kembali ke catatan pembicara
+  Beamer; tidak ada catatan kaki yang memakan ruang slide.
+- Build 12 Desember 2026: 15 halaman, 0 error, 0 overfull box, 0 underfull box.
+
 ### 2026-12-10
 
 #### Added

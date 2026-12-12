@@ -1,6 +1,6 @@
 % !TEX program = xelatex
 % Deck Seminar Proposal, tema Beamer UGM dari github.com/vityasyyy/skripsi.
-% Konten mengikuti naskah content/skripsi (Bab I--V); angka tidak diubah.
+% Konten mengikuti naskah content/proposal (Bab I--IV); angka tidak diubah.
 \documentclass[11pt,aspectratio=169,table]{beamer}
 
 \usepackage{fix-cm}
@@ -8,8 +8,10 @@
 \usepackage{amssymb}
 \usepackage{array}
 \usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
 \usepackage{tikz}
-\usetikzlibrary{positioning,fit,calc,arrows.meta}
+\usetikzlibrary{positioning,fit,calc,arrows.meta,backgrounds}
 \usepackage{listings}
 
 \usetheme{ugm1}
@@ -32,10 +34,10 @@
 % Judul tema 16 pt terlalu besar untuk judul skripsi yang panjang.
 \setbeamerfont{title}{size=\fontsize{12.6pt}{14.4}\selectfont,family=\gamasans,series=\bfseries}
 \setbeamerfont{subtitle}{size=\fontsize{12pt}{14}\selectfont,family=\gamasans}
-\setbeamerfont{frametitle}{size=\fontsize{19pt}{22pt}\selectfont,family=\gamasans,series=\bfseries}
-\setbeamerfont{normal text}{size=\fontsize{14.6pt}{18pt}\selectfont,family=\gamasans}
-\setbeamerfont{itemize/enumerate body}{size=\fontsize{14.6pt}{18pt}\selectfont,family=\gamasans}
-\setbeamerfont{itemize/enumerate subbody}{size=\fontsize{12.4pt}{15.5pt}\selectfont,family=\gamasans}
+\setbeamerfont{frametitle}{size=\fontsize{18pt}{21pt}\selectfont,family=\gamasans,series=\bfseries}
+\setbeamerfont{normal text}{size=\fontsize{11pt}{13.2pt}\selectfont,family=\gamasans}
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{11pt}{13.2pt}\selectfont,family=\gamasans}
+\setbeamerfont{itemize/enumerate subbody}{size=\fontsize{10pt}{12pt}\selectfont,family=\gamasans}
 
 % ---------------------------------------------------------------
 % Identitas
@@ -47,37 +49,28 @@ Pembimbing: Dr.techn. Guntur Budi Herwanto, S.Kom., M.Cs.\texorpdfstring{\\}{, }
 Program Studi Ilmu Komputer, FMIPA UGM}
 \date{2026}
 
-\newcommand{\lead}[1]{%
-    \vspace{0.04cm}%
-    \begingroup\raggedright\fontsize{12.2}{14.8}\selectfont\color{muted}#1\par\endgroup
-    \vspace{0.18cm}%
-}
-\renewcommand{\note}[1]{%
-    \par\vfill
-    \begingroup\raggedright\fontsize{9.4}{11.6}\selectfont\color{muted}#1\par\endgroup
-    \vspace{0.08cm}%
-}
+% Pemenggalan bahasa Inggris memotong kata Indonesia secara salah.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
 
-\newcommand{\statcard}[3]{%
-    \begin{minipage}[t]{0.31\textwidth}\centering
-        {\color{ugmblue}\bfseries\fontsize{31}{34}\selectfont #1\par}
-        \vspace{0.06cm}
-        {\fontsize{10.6}{13}\selectfont #2\par}
-        \vspace{0.04cm}
-        {\fontsize{9.0}{11.2}\selectfont\color{muted} #3\par}
-    \end{minipage}%
+% Tema memaksa isi daftar 11 pt; \bodysize menyamakan teks dan daftar per frame.
+\newcommand{\bodysize}[2]{%
+    \fontsize{#1}{#2}\selectfont
+    \setbeamerfont{itemize/enumerate body}{size=\fontsize{#1}{#2}\selectfont}%
 }
-
-\newcommand{\bigquote}[1]{%
-    \begingroup\raggedright\fontsize{17}{22}\selectfont\color{ugmblue}\bfseries #1\par\endgroup
+\newcommand{\colhead}[1]{{\color{ugmblue}\bfseries #1}\par\vspace{2pt}}
+\newcommand{\src}[1]{{\color{ugmblue!75!black}#1}}
+\newcommand{\keybox}[1]{%
+    \begin{tikzpicture}
+        \node[fill=ugmyellow!35, draw=ugmyellow, rounded corners=2pt,
+              text width=0.93\linewidth, inner sep=3pt, align=left] {#1};
+    \end{tikzpicture}%
 }
+\newcommand{\on}{\textcolor{ugmblue}{\rule[-0.1em]{1.15cm}{0.95em}}}
 
-\newcommand{\metriccard}[2]{%
-    \begin{minipage}[t]{0.475\textwidth}
-    \begin{tikzpicture}[baseline=(current bounding box.north)]
-        \node[flowbox, text width=6.2cm, minimum height=1.55cm, align=left, inner sep=4pt] {\hyphenpenalty=10000\exhyphenpenalty=10000 \textbf{\color{ugmblue}#1}\\[2pt]{\fontsize{9.6}{12.2}\selectfont #2}};
-    \end{tikzpicture}
-    \end{minipage}}
+\setbeamertemplate{itemize item}{\color{ugmblue}\raisebox{0.15em}{\scalebox{0.7}{$\bullet$}}}
+\setbeamertemplate{enumerate item}{\color{ugmblue}\bfseries\insertenumlabel.}
+\setbeamertemplate{frametitle continuation}{(\insertcontinuationcount)}
 
 
 % ---------------------------------------------------------------
@@ -113,11 +106,11 @@ Program Studi Ilmu Komputer, FMIPA UGM}
 }
 
 \setbeamertemplate{frametitle}{%
-    \vspace*{0.22cm}\hspace*{-0.30cm}%
-    \begin{beamercolorbox}[wd=0.88\textwidth, dp=0.06cm]{frametitle}
+    \vspace*{0.52cm}\hspace*{-0.25cm}%
+    \begin{beamercolorbox}[wd=0.82\textwidth, dp=0.12cm]{frametitle}
         \usebeamerfont{frametitle}\insertframetitle\strut
     \end{beamercolorbox}%
-    \vspace*{0.04cm}%
+    \vspace*{0.10cm}%
 }
 
 \tikzset{
