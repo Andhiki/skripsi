@@ -20,7 +20,13 @@ pada 2026-11-10.
   angka tidak berubah.
 - `presentation/proposal/main.tex`: `\note` kembali ke catatan pembicara
   Beamer; tidak ada catatan kaki yang memakan ruang slide.
-- Build 12 Desember 2026: 15 halaman, 0 error, 0 overfull box, 0 underfull box.
+- Build Seminar Proposal 12 Desember 2026: 15 halaman, 0 error, 0
+  overfull box, 0 underfull box.
+- `presentation/skripsi/main.tex` dan `contents/slides.tex`: tata letak
+  disamakan dengan deck Seminar Proposal; 27 slide menjadi 17 slide
+  (12 utama + 5 cadangan), isi dan angka tidak berubah.
+- Build Seminar Hasil 12 Desember 2026: 17 halaman, 0 error, 0 overfull box,
+  0 underfull box.
 
 ### 2026-12-10
 
