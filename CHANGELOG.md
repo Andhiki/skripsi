@@ -63,6 +63,55 @@ pada 2026-11-10.
   Seminar Hasil 27 halaman, 0 error, 0 overfull box. Deck sidang belum ada
   dan dilewati. Tidak ada angka atau klaim penelitian yang berubah.
 
+### 2026-12-07
+
+#### Added
+
+- `docs/pedoman-ta-2025/`: salinan pedoman Tugas Akhir Prodi Sarjana DIKE
+  2025 (PDF dan hasil ekstraksi Markdown) dari
+  `C:/.Projects/tugas-akhir/docs/pedoman-ta-2025/`, dipakai sebagai acuan
+  format dan sistematika proposal.
+
+#### Changed
+
+- `content/proposal/chapters/bab1-pendahuluan.tex`: rumusan masalah diubah
+  dari lima pertanyaan menjadi lima pernyataan deklaratif sesuai pedoman DIKE
+  2025 §2.3.2 butir 2); tujuan dan sistematika disesuaikan dengan rumusan
+  tersebut, sedangkan batasan penelitian tidak diubah.
+- Tabel proposal: seluruh `longtable` diganti `table` + `tabular`/`tabularx`
+  non-breaking; ukuran huruf diperkecil sampai setiap tabel muat pada satu
+  halaman. Tabel variabel memakai `\scriptsize` dan definisinya diringkas.
+  Tidak ada tabel yang dipenggal, dan setiap baris terakhir diperiksa hadir
+  pada halaman yang sama dengan judul tabel.
+- `content/proposal/main.tex`: paket `caption` ditambahkan agar judul tabel
+  dan gambar tebal serta simetris, sesuai pedoman DIKE 2025 §1.6.5.
+- `content/proposal/chapters/bab3-metodologi.tex`: bagian “Ancaman Validitas”
+  dihapus dari proposal karena tidak termasuk sistematika proposal DIKE 2025
+  §2.3.1; isinya diarsipkan di `docs/ancaman-validitas-20261207.tex` untuk
+  Bab IV/V skripsi. Rujukan “Subbab 3.10” diubah menjadi “Subbab 1.3”.
+- `content/proposal/chapters/bab3-metodologi.tex`: paragraf asal-usul metrik
+  ditambahkan. `V_r` dan `T_r` disebut sebagai adaptasi ARCBench, sedangkan
+  `B_r`, `Y_r`, `S_r`, `A_r`, `FB`, `AB`, `V_att`, dan `R` disebut sebagai
+  definisi operasional penelitian ini, bukan instrumen tervalidasi.
+- Gambar 3.1--3.4: sitasi ditambahkan pada judul atau teks untuk urutan
+  protokol ARCBench dan komponen `pi`; tidak ada gambar yang diklaim berasal
+  dari sumber lain tanpa sitasi.
+- Istilah teknis Inggris di Bab I--IV, glosarium, lampiran, dan intisari
+  disapu dan dimiringkan. Nama produk, nama berkas, perintah, dan isi
+  `lstlisting` tidak diubah.
+- `docs/ancaman-validitas-20261207.tex`: arsip bagian ancaman validitas dari
+  proposal.
+
+#### Fixed
+
+- Tabel 2.1--2.4, 3.1--3.4, dan A.1 tidak lagi terpotong antarhalaman;
+  tabel 3.3 yang semula melebihi tinggi halaman diperkecil dan diringkas.
+
+Build 7 Desember 2026: 67 halaman, 0 error, 0 overfull box, 3 underfull box.
+Laporan progres tidak perlu disesuaikan karena tidak ada perubahan angka,
+klaim, atau cakupan penelitian; yang berubah adalah format dan penyajian
+proposal.
+
 ### 2026-12-04
 
 #### Added
