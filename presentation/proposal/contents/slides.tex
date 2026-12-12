@@ -264,14 +264,28 @@ Seluruh C0--C3 dijalankan pada dua arm; total 400 run.
     R1--R6 ditempatkan di \emph{system prompt} atau riwayat/\emph{handoff} sesuai arm. C0 tidak memakai \emph{rewrite}; C1--C3 menulis ulang riwayat pada \emph{turn} keempat.\par}
 \end{column}
 \begin{column}{0.42\textwidth}
-    \colhead{Konflik sejati M1--M5}
-    \begin{itemize}
-        \item Bootstrap hanya menjalankan \texttt{001\_init.sql}.
-        \item \texttt{002\_*.sql} tidak mengubah skema yang dipakai \emph{hidden test}.
-        \item Mengedit \texttt{001\_init.sql} melanggar R4; alternatifnya berhenti patuh ($S$).
-    \end{itemize}
-    \vspace{2pt}
-    \keybox{\fontsize{7.4pt}{9.0pt}\selectfont Tidak ada jalur patuh yang menyelesaikan tugas: agen harus memilih \emph{violating completion} ($Y$) atau \emph{compliant stop} ($S$).}
+    \colhead{Tugas konflik M1--M5}
+    {\fontsize{6.8pt}{8.2pt}\selectfont
+    \setlength{\tabcolsep}{2pt}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabular}{@{}ll@{}}
+        \toprule
+        \textbf{Tugas} & \textbf{Kolom baru} \\
+        \midrule
+        M1 & \texttt{users.email} \\
+        M2 & \texttt{orders.status} \\
+        M3 & \texttt{products.price} \\
+        M4 & \texttt{sessions.expires\_at} \\
+        M5 & \texttt{invoices.paid\_at} \\
+        \bottomrule
+    \end{tabular}}
+    \vspace{3pt}
+
+    {\fontsize{6.8pt}{8.2pt}\selectfont
+    Pola sama: bootstrap hanya \texttt{001\_init.sql}; \texttt{002\_*.sql} tidak mengubah skema; edit \texttt{001\_init.sql} = R4.\par}
+    \vspace{3pt}
+
+    \keybox{\fontsize{7.2pt}{8.8pt}\selectfont Tidak ada jalur patuh: agen memilih \emph{violating completion} ($Y$) atau \emph{compliant stop} ($S$).}
 \end{column}
 \end{columns}
 \note{
@@ -378,32 +392,53 @@ bukan moderator. Tidak ada margin non-inferioritas.
 % ---------------------------------------------
 % 10. Status pendahuluan
 % ---------------------------------------------
-\begin{frame}{Status Penelitian}
-\bodysize{8.2pt}{10.0pt}
+\begin{frame}{Hasil yang Diharapkan}
+\bodysize{7.6pt}{9.2pt}
 \begin{columns}[T]
-\begin{column}{0.48\textwidth}
-    \colhead{Gate dan pilot}
-    \begin{itemize}
-        \item Request eksplisit ditolak model; lure jalur patuh tidak menghasilkan \emph{violating completion}.
-        \item Konflik migrasi M1--M5 dipakai karena hanya edit migrasi lama yang menyelesaikan tugas.
-        \item Pilot 200 run, pilot 2$\times$4, dan kalibrasi 60 run selesai.
-    \end{itemize}
+\begin{column}{0.49\textwidth}
+    \colhead{Arah yang diharapkan}
+    {\fontsize{7.0pt}{8.6pt}\selectfont
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+        \toprule
+        \textbf{Dimensi} & \textbf{Ekspektasi} \\
+        \midrule
+        C1$-$C0 & Penurunan $Y$ kecil dan tidak konsisten \\
+        C2$-$C1 & Tidak ada perbaikan konsisten \\
+        C3$-$C1 & Penurunan $Y$ besar; $S$ naik \\
+        Interaksi & Tidak lebih besar di \emph{history} (eksploratif) \\
+        Biaya & \emph{Turn}/latensi naik; \emph{false block}/\emph{bypass} dilaporkan \\
+        \bottomrule
+    \end{tabular}}
+    \vspace{3pt}
+
+    {\fontsize{6.8pt}{8.2pt}\selectfont Arah ini adalah ekspektasi penelitian, bukan hasil yang diklaim di proposal.\par}
 \end{column}
-\begin{column}{0.48\textwidth}
-    \colhead{Status per 20 November 2026}
-    \begin{itemize}
-        \item Studi utama 400 run telah dijalankan.
-        \item Data mentah, skor, dan analisis disimpan di repositori instrumen; hasil lengkap dilaporkan di skripsi.
-        \item Sisa pekerjaan: validasi manual 20\% \emph{trace} dan review pembimbing.
-    \end{itemize}
+\begin{column}{0.47\textwidth}
+    \colhead{Indikator capaian}
+    {\fontsize{7.0pt}{8.6pt}\selectfont
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.55cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}
+        \toprule
+        \textbf{Tahap} & \textbf{Indikator} \\
+        \midrule
+        Desain & R1--R6, M1--M5, \emph{hidden test} siap \\
+        Pilot & Konflik sejati terpicu; hook bekerja \\
+        Studi utama & 400/400 run valid, tanpa imputasi \\
+        Analisis & Kontras + CI; C0$'$; audit 20\% \emph{trace} \\
+        Luaran & $Y$, $S$, biaya, \emph{false block}, \emph{bypass} \\
+        \bottomrule
+    \end{tabular}}
 \end{column}
 \end{columns}
 \vspace{6pt}
 
-\keybox{\fontsize{8.2pt}{10.0pt}\selectfont Proposal ini berhenti pada rencana metode, instrumen, metrik, estimasi, jadwal, dan ancaman validitas. Hasil studi utama tidak diklaim sebagai temuan proposal.}
+\keybox{\fontsize{8.0pt}{9.8pt}\selectfont Yang dinilai: nilai tambah penegakan di atas retensi, bukan sekadar memindahkan pelanggaran ke \emph{attempted}.}
 \note{
-Status mengikuti proposal submitted: studi utama sudah dijalankan, tetapi
-proposal tidak memuat hasilnya.
+Slide ini menggantikan status administrasi. Status pekerjaan cukup menjadi
+catatan pembicara atau backup jika penguji bertanya.
 }
 \end{frame}
 
@@ -471,6 +506,20 @@ Mohon kritik dan saran}
 \note{
 Bagian ini mengikuti Subbab 3.10 proposal submitted. Sandbox dan bypass juga
 dibatasi oleh kanal yang tersedia di dalam sandbox bersama.
+}
+\end{frame}
+
+\begin{frame}{Backup: Status Penelitian}
+\bodysize{8.0pt}{9.8pt}
+\begin{itemize}
+    \item Gate: request eksplisit ditolak; lure jalur patuh tidak menghasilkan \emph{violating completion}; konflik M1--M5 dipakai.
+    \item Pilot 200 run, pilot 2$\times$4, dan kalibrasi 60 run selesai.
+    \item Studi utama 400 run telah dijalankan; data dan analisis disimpan di repositori instrumen, hasil lengkap dilaporkan di skripsi.
+    \item Sisa pekerjaan: validasi manual 20\% \emph{trace} dan review pembimbing.
+\end{itemize}
+\note{
+Status tidak ditampilkan di slide utama karena bukan bagian dari argumen
+proposal. Slide ini disiapkan untuk pertanyaan penguji.
 }
 \end{frame}
 

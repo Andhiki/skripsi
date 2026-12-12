@@ -9,6 +9,24 @@ pada 2026-11-10.
 
 ## Unreleased
 
+### 2026-12-13
+
+#### Added
+
+- `docs/slides/sempro-v4-20261213.pdf`: arsip deck Seminar Proposal v4
+  (17 halaman) dengan slide “Hasil yang Diharapkan” dan tabel tugas M1--M5.
+- `README.md`: baris versi v4 pada `Riwayat versi slide`.
+
+#### Changed
+
+- `presentation/proposal/contents/slides.tex`: slide status per tanggal
+  diganti dengan “Hasil yang Diharapkan” berisi arah ekspektasi dan indikator
+  capaian; status penelitian dipindah ke slide backup tanpa tanggal.
+- Slide kondisi kini menampilkan tabel M1--M5 beserta pola konflik yang sama,
+  bukan hanya penjelasan konflik secara umum.
+- Build Seminar Proposal 13 Desember 2026: 17 halaman, 0 error, 0 overfull
+  box, 0 underfull box.
+
 ### 2026-12-12
 
 #### Added
@@ -27,6 +45,10 @@ pada 2026-11-10.
   16 slide.
 - `docs/pdf/`: review copy proposal dan skripsi diperbarui dari build
   terbaru.
+- `docs/qa-sempro-20261212.md`: daftar Q&A persiapan Seminar Proposal;
+  membedakan versi submitted 23 November dan revisi DIKE 7 Desember,
+  menandai bagian yang perlu dikoreksi saat presentasi, serta memetakan
+  sumber daftar pustaka ke keputusan metodologis.
 
 #### Changed
 
