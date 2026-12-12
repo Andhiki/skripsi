@@ -46,15 +46,17 @@ menjalankannya.
 - Kalau `make build` gagal sekali, `latexmk` menolak membangun ulang. Pakai
   `make rebuild`.
 
-## Arsip versi slide
+## Arsip versi slide dan manuskrip
 
-Setiap kali deck slide dipublikasikan sebagai versi baru:
+Setiap kali deck slide atau manuskrip dipublikasikan sebagai versi baru:
 
-- simpan PDF di `docs/slides/<deck>-v<N>-<YYYYMMDD>.pdf`;
-- tambahkan baris ke tabel `Riwayat versi slide` di `README.md` dengan versi,
-  tanggal, tautan PDF, dan catatan singkat;
+- simpan PDF slide di `docs/slides/<deck>-v<N>-<YYYYMMDD>.pdf`;
+- simpan PDF manuskrip di `docs/manuscripts/<proposal|skripsi>-v<N>-<YYYYMMDD>.pdf`;
+- tambahkan baris ke tabel `Riwayat versi slide` atau
+  `Riwayat versi manuskrip` di `README.md` dengan versi, tanggal, tautan PDF,
+  dan catatan singkat;
 - jangan menimpa PDF arsip versi lama;
-- catat perubahan deck di `CHANGELOG.md`.
+- catat perubahan deck atau naskah di `CHANGELOG.md`.
 
 ## Batas klaim
 

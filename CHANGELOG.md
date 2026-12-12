@@ -19,11 +19,17 @@ pada 2026-11-10.
   riwayat git.
 - `README.md`: tabel `Riwayat versi slide` dengan nomor versi, tanggal,
   tautan PDF, dan catatan singkat.
+- `docs/manuscripts/`: arsip PDF proposal v1 (69 halaman), proposal v2
+  (67 halaman), dan skripsi v1 (91 halaman).
+- `README.md`: tabel `Riwayat versi manuskrip` untuk proposal dan skripsi.
+- `docs/pdf/`: review copy proposal dan skripsi diperbarui dari build
+  terbaru.
 
 #### Changed
 
-- `AGENTS.md`: aturan arsip versi slide baru; setiap versi yang
-  dipublikasikan harus disimpan di `docs/slides/` dan dicatat di README.
+- `AGENTS.md`: aturan arsip versi slide dan manuskrip; setiap versi yang
+  dipublikasikan harus disimpan di `docs/slides/` atau `docs/manuscripts/`
+  dan dicatat di README.
 
 - `presentation/proposal/main.tex` dan `contents/slides.tex`: tata letak
   dirapatkan mengikuti pola deck pembanding: teks 7--9 pt per frame, kolom,

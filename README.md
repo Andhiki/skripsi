@@ -31,6 +31,24 @@ Workflow otomatis menambahkan `sidang-skripsi.pdf` begitu folder
 Arsip PDF lama tidak ditimpa. Sumber tiap versi tersimpan di riwayat git:
 v1 pada `e8e4ffe`; v2 pada `c482d8e` (Sempro) dan `07b839f` (Semhas).
 
+## Riwayat versi manuskrip
+
+### Proposal
+
+| Versi | Tanggal | PDF | Catatan |
+| --- | --- | --- | --- |
+| v2 | 2026-12-07 | [proposal-v2-20261207.pdf](docs/manuscripts/proposal-v2-20261207.pdf) | Revisi pedoman DIKE 2025; 67 halaman |
+| v1 | 2026-12-06 | [proposal-v1-20261206.pdf](docs/manuscripts/proposal-v1-20261206.pdf) | Sebelum revisi pedoman; 69 halaman |
+
+### Skripsi
+
+| Versi | Tanggal | PDF | Catatan |
+| --- | --- | --- | --- |
+| v1 | 2026-12-03 | [skripsi-v1-20261203.pdf](docs/manuscripts/skripsi-v1-20261203.pdf) | Checkpoint Bab IV--V; 91 halaman |
+
+Sumber proposal v2 ada pada commit `2c7757b`; proposal v1 dan skripsi v1 pada
+`16e5225`. Arsip tidak ditimpa saat naskah diperbarui.
+
 ## Repository structure
 
 ```text
@@ -134,10 +152,11 @@ terbaru ke `docs/pdf/`; commit dan push folder itu untuk memperbarui review
 copy.
 
 - [Proposal PDF](docs/pdf/proposal.pdf)
+- [Skripsi PDF](docs/pdf/skripsi.pdf)
 - [Laporan progres PDF](docs/pdf/progress.pdf)
 
 PDF di `content/**/main.pdf` tetap diabaikan git; hanya salinan review di
-`docs/pdf/` yang dilacak.
+`docs/pdf/` yang dilacak. Salinan per versi ada di `docs/manuscripts/`.
 
 Live preview memakai dua terminal:
 
