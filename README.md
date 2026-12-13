@@ -26,6 +26,7 @@ Workflow otomatis menambahkan `sidang-skripsi.pdf` begitu folder
 
 | Versi | Tanggal | Seminar Proposal | Seminar Hasil | Catatan |
 | --- | --- | --- | --- | --- |
+| v14 | 2026-12-13 | [PDF](docs/slides/sempro-v14-20261213.pdf) | -- | Notasi kontras diperjelas; 20 slide |
 | v13 | 2026-12-13 | [PDF](docs/slides/sempro-v13-20261213.pdf) | -- | “Tugas inti” menggantikan jargon core; 20 slide |
 | v12 | 2026-12-13 | [PDF](docs/slides/sempro-v12-20261213.pdf) | -- | Contoh V/Y/S dan catatan count; 20 slide |
 | v11 | 2026-12-13 | [PDF](docs/slides/sempro-v11-20261213.pdf) | -- | Join arrow diagram dirapikan; 20 slide |

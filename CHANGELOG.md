@@ -48,6 +48,9 @@ pada 2026-11-10.
 - `docs/slides/sempro-v13-20261213.pdf`: arsip deck Seminar Proposal v13
   dengan istilah “tugas inti” menggantikan jargon “core”.
 - `README.md`: baris versi v13 pada `Riwayat versi slide`.
+- `docs/slides/sempro-v14-20261213.pdf`: arsip deck Seminar Proposal v14
+  dengan notasi kontras `C1 - C0` yang diperjelas.
+- `README.md`: baris versi v14 pada `Riwayat versi slide`.
 - `presentation/proposal/contents/script.md`: bagian metrik diperbarui
   untuk menjelaskan V biner, Y=C×V, S=(1−C)(1−V)u, dan count attempted/blocked.
 
@@ -96,6 +99,10 @@ pada 2026-11-10.
   agar tidak menjadi jargon; script juga menjelaskan $C$ sebagai
   keberhasilan tugas inti. Build 20 halaman, 0 error, 0 overfull box,
   0 underfull box.
+- Notasi kontras di slide analisis diperjelas menjadi $C1 - C0$ dan
+  interaksi $(C3-C1)_{\mathrm{hist}} - (C3-C1)_{\mathrm{sys}}$, bukan
+  tanda hubung yang bisa dibaca sebagai rentang. Build tetap 20 halaman,
+  0 error, 0 overfull box, 0 underfull box.
 
 ### 2026-12-12
 
