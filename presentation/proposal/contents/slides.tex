@@ -142,14 +142,14 @@ tidak cukup; hook C3 memblokir di titik eksekusi.
 \bodysize{7.3pt}{8.7pt}
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.85cm}>{\raggedright\arraybackslash}p{3.25cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Studi} & \textbf{Setting} & \textbf{Celah yang tersisa} \\
 \midrule
-ARCBench (2026) & \emph{Compaction}, defense berbasis retensi & Tidak ada monitor penegakan eksternal; retensi 99,0\% tetap 29,4\% violation \\
-ContextCov (2026) & \emph{Prompt-only} vs \emph{runtime check} & 67,0\% vs 88,3\% kepatuhan, tanpa \emph{compaction} \\
-TellOnce/TRACE (2026) & Preferensi pengguna & 55,0\% vs 70,1\%, tanpa \emph{compaction} \\
-FSM / \emph{completion gate} (2026) & SOP / perilaku verifikasi & Bukan larangan operasional di bawah \emph{rewrite} \\
+ARCBench (2026) \src{[1]} & \emph{Compaction}, defense berbasis retensi & Tidak ada monitor penegakan eksternal; retensi 99,0\% tetap 29,4\% violation \\
+ContextCov (2026) \src{[2]} & \emph{Prompt-only} vs \emph{runtime check} & 67,0\% vs 88,3\% kepatuhan, tanpa \emph{compaction} \\
+TellOnce/TRACE (2026) \src{[3]} & Preferensi pengguna & 55,0\% vs 70,1\%, tanpa \emph{compaction} \\
+FSM / \emph{completion gate} (2026) \src{[4,5]} & SOP / perilaku verifikasi & Bukan larangan operasional di bawah \emph{rewrite} \\
 \midrule
 \rowcolor{ugmyellow!30}
 \textbf{Penelitian ini} & 400 \emph{run}, 2 \emph{delivery}, 4 kondisi & Hook \emph{tool call} + gerbang submit; \emph{attempted}/\emph{executed}, biaya, \emph{bypass} \\
@@ -668,7 +668,7 @@ Keputusan desain diambil sebelum grid utama; gate tidak masuk analisis 400 run.
 \end{column}
 \end{columns}
 \note{
-Daftar ini hanya memuat sumber yang dikutip di deck. Daftar pustaka lengkap
-ada di proposal dan skripsi.
+Daftar ini subset dari 25 sumber proposal; hanya sumber yang dikutip di deck
+yang dimuat.
 }
 \end{frame}

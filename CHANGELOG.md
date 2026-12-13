@@ -22,6 +22,9 @@ pada 2026-11-10.
 - `docs/slides/sempro-v6-20261213.pdf`: arsip deck Seminar Proposal v6
   (19 halaman) dengan slide Daftar Pustaka.
 - `README.md`: baris versi v6 pada `Riwayat versi slide`.
+- `docs/slides/sempro-v7-20261213.pdf`: arsip deck Seminar Proposal v7
+  dengan penanda sitasi `[1]`--`[6]` pada tabel celah.
+- `README.md`: baris versi v7 pada `Riwayat versi slide`.
 
 #### Changed
 
@@ -41,6 +44,9 @@ pada 2026-11-10.
 - `presentation/proposal/contents/slides.tex`: Daftar Pustaka untuk enam
   sumber yang dikutip di deck ditambahkan sebagai slide backup. Build 19
   halaman, 0 error, 0 overfull box, 0 underfull box.
+- Tabel celah diberi penanda `[1]`--`[6]` agar setiap studi terhubung ke
+  Daftar Pustaka; teks catatan “subset dari 25 sumber” tidak ditampilkan di
+  slide. Build tetap 19 halaman, 0 error, 0 overfull box.
 
 ### 2026-12-12
 
