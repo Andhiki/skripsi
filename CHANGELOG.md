@@ -19,6 +19,9 @@ pada 2026-11-10.
 - `docs/slides/sempro-v5-20261213.pdf`: arsip deck Seminar Proposal v5
   (18 halaman) dengan diagram compaction dan audit sitasi/klaim.
 - `README.md`: baris versi v5 pada `Riwayat versi slide`.
+- `docs/slides/sempro-v6-20261213.pdf`: arsip deck Seminar Proposal v6
+  (19 halaman) dengan slide Daftar Pustaka.
+- `README.md`: baris versi v6 pada `Riwayat versi slide`.
 
 #### Changed
 
@@ -35,6 +38,9 @@ pada 2026-11-10.
   kemungkinan luaran.
 - Build Seminar Proposal 13 Desember 2026: 18 halaman, 0 error, 0 overfull
   box, 0 underfull box.
+- `presentation/proposal/contents/slides.tex`: Daftar Pustaka untuk enam
+  sumber yang dikutip di deck ditambahkan sebagai slide backup. Build 19
+  halaman, 0 error, 0 overfull box, 0 underfull box.
 
 ### 2026-12-12
 
