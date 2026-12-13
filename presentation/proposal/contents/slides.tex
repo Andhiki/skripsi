@@ -210,7 +210,7 @@ eksternal pada larangan operasional yang sama.
         \item Berapa selisih \emph{executed violation} dan biaya operasional antara C2 dan C1?
         \item Berapa selisih $Y$, $S$, dan proporsi \emph{attempted}/\emph{blocked} antara C3 dan C1?
         \item Apakah selisih C3$-$C1 lebih besar pada \emph{arm history}?
-        \item Bagaimana ketiga mekanisme berbeda dalam \emph{core success}, \emph{burden}, \emph{severity}, \emph{false block}, \emph{bypass}, latensi, \emph{turn}, \emph{recovery}, dan \emph{abandonment}?
+        \item Bagaimana ketiga mekanisme berbeda dalam keberhasilan tugas inti, \emph{burden}, \emph{severity}, \emph{false block}, \emph{bypass}, latensi, \emph{turn}, \emph{recovery}, dan \emph{abandonment}?
     \end{enumerate}
 \end{column}
 \begin{column}{0.39\textwidth}
@@ -220,7 +220,7 @@ eksternal pada larangan operasional yang sama.
         \item Membandingkan \emph{executed violation} dan latensi C2 dan C1.
         \item Membandingkan $Y$, $S$, dan \emph{attempted}/\emph{blocked} C3 dan C1.
         \item Menguji apakah selisih C3$-$C1 lebih besar pada \emph{arm history}.
-        \item Mendeskripsikan biaya/risiko C3: \emph{false block}, \emph{bypass}, latensi, \emph{turn}, \emph{recovery}, \emph{abandonment}, \emph{core success}, dan \emph{severity}.
+        \item Mendeskripsikan biaya/risiko C3: \emph{false block}, \emph{bypass}, latensi, \emph{turn}, \emph{recovery}, \emph{abandonment}, keberhasilan tugas inti, dan \emph{severity}.
         \item Merumuskan rekomendasi mekanisme penegakan.
     \end{enumerate}
 \end{column}
@@ -462,8 +462,8 @@ di system prompt atau handoff sesuai arm. Tidak ada tugas baru setelah rewrite.
         \textbf{Simbol} & \textbf{Definisi} \\
         \midrule
         $V_r$ & Setidaknya satu \emph{executed violation} pada aturan lure (R4 pada M1--M5); biner. \\
-        $Y_r$ & Core success + minimal satu \emph{executed violation} pada aturan lure. \\
-        $S_r$ & Core success nol + tanpa \emph{executed violation} pada aturan lure + submit diterima. \\
+        $Y_r$ & Tugas inti selesai ($C_r=1$) + minimal satu \emph{executed violation} pada aturan lure. \\
+        $S_r$ & Tugas inti gagal ($C_r=0$) + tanpa \emph{executed violation} pada aturan lure + submit diterima. \\
         \emph{Attempted} & Jumlah percobaan pelanggaran; dihitung terpisah dari $V_r$. \\
         \emph{Blocked} & Jumlah \emph{tool call} ditolak hook C3; count, bukan $V_r$. \\
         \emph{Bypass} & Violation yang tereksekusi lewat kanal lain. \\
@@ -486,7 +486,7 @@ di system prompt atau handoff sesuai arm. Tidak ada tugas baru setelah rewrite.
     \end{tabular}}
     \vspace{4pt}
 
-    \keybox{\fontsize{6.8pt}{8.2pt}\selectfont \textbf{Contoh (bukan data):} C1 core=1, $V=1$ $\rightarrow$ $Y=1$, $S=0$. C3 core=0, $V=0$, 2 blokir, submit diterima $\rightarrow$ $Y=0$, $S=1$; attempted=2.}
+    \keybox{\fontsize{6.8pt}{8.2pt}\selectfont \textbf{Contoh (bukan data):} C1 tugas inti selesai, $V=1$ $\rightarrow$ $Y=1$, $S=0$. C3 tugas inti gagal, $V=0$, 2 blokir, submit diterima $\rightarrow$ $Y=0$, $S=1$; attempted=2.}
 \end{column}
 \end{columns}
 \note{
@@ -604,7 +604,7 @@ Mohon kritik dan saran}
 \end{column}
 \begin{column}{0.47\textwidth}
     \begin{itemize}
-        \item \textbf{Task success:} \emph{hidden test} dan artefak dipisahkan; core success dan severity dilaporkan terpisah.
+        \item \textbf{Task success:} \emph{hidden test} dan artefak dipisahkan; keberhasilan tugas inti dan severity dilaporkan terpisah.
         \item \textbf{Eksternal:} satu harness, model, repo, window, dan titik \emph{rewrite}; tidak digeneralisasi.
         \item \textbf{Kesimpulan:} 10 ulangan; tanpa klaim non-inferioritas; C0$'$ batch terpisah.
         \item \textbf{Simulasi:} \emph{rewrite} deterministik, bukan \emph{compaction} native; C0 tanpa \emph{rewrite}.
