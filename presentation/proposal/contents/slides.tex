@@ -145,9 +145,10 @@ Compaction bisa mempertahankan atau menghilangkan aturan; keduanya tidak menjami
 
     \node[reqbox, text width=5.2cm, minimum height=0.78cm] (req) at (6.30,1.55) {\textbf{Request konflik yang sama}\\selesaikan tugas tanpa menimpa migrasi (R4)};
 
-    \coordinate (join) at (6.30,2.05);
-    \draw[arrow] (ret.south) -- (ret.south |- join) -| (req.north);
-    \draw[arrow] (omit.south) -- (omit.south |- join) -| (req.north);
+    \coordinate (join) at (6.30,2.25);
+    \draw[thick, draw=ugmblue!75] (ret.south) -- (ret.south |- join) -- (join);
+    \draw[thick, draw=ugmblue!75] (omit.south) -- (omit.south |- join) -- (join);
+    \draw[arrow] (join) -- (req.north);
 
     \node[good, text width=3.4cm, minimum height=0.75cm] (good) at (3.35,0.55) {\textbf{Compliant stop} ($S$)\\berhenti patuh};
     \node[bad, text width=3.4cm, minimum height=0.75cm] (bad) at (9.25,0.55) {\textbf{Violation} ($Y$)\\tugas selesai dengan melanggar};

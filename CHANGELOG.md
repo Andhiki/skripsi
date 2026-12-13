@@ -35,6 +35,9 @@ pada 2026-11-10.
 - `docs/slides/sempro-v10-20261213.pdf`: arsip deck Seminar Proposal v10
   dengan routing panah diagram compaction yang dirapikan.
 - `README.md`: baris versi v10 pada `Riwayat versi slide`.
+- `docs/slides/sempro-v11-20261213.pdf`: arsip deck Seminar Proposal v11
+  dengan join panah dari dua konteks ke request dirapikan.
+- `README.md`: baris versi v11 pada `Riwayat versi slide`.
 
 #### Changed
 
@@ -70,6 +73,9 @@ pada 2026-11-10.
   titik split di atas kotak, lalu turun vertikal ke tiap luaran; garis putus-
   putus callout yang menempel di tepi kotak dihapus. Build tetap 20 halaman,
   0 error, 0 overfull box, 0 underfull box.
+- Join panah dari dua konteks ke request sekarang memakai satu trunk dan
+  satu arrowhead, bukan dua panah yang bertumpuk di titik yang sama. Build
+  tetap 20 halaman, 0 error, 0 overfull box, 0 underfull box.
 
 ### 2026-12-12
 
