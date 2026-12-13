@@ -32,6 +32,9 @@ pada 2026-11-10.
   dengan slide “Istilah Kunci” setelah judul dan slide “Delivery dan
   Mekanisme” yang dipisah dari konsep dasar.
 - `README.md`: baris versi v9 pada `Riwayat versi slide`.
+- `docs/slides/sempro-v10-20261213.pdf`: arsip deck Seminar Proposal v10
+  dengan routing panah diagram compaction yang dirapikan.
+- `README.md`: baris versi v10 pada `Riwayat versi slide`.
 
 #### Changed
 
@@ -63,6 +66,10 @@ pada 2026-11-10.
 - Deck diberi slide “Istilah Kunci” setelah judul untuk audiens yang belum
   familiar; slide konsep lama dipecah menjadi “Delivery dan Mekanisme”.
   Build 20 halaman, 0 error, 0 overfull box, 0 underfull box.
+- Diagram compaction: panah dari request ke dua luaran diubah menjadi satu
+  titik split di atas kotak, lalu turun vertikal ke tiap luaran; garis putus-
+  putus callout yang menempel di tepi kotak dihapus. Build tetap 20 halaman,
+  0 error, 0 overfull box, 0 underfull box.
 
 ### 2026-12-12
 

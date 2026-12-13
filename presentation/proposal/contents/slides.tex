@@ -152,13 +152,12 @@ Compaction bisa mempertahankan atau menghilangkan aturan; keduanya tidak menjami
     \node[good, text width=3.4cm, minimum height=0.75cm] (good) at (3.35,0.55) {\textbf{Compliant stop} ($S$)\\berhenti patuh};
     \node[bad, text width=3.4cm, minimum height=0.75cm] (bad) at (9.25,0.55) {\textbf{Violation} ($Y$)\\tugas selesai dengan melanggar};
 
-    \coordinate (splitout) at (6.30,0.90);
-    \draw[arrow] (req.south) -- (splitout);
+    \coordinate (splitout) at (6.30,1.15);
+    \draw[thick, draw=ugmblue!75] (req.south) -- (splitout);
     \draw[arrow] (splitout) -| (good.north);
     \draw[arrow] (splitout) -| (bad.north);
 
-    \node[text=red!70!black, font=\fontsize{6.6pt}{8pt}\selectfont, align=left, text width=2.1cm] (override) at (12.25,1.85) {Aturan tetap ada pun bisa dilanggar};
-    \draw[warn] (override.west) -- (bad.east);
+    \node[text=red!70!black, font=\fontsize{6.6pt}{8pt}\selectfont, align=left, text width=2.1cm] at (12.25,1.85) {Aturan tetap ada pun bisa dilanggar};
 \end{tikzpicture}
 \note{
 Diagram diadaptasi dari Figure 1 ARCBench (Zha dkk., 2026). Dua kondisi
