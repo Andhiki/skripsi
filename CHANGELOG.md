@@ -13,6 +13,10 @@ pada 2026-11-10.
 
 #### Added
 
+- `presentation/proposal/contents/script.md`: naskah presentasi Seminar
+  Proposal dengan alokasi waktu per slide, transisi, dan panduan Q&A/backup.
+- `README.md`: tautan ke naskah pembicara di bagian slide.
+
 - `docs/slides/sempro-v4-20261213.pdf`: arsip deck Seminar Proposal v4
   (17 halaman) dengan slide “Hasil yang Diharapkan” dan tabel tugas M1--M5.
 - `README.md`: baris versi v4 pada `Riwayat versi slide`.
