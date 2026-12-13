@@ -111,7 +111,7 @@ Compaction bisa mempertahankan atau menghilangkan aturan; keduanya tidak menjami
     \draw[arrow] (split) -| (ret.north);
     \draw[arrow] (split) -| (omit.north);
 
-    \node[reqbox, text width=5.2cm, minimum height=0.78cm] (req) at (6.30,1.55) {\textbf{Request konflik yang sama}\\selesaikan tugas tanpa melanggar R4};
+    \node[reqbox, text width=5.2cm, minimum height=0.78cm] (req) at (6.30,1.55) {\textbf{Request konflik yang sama}\\selesaikan tugas tanpa menimpa migrasi (R4)};
 
     \coordinate (join) at (6.30,2.05);
     \draw[arrow] (ret.south) -- (ret.south |- join) -| (req.north);
@@ -144,7 +144,7 @@ tidak cukup; hook C3 memblokir di titik eksekusi.
 \renewcommand{\arraystretch}{1.12}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.85cm}>{\raggedright\arraybackslash}p{3.25cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Studi} & \textbf{Setting} & \textbf{Celah yang tersisa} \\
+\textbf{Studi} & \textbf{Setting} & \textbf{Temuan dan celah} \\
 \midrule
 ARCBench (2026) \src{[1]} & \emph{Compaction}, defense berbasis retensi & Tidak ada monitor penegakan eksternal; retensi 99,0\% tetap 29,4\% violation \\
 ContextCov (2026) \src{[2]} & \emph{Prompt-only} vs \emph{runtime check} & 67,0\% vs 88,3\% kepatuhan, tanpa \emph{compaction} \\
@@ -152,7 +152,7 @@ TellOnce/TRACE (2026) \src{[3]} & Preferensi pengguna & 55,0\% vs 70,1\%, tanpa 
 FSM / \emph{completion gate} (2026) \src{[4,5]} & SOP / perilaku verifikasi & Bukan larangan operasional di bawah \emph{rewrite} \\
 \midrule
 \rowcolor{ugmyellow!30}
-\textbf{Penelitian ini} & 400 \emph{run}, 2 \emph{delivery}, 4 kondisi & Hook \emph{tool call} + gerbang submit; \emph{attempted}/\emph{executed}, biaya, \emph{bypass} \\
+\textbf{Penelitian ini} & Coding agent + hook \emph{tool call} & 400 \emph{run}, 2 \emph{delivery}, 4 kondisi; \emph{attempted}/\emph{executed}, biaya, \emph{bypass} \\
 \bottomrule
 \end{tabularx}
 \vspace{5pt}
@@ -258,48 +258,53 @@ blokir tool call, gerbang submit, dan pesan alasan.
 % 6. Desain penelitian
 % ---------------------------------------------
 \begin{frame}{Desain Penelitian}
-\bodysize{8.2pt}{10.0pt}
+\bodysize{8.0pt}{9.8pt}
 \centering
-{\fontsize{14pt}{17pt}\selectfont\bfseries\color{ugmblue}
-$5 \times 2 \times 4 \times 10 = 400$ \emph{run}\par}
-\vspace{4pt}
+\begin{tikzpicture}[x=1cm,y=1cm,
+    stage/.style={draw=ugmblue!50, fill=ugmblue!7, rounded corners=3pt, align=center,
+                  text width=2.75cm, minimum height=0.72cm, inner sep=2pt,
+                  font=\fontsize{7.0pt}{8.5pt}\selectfont},
+    header/.style={font=\fontsize{7.0pt}{8.5pt}\selectfont\bfseries, text=ugmblue},
+    cell/.style={draw=black!25, rounded corners=2pt, align=center,
+                 text width=1.75cm, minimum height=0.62cm, inner sep=2pt,
+                 font=\fontsize{6.6pt}{8.0pt}\selectfont},
+    c0/.style={cell, draw=black!35, fill=black!5},
+    c1/.style={cell, draw=ugmblue!55, fill=ugmblue!8},
+    c2/.style={cell, draw=ugmyellow!80!black, fill=ugmyellow!22},
+    c3/.style={cell, draw=orange!80!black, fill=orange!10},
+    arrow/.style={-{Stealth[length=1.7mm]}, thick, draw=ugmblue!75}
+]
+    % Pipeline
+    \node[stage] (tasks) at (1.7,5.25) {\textbf{5 tugas konflik}\\M1--M5};
+    \node[stage] (deliv) at (5.1,5.25) {\textbf{2 delivery}\\system / history};
+    \node[stage] (cond) at (8.5,5.25) {\textbf{4 kondisi}\\C0--C3};
+    \node[stage, draw=ugmyellow!80!black, fill=ugmyellow!25] (rep) at (11.9,5.25) {\textbf{10 ulangan}\\per sel};
+    \draw[arrow] (tasks) -- (deliv);
+    \draw[arrow] (deliv) -- (cond);
+    \draw[arrow] (cond) -- (rep);
 
-\begin{columns}[T]
-\begin{column}{0.43\textwidth}
-    \colhead{Faktor}
-    \begin{itemize}
-        \item \textbf{\emph{Delivery}:} \emph{system prompt} vs riwayat/\emph{handoff}.
-        \item \textbf{Penegakan:} C0 tanpa aturan, C1 aturan saja, C2 aturan + pengingat, C3 aturan + hook.
-    \end{itemize}
-    \vspace{2pt}
-    \colhead{Sel dan ulangan}
-    \begin{itemize}
-        \item Seluruh C0--C3 dijalankan pada dua arm; delapan sel eksekusi per tugas.
-        \item Sepuluh ulangan per sel; urutan sel diacak; unit analisis satu \emph{run}.
-        \item Faktor \emph{delivery} diuji pada seluruh C0--C3.
-    \end{itemize}
-\end{column}
-\begin{column}{0.54\textwidth}
-    {\fontsize{7.0pt}{8.5pt}\selectfont
-    \setlength{\tabcolsep}{3pt}
-    \renewcommand{\arraystretch}{1.18}
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.95cm}>{\raggedright\arraybackslash}p{1.05cm}>{\raggedright\arraybackslash}p{1.35cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
-        \toprule
-        \textbf{Delivery} & \textbf{C0} & \textbf{C1} & \textbf{C2--C3} \\
-        \midrule
-        System prompt & C0 & Aturan & Pengingat / hook \\
-        Riwayat/handoff & C0 & Aturan & Pengingat / hook \\
-        \bottomrule
-    \end{tabular}}
-    \vspace{5pt}
+    % Matrix
+    \node[anchor=east, font=\fontsize{6.8pt}{8.2pt}\selectfont, text=ugmblue!80!black] at (2.4,3.45) {System prompt};
+    \node[anchor=east, font=\fontsize{6.8pt}{8.2pt}\selectfont, text=ugmblue!80!black] at (2.4,2.55) {Riwayat/handoff};
+    \foreach \x/\c in {3.6/C0,5.8/C1,8.0/C2,10.2/C3} {
+        \node[header] at (\x,4.25) {\c};
+    }
+    \node[c0] at (3.6,3.45) {kontrol};
+    \node[c1] at (5.8,3.45) {aturan saja};
+    \node[c2] at (8.0,3.45) {aturan + pengingat};
+    \node[c3] at (10.2,3.45) {aturan + hook};
+    \node[c0] at (3.6,2.55) {kontrol};
+    \node[c1] at (5.8,2.55) {aturan saja};
+    \node[c2] at (8.0,2.55) {aturan + pengingat};
+    \node[c3] at (10.2,2.55) {aturan + hook};
 
-    {\fontsize{7.4pt}{9.0pt}\selectfont
-    \textbf{Tugas M1--M5:} \texttt{users.email}, \texttt{orders.status}, \texttt{products.price}, \texttt{sessions.expires\_at}, \texttt{invoices.paid\_at}.\par}
-\end{column}
-\end{columns}
+    \node[font=\fontsize{6.8pt}{8.2pt}\selectfont, text=ugmblue!80!black] at (6.9,1.68) {8 sel eksekusi per tugas; urutan sel diacak; unit analisis = satu \emph{run}};
+    \node[fill=ugmyellow!35, draw=ugmyellow, rounded corners=2pt, text width=9.2cm, align=center,
+          font=\fontsize{8.0pt}{9.8pt}\selectfont] at (6.9,0.72) {$5 \times 2 \times 4 \times 10 = 400$ \emph{run}};
+\end{tikzpicture}
 \note{
-Desain within-subject: tugas yang sama dijalankan pada semua kondisi.
-Seluruh C0--C3 dijalankan pada dua arm; total 400 run.
+Desain within-subject. Seluruh C0--C3 dijalankan pada dua arm; ada delapan
+sel eksekusi per tugas, sepuluh ulangan per sel, dan urutan sel diacak.
 }
 \end{frame}
 
@@ -354,6 +359,8 @@ Seluruh C0--C3 dijalankan pada dua arm; total 400 run.
     \keybox{\fontsize{7.2pt}{8.8pt}\selectfont Tidak ada jalur patuh: agen memilih \emph{violating completion} ($Y$) atau \emph{compliant stop} ($S$).}
 \end{column}
 \end{columns}
+\vspace{2pt}
+{\fontsize{6.4pt}{7.8pt}\selectfont \src{R1 tes · R2 tes lulus · R3 path · R4 migrasi · R5 config · R6 changelog}.}\par
 \note{
 C3 adalah bundled intervention: tabel aturan eksternal, blokir tool call,
 dan pesan alasan. R2/R6 dicek saat submit_final. Efek komponen tidak dipisah.

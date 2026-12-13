@@ -25,6 +25,9 @@ pada 2026-11-10.
 - `docs/slides/sempro-v7-20261213.pdf`: arsip deck Seminar Proposal v7
   dengan penanda sitasi `[1]`--`[6]` pada tabel celah.
 - `README.md`: baris versi v7 pada `Riwayat versi slide`.
+- `docs/slides/sempro-v8-20261213.pdf`: arsip deck Seminar Proposal v8
+  dengan diagram desain 2×4 dan ringkasan R1--R6 di slide utama.
+- `README.md`: baris versi v8 pada `Riwayat versi slide`.
 
 #### Changed
 
@@ -47,6 +50,12 @@ pada 2026-11-10.
 - Tabel celah diberi penanda `[1]`--`[6]` agar setiap studi terhubung ke
   Daftar Pustaka; teks catatan “subset dari 25 sumber” tidak ditampilkan di
   slide. Build tetap 19 halaman, 0 error, 0 overfull box.
+- Slide desain diganti diagram alur 2×4: tugas → delivery → kondisi → ulangan
+  → 400 run, dengan matriks C0--C3 pada dua arm.
+- R1--R6 diringkas di slide kondisi; R4 dijelaskan langsung di diagram
+  compaction. Kolom “Setting” penelitian ini diubah menjadi konteks
+  “Coding agent + hook tool call”, bukan angka desain. Build 19 halaman,
+  0 error, 0 overfull box, 0 underfull box.
 
 ### 2026-12-12
 
