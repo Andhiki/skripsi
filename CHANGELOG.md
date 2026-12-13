@@ -16,6 +16,9 @@ pada 2026-11-10.
 - `docs/slides/sempro-v4-20261213.pdf`: arsip deck Seminar Proposal v4
   (17 halaman) dengan slide “Hasil yang Diharapkan” dan tabel tugas M1--M5.
 - `README.md`: baris versi v4 pada `Riwayat versi slide`.
+- `docs/slides/sempro-v5-20261213.pdf`: arsip deck Seminar Proposal v5
+  (18 halaman) dengan diagram compaction dan audit sitasi/klaim.
+- `README.md`: baris versi v5 pada `Riwayat versi slide`.
 
 #### Changed
 
@@ -24,7 +27,13 @@ pada 2026-11-10.
   capaian; status penelitian dipindah ke slide backup tanpa tanggal.
 - Slide kondisi kini menampilkan tabel M1--M5 beserta pola konflik yang sama,
   bukan hanya penjelasan konflik secara umum.
-- Build Seminar Proposal 13 Desember 2026: 17 halaman, 0 error, 0 overfull
+- Audit deck: sitasi ARCBench diperbaiki dari “Zhang dkk.” menjadi
+  “Zha dkk.”; definisi $V_r$/$Y_r$/$S_r$ dipertegas pada aturan lure tugas;
+  bundel C3 diselaraskan dengan submitted; arah interaksi tidak lagi diklaim.
+- Diagram alur compaction ditambahkan dan diadaptasi dari Figure 1 ARCBench
+  untuk menunjukkan aturan yang tetap ada, aturan yang hilang, dan dua
+  kemungkinan luaran.
+- Build Seminar Proposal 13 Desember 2026: 18 halaman, 0 error, 0 overfull
   box, 0 underfull box.
 
 ### 2026-12-12

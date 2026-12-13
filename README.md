@@ -25,6 +25,7 @@ Workflow otomatis menambahkan `sidang-skripsi.pdf` begitu folder
 
 | Versi | Tanggal | Seminar Proposal | Seminar Hasil | Catatan |
 | --- | --- | --- | --- | --- |
+| v5 | 2026-12-13 | [PDF](docs/slides/sempro-v5-20261213.pdf) | -- | Diagram compaction + audit sitasi; 18 slide |
 | v4 | 2026-12-13 | [PDF](docs/slides/sempro-v4-20261213.pdf) | -- | Hasil yang diharapkan + tabel M1--M5; 17 slide |
 | v3 | 2026-12-12 | [PDF](docs/slides/sempro-v3-20261212.pdf) | -- | Sempro disamakan dengan PDF submitted 68 halaman; 16 slide |
 | v2 | 2026-12-12 | [PDF](docs/slides/sempro-v2-20261212.pdf) | [PDF](docs/slides/semhas-v2-20261212.pdf) | Tata letak padat: 15 dan 17 slide |

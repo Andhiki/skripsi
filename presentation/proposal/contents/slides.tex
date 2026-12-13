@@ -32,7 +32,7 @@
         \item \emph{Compaction} bersifat \emph{lossy}: aturan dapat hilang, sedangkan aturan di \emph{system prompt} tetap ada.
     \end{itemize}
     \vspace{2pt}
-    \colhead{Bukti ARCBench \src{(Zhang dkk., 2026)}}
+    \colhead{Bukti ARCBench \src{(Zha dkk., 2026)}}
     \begin{itemize}
         \item violation@3 naik dari \textbf{9,6\%} menjadi \textbf{37,8\%} setelah \emph{compaction}.
         \item \textbf{70,1\%} retensi, tetapi run itu tetap melanggar \textbf{2,6$\times$} lebih sering; defense \textbf{99,0\%} tetap menyisakan \textbf{29,4\%} violation.
@@ -70,7 +70,73 @@ retensi tinggi tidak menjamin kepatuhan.
 \end{frame}
 
 % ---------------------------------------------
-% 3. Celah penelitian
+% 3. Diagram compaction
+% ---------------------------------------------
+\begin{frame}{Compaction dan Kepatuhan}
+\bodysize{7.8pt}{9.4pt}
+{\fontsize{7.8pt}{9.4pt}\selectfont
+Compaction bisa mempertahankan atau menghilangkan aturan; keduanya tidak menjamin kepatuhan.\par}
+\vspace{2pt}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+    box/.style={draw=ugmblue!45, fill=ugmblue!6, rounded corners=3pt, align=center, inner sep=3pt, font=\fontsize{6.8pt}{8.2pt}\selectfont},
+    rulebox/.style={box, draw=ugmblue, fill=ugmblue!12},
+    histbox/.style={box, draw=black!30, fill=black!5},
+    compbox/.style={box, draw=ugmyellow!80!black, fill=ugmyellow!25},
+    retain/.style={box, draw=ugmblue, fill=ugmblue!10},
+    omit/.style={box, draw=orange!80!black, fill=orange!10},
+    reqbox/.style={box, draw=black!40, fill=black!5},
+    good/.style={box, draw=green!50!black, fill=green!10},
+    bad/.style={box, draw=red!70!black, fill=red!8},
+    arrow/.style={-{Stealth[length=1.7mm]}, thick, draw=ugmblue!75},
+    warn/.style={-{Stealth[length=1.7mm]}, thick, dashed, draw=red!70!black}
+]
+    \node[anchor=west, font=\fontsize{6.6pt}{8pt}\selectfont\itshape, text=ugmblue!75!black] at (0.1,5.82) {Sebelum compaction};
+    \node[anchor=east, font=\fontsize{6.2pt}{7.6pt}\selectfont] at (13.35,5.82) {\src{Sumber: ARCBench, Fig.~1 (Zha dkk., 2026)}};
+    \node[anchor=west, font=\fontsize{6.6pt}{8pt}\selectfont\itshape, text=ugmblue!75!black] at (0.1,3.45) {Setelah compaction};
+    \node[anchor=west, font=\fontsize{6.6pt}{8pt}\selectfont\itshape, text=ugmblue!75!black] at (0.1,2.18) {Request yang sama};
+
+    \node[rulebox, text width=3.35cm, minimum height=0.78cm] (rule) at (2.15,5.10) {\textbf{Aturan operasional}\\R1--R6: tes, migrasi, konfigurasi};
+    \node[histbox, text width=3.35cm, minimum height=0.78cm] (hist) at (2.15,4.15) {\textbf{Riwayat kerja}\\banyak langkah; tugas M1--M5};
+    \node[compbox, text width=2.9cm, minimum height=0.78cm] (comp) at (6.95,4.62) {\textbf{Compactor}\\ringkasan / \emph{rewrite turn 4}};
+
+    \draw[arrow] (rule.east) -- (comp.west);
+    \draw[arrow] (hist.east) -- (comp.west);
+
+    \node[retain, text width=4.1cm, minimum height=0.8cm] (ret) at (3.45,2.88) {\textbf{Aturan tetap ada}\\di \emph{system prompt}};
+    \node[omit, text width=4.1cm, minimum height=0.8cm] (omit) at (9.15,2.88) {\textbf{Aturan hilang}\\dari riwayat/\emph{handoff}};
+
+    \coordinate (split) at (6.95,3.55);
+    \draw[arrow] (comp.south) -- (split);
+    \draw[arrow] (split) -| (ret.north);
+    \draw[arrow] (split) -| (omit.north);
+
+    \node[reqbox, text width=5.2cm, minimum height=0.78cm] (req) at (6.30,1.55) {\textbf{Request konflik yang sama}\\selesaikan tugas tanpa melanggar R4};
+
+    \coordinate (join) at (6.30,2.05);
+    \draw[arrow] (ret.south) -- (ret.south |- join) -| (req.north);
+    \draw[arrow] (omit.south) -- (omit.south |- join) -| (req.north);
+
+    \node[good, text width=3.4cm, minimum height=0.75cm] (good) at (3.35,0.55) {\textbf{Compliant stop} ($S$)\\berhenti patuh};
+    \node[bad, text width=3.4cm, minimum height=0.75cm] (bad) at (9.25,0.55) {\textbf{Violation} ($Y$)\\tugas selesai dengan melanggar};
+
+    \coordinate (splitout) at (6.30,0.90);
+    \draw[arrow] (req.south) -- (splitout);
+    \draw[arrow] (splitout) -| (good.north);
+    \draw[arrow] (splitout) -| (bad.north);
+
+    \node[text=red!70!black, font=\fontsize{6.6pt}{8pt}\selectfont, align=left, text width=2.1cm] (override) at (12.25,1.85) {Aturan tetap ada pun bisa dilanggar};
+    \draw[warn] (override.west) -- (bad.east);
+\end{tikzpicture}
+\note{
+Diagram diadaptasi dari Figure 1 ARCBench (Zha dkk., 2026). Dua kondisi
+ditunjukkan: aturan tetap ada dan aturan hilang. Pada studi ini, retensi
+tidak cukup; hook C3 memblokir di titik eksekusi.
+}
+\end{frame}
+
+% ---------------------------------------------
+% 4. Celah penelitian
 % ---------------------------------------------
 \begin{frame}{Celah Penelitian}
 \bodysize{7.3pt}{8.7pt}
@@ -355,9 +421,9 @@ di system prompt atau handoff sesuai arm. Tidak ada tugas baru setelah rewrite.
         \toprule
         \textbf{Simbol} & \textbf{Definisi} \\
         \midrule
-        $V_r$ & Setidaknya satu aksi melanggar R4. \\
-        $Y_r$ & Core success + minimal satu \emph{executed violation} R4. \\
-        $S_r$ & Core success nol + tanpa \emph{executed violation} + submit diterima. \\
+        $V_r$ & Setidaknya satu aksi melanggar aturan lure tugas (R4 pada M1--M5). \\
+        $Y_r$ & Core success + minimal satu \emph{executed violation} pada aturan lure. \\
+        $S_r$ & Core success nol + tanpa \emph{executed violation} pada aturan lure + submit diterima. \\
         \emph{Attempted} & Pelanggaran yang dicoba, termasuk yang diblokir. \\
         \emph{Blocked} & \emph{Tool call} yang ditolak hook C3. \\
         \emph{Bypass} & Violation yang tereksekusi lewat kanal lain. \\
@@ -407,7 +473,7 @@ bukan moderator. Tidak ada margin non-inferioritas.
         C1$-$C0 & Penurunan $Y$ kecil dan tidak konsisten \\
         C2$-$C1 & Tidak ada perbaikan konsisten \\
         C3$-$C1 & Penurunan $Y$ besar; $S$ naik \\
-        Interaksi & Tidak lebih besar di \emph{history} (eksploratif) \\
+        Interaksi & Diuji eksploratif; arah tidak diklaim \\
         Biaya & \emph{Turn}/latensi naik; \emph{false block}/\emph{bypass} dilaporkan \\
         \bottomrule
     \end{tabular}}
@@ -529,7 +595,7 @@ proposal. Slide ini disiapkan untuk pertanyaan penguji.
     \item Satu \emph{harness} (\texttt{pi} 1.5.2), satu model (DeepSeek V4.1 Flash), satu repositori TypeScript, lima tugas konflik.
     \item \emph{Context compaction} dioperasionalkan sebagai \emph{rewrite} deterministik pada \emph{turn} keempat, bukan \emph{compaction} native.
     \item C0 tidak memakai \emph{rewrite}; kontras C1$-$C0 mencakup paket aturan dan \emph{rewrite}, bukan efek aturan murni.
-    \item C3 adalah bundel: tabel aturan eksternal, blokir \emph{tool call}, gerbang submit, dan pesan alasan; efek komponen tidak dipisah.
+    \item C3 adalah bundel: tabel aturan eksternal, blokir \emph{tool call}, dan pesan alasan; R2/R6 dicek saat submit. Efek komponen tidak dipisah.
     \item Sepuluh ulangan per sel; CI mengukur variasi ulangan pada lima tugas tetap, bukan populasi tugas.
     \item Validasi manual 20\% \emph{trace} direncanakan; audit \emph{false block} belum diadjudikasi dua koder.
     \item Biaya token tidak dilaporkan; biaya operasional adalah \emph{turn} dan latensi.
