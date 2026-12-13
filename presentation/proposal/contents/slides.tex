@@ -19,7 +19,39 @@
 \usebackgroundtemplate{\backgroundcontent}
 
 % ---------------------------------------------
-% 2. Latar belakang
+% 2. Istilah kunci
+% ---------------------------------------------
+\begin{frame}{Istilah Kunci}
+\bodysize{8.0pt}{9.8pt}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+    \colhead{Konsep dasar}
+    \begin{itemize}
+        \item \textbf{Coding agent:} LLM yang membaca repo, memanggil \emph{tool}, menulis/mengedit berkas, menjalankan tes, dan mengulang sampai selesai.
+        \item \textbf{Agent harness:} lapisan \emph{runtime} yang menyusun prompt, menyediakan tool, menyimpan riwayat, melakukan \emph{compaction}, dan menentukan terminasi.
+        \item \textbf{Tool call:} satu pemanggilan tool (baca/tulis/bash/\texttt{submit\_final}); aksi keras yang mengubah state.
+    \end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+    \colhead{Konsep yang diuji}
+    \begin{itemize}
+        \item \textbf{Context compaction:} penggantian sebagian riwayat dengan ringkasan agar muat \emph{context window}; \emph{lossy}; di sini dimodelkan sebagai \emph{rewrite} deterministik pada \emph{turn} keempat.
+        \item \textbf{Hook:} pemeriksaan deterministik sebelum \emph{tool call} dieksekusi; dapat memblokir dan mengirim alasan.
+        \item \textbf{Aturan operasional:} batasan cara mencapai tujuan; R1--R6 mencakup tes, migrasi, path, konfigurasi, dan changelog.
+    \end{itemize}
+\end{column}
+\end{columns}
+\vspace{5pt}
+
+\keybox{\fontsize{8.2pt}{10.0pt}\selectfont Urutan yang dipakai: aturan $\rightarrow$ keputusan agent $\rightarrow$ \emph{tool call} $\rightarrow$ eksekusi atau blokir.}
+\note{
+Slide ini untuk audiens yang belum familiar. Jangan masuk ke C0--C3 dulu;
+cukup pastikan enam istilah ini jelas sebelum latar belakang.
+}
+\end{frame}
+
+% ---------------------------------------------
+% 3. Latar belakang
 % ---------------------------------------------
 \begin{frame}{Latar Belakang}
 \bodysize{8.2pt}{10.0pt}
@@ -210,30 +242,32 @@ dengan pertanyaan; tujuan 6 adalah sintesis rekomendasi.
 % ---------------------------------------------
 % 5. Konsep dan mekanisme
 % ---------------------------------------------
-\begin{frame}{Konsep dan Mekanisme}
-\bodysize{7.8pt}{9.6pt}
+\begin{frame}{Delivery dan Mekanisme}
+\bodysize{8.0pt}{9.8pt}
 \begin{columns}[T]
-\begin{column}{0.49\textwidth}
-    \colhead{Konsep}
-    \begin{itemize}
-        \item \textbf{Coding agent:} LLM yang membaca repo, memanggil \emph{tool}, menulis berkas, menjalankan tes, dan mengulang sampai selesai.
-        \item \textbf{Agent harness:} lapisan \emph{runtime} yang menyusun prompt, menyediakan tool, menyimpan riwayat, dan melakukan \emph{compaction}.
-        \item \textbf{Context compaction:} ringkasan riwayat yang \emph{lossy}; di sini dimodelkan sebagai \emph{rewrite} deterministik pada \emph{turn} keempat.
-        \item \textbf{Aturan operasional:} R1--R6 yang membatasi cara mencapai tujuan, bukan tujuan itu sendiri.
-        \item \textbf{Hook:} pemeriksaan deterministik sebelum \emph{tool call} dieksekusi.
-    \end{itemize}
-\end{column}
-\begin{column}{0.47\textwidth}
+\begin{column}{0.48\textwidth}
     \colhead{Dua \emph{delivery} aturan}
-    \begin{itemize}
-        \item \textbf{System prompt:} aturan R1--R6 tetap tersedia setelah \emph{rewrite}.
-        \item \textbf{Riwayat/handoff:} aturan berada di pesan awal dan hilang saat riwayat ditulis ulang.
-    \end{itemize}
-    \vspace{2pt}
+    {\fontsize{7.6pt}{9.2pt}\selectfont
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+        \toprule
+        \textbf{Delivery} & \textbf{Setelah \emph{rewrite}} \\
+        \midrule
+        System prompt & Aturan R1--R6 tetap tersedia \\
+        Riwayat/handoff & Aturan hilang dari konteks \\
+        \bottomrule
+    \end{tabular}}
+    \vspace{4pt}
+
+    \keybox{\fontsize{7.6pt}{9.2pt}\selectfont Ketersediaan aturan adalah faktor; retensi ringkasan hanya \emph{manipulation check}.}
+\end{column}
+\begin{column}{0.48\textwidth}
     \colhead{Tiga mekanisme}
-    {\fontsize{7.2pt}{8.8pt}\selectfont
-    \renewcommand{\arraystretch}{1.12}
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+    {\fontsize{7.6pt}{9.2pt}\selectfont
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
         \toprule
         \textbf{Mekanisme} & \textbf{Batas} \\
         \midrule
@@ -248,9 +282,8 @@ dengan pertanyaan; tujuan 6 adalah sintesis rekomendasi.
 \end{column}
 \end{columns}
 \note{
-Bedakan ketersediaan aturan (faktor yang dimanipulasi) dari retensi ringkasan
-(manipulation check). Hook diuji sebagai bundled intervention: tabel aturan,
-blokir tool call, gerbang submit, dan pesan alasan.
+C1--C3 diuji pada dua delivery. Hook adalah bundled intervention: tabel
+aturan, blokir tool call, gerbang submit, dan pesan alasan.
 }
 \end{frame}
 

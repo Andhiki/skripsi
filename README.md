@@ -25,6 +25,7 @@ Workflow otomatis menambahkan `sidang-skripsi.pdf` begitu folder
 
 | Versi | Tanggal | Seminar Proposal | Seminar Hasil | Catatan |
 | --- | --- | --- | --- | --- |
+| v9 | 2026-12-13 | [PDF](docs/slides/sempro-v9-20261213.pdf) | -- | Istilah kunci di awal + Delivery/Mekanisme; 20 slide |
 | v8 | 2026-12-13 | [PDF](docs/slides/sempro-v8-20261213.pdf) | -- | Diagram desain 2×4 + R1--R6 di main; 19 slide |
 | v7 | 2026-12-13 | [PDF](docs/slides/sempro-v7-20261213.pdf) | -- | Penanda sitasi [1]--[6] di tabel; 19 slide |
 | v6 | 2026-12-13 | [PDF](docs/slides/sempro-v6-20261213.pdf) | -- | Daftar Pustaka; 19 slide |

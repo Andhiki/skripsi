@@ -28,6 +28,10 @@ pada 2026-11-10.
 - `docs/slides/sempro-v8-20261213.pdf`: arsip deck Seminar Proposal v8
   dengan diagram desain 2×4 dan ringkasan R1--R6 di slide utama.
 - `README.md`: baris versi v8 pada `Riwayat versi slide`.
+- `docs/slides/sempro-v9-20261213.pdf`: arsip deck Seminar Proposal v9
+  dengan slide “Istilah Kunci” setelah judul dan slide “Delivery dan
+  Mekanisme” yang dipisah dari konsep dasar.
+- `README.md`: baris versi v9 pada `Riwayat versi slide`.
 
 #### Changed
 
@@ -56,6 +60,9 @@ pada 2026-11-10.
   compaction. Kolom “Setting” penelitian ini diubah menjadi konteks
   “Coding agent + hook tool call”, bukan angka desain. Build 19 halaman,
   0 error, 0 overfull box, 0 underfull box.
+- Deck diberi slide “Istilah Kunci” setelah judul untuk audiens yang belum
+  familiar; slide konsep lama dipecah menjadi “Delivery dan Mekanisme”.
+  Build 20 halaman, 0 error, 0 overfull box, 0 underfull box.
 
 ### 2026-12-12
 
