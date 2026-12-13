@@ -42,6 +42,11 @@ pada 2026-11-10.
 - `docs/slides/sempro-v11-20261213.pdf`: arsip deck Seminar Proposal v11
   dengan join panah dari dua konteks ke request dirapikan.
 - `README.md`: baris versi v11 pada `Riwayat versi slide`.
+- `docs/slides/sempro-v12-20261213.pdf`: arsip deck Seminar Proposal v12
+  dengan contoh pembacaan V/Y/S dan pemisahan count dari indikator biner.
+- `README.md`: baris versi v12 pada `Riwayat versi slide`.
+- `presentation/proposal/contents/script.md`: bagian metrik diperbarui
+  untuk menjelaskan V biner, Y=C×V, S=(1−C)(1−V)u, dan count attempted/blocked.
 
 #### Changed
 
@@ -80,6 +85,10 @@ pada 2026-11-10.
 - Join panah dari dua konteks ke request sekarang memakai satu trunk dan
   satu arrowhead, bukan dua panah yang bertumpuk di titik yang sama. Build
   tetap 20 halaman, 0 error, 0 overfull box, 0 underfull box.
+- Slide metrik: $V_r$ ditegaskan sebagai **executed violation** dan biner;
+  attempted/blocked disebut sebagai count terpisah; contoh pembacaan
+  C1/C3 ditambahkan, menggantikan keybox estimasi. Build 20 halaman,
+  0 error, 0 overfull box, 0 underfull box.
 
 ### 2026-12-12
 
