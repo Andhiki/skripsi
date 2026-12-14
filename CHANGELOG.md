@@ -11,12 +11,22 @@ pada 2026-11-10.
 
 ### 2026-12-14
 
+#### Added
+
+- `docs/slides/sempro-v15-20261214.pdf`: arsip deck Seminar Proposal v15
+  dengan jadwal November 2026--Februari 2027 sesuai tabel submitted.
+- `README.md`: baris versi v15 pada `Riwayat versi slide`.
+
 #### Changed
 
 - `presentation/proposal/contents/script.md`: istilah “core” diselaraskan
   menjadi “tugas inti (core task success)”; contoh pembacaan V/C/Y/S
   ditambahkan; notasi kontras C1−C0 dan interaksi diperjelas sebagai
-  selisih, bukan rentang. Tidak ada perubahan pada deck atau PDF.
+  selisih, bukan rentang.
+- `presentation/proposal/contents/slides.tex`: kolom **Feb 2027**
+  ditambahkan; baris “Revisi akhir dan persiapan seminar” dipindah ke
+  Jan--Feb agar sama dengan tabel 4.1 submitted. Script jadwal juga
+  disesuaikan. Build 20 halaman, 0 error, 0 overfull box, 0 underfull box.
 
 ### 2026-12-13
 

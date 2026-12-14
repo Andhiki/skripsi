@@ -186,9 +186,9 @@ Indikator capaiannya: desain dan instrumen siap, pilot memastikan konflik terpic
 
 ## 13. Jadwal Penelitian (17:45--18:30)
 
-Jadwalnya November 2026 sampai Januari 2027.
+Jadwalnya November 2026 sampai Februari 2027, mengikuti tabel submitted.
 
-November untuk literatur, pembekuan desain, revisi instrumen, pilot, dan kalibrasi. Desember untuk kalibrasi protokol baru dan eksperimen utama 400 run. Januari untuk analisis, penulisan, dan persiapan seminar.
+November untuk literatur, pembekuan desain, revisi instrumen, pilot, dan kalibrasi. Desember untuk kalibrasi protokol baru dan eksperimen utama 400 run. Januari untuk analisis dan penulisan. Februari untuk revisi akhir dan persiapan seminar.
 
 Status per proposal submitted: gate, pilot, dan studi utama 400 run sudah dijalankan. Hasil lengkapnya dilaporkan di skripsi, bukan di proposal ini. Sisa pekerjaannya validasi manual 20 persen trace dan review pembimbing.
 
