@@ -9,6 +9,15 @@ pada 2026-11-10.
 
 ## Unreleased
 
+### 2026-12-14
+
+#### Changed
+
+- `presentation/proposal/contents/script.md`: istilah “core” diselaraskan
+  menjadi “tugas inti (core task success)”; contoh pembacaan V/C/Y/S
+  ditambahkan; notasi kontras C1−C0 dan interaksi diperjelas sebagai
+  selisih, bukan rentang. Tidak ada perubahan pada deck atau PDF.
+
 ### 2026-12-13
 
 #### Added
