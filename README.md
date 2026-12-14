@@ -46,7 +46,7 @@ Workflow otomatis menambahkan `sidang-skripsi.pdf` begitu folder
 
 Arsip PDF lama tidak ditimpa. Sumber tiap versi tersimpan di riwayat git:
 v1 pada `e8e4ffe`; v2 pada `c482d8e` (Sempro) dan `07b839f` (Semhas);
-v3 pada `966581f`; v4 pada `496dabd`; v5 pada `86ead4a`; v6 pada `688c625`; v7 pada `216999a`; v8 pada `fca8285`; v9 pada `88ea369`; v10 pada `52f3de8`; v11 pada `a7d6056`; v12 pada `0835e20`; v13 pada `8ec43e7`; v14 pada `a5a882e`; v15 pada `3b72926`; v16 pada `25096df`.
+v3 pada `966581f`; v4 pada `496dabd`; v5 pada `86ead4a`; v6 pada `688c625`; v7 pada `216999a`; v8 pada `fca8285`; v9 pada `88ea369`; v10 pada `52f3de8`; v11 pada `a7d6056`; v12 pada `0835e20`; v13 pada `8ec43e7`; v14 pada `a5a882e`; v15 pada `3b72926`; v16 pada `25096df`; v17 pada `2156e1f`.
 
 ## Riwayat versi manuskrip
 
