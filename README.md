@@ -26,6 +26,7 @@ Workflow otomatis menambahkan `sidang-skripsi.pdf` begitu folder
 
 | Versi | Tanggal | Seminar Proposal | Seminar Hasil | Catatan |
 | --- | --- | --- | --- | --- |
+| v17 | 2026-12-14 | [PDF](docs/slides/sempro-v17-20261214.pdf) | -- | Nomor halaman tanpa total; 20 slide |
 | v16 | 2026-12-14 | [PDF](docs/slides/sempro-v16-20261214.pdf) | -- | Nomor halaman; 20 slide |
 | v15 | 2026-12-14 | [PDF](docs/slides/sempro-v15-20261214.pdf) | -- | Jadwal Nov 2026--Feb 2027 sesuai tabel submitted; 20 slide |
 | v14 | 2026-12-13 | [PDF](docs/slides/sempro-v14-20261213.pdf) | -- | Notasi kontras diperjelas; 20 slide |

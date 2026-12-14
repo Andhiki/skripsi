@@ -19,6 +19,9 @@ pada 2026-11-10.
 - `docs/slides/sempro-v16-20261214.pdf`: arsip deck Seminar Proposal v16
   dengan nomor halaman pada frame konten.
 - `README.md`: baris versi v16 pada `Riwayat versi slide`.
+- `docs/slides/sempro-v17-20261214.pdf`: arsip deck Seminar Proposal v17
+  dengan nomor halaman tanpa format `n/20`.
+- `README.md`: baris versi v17 pada `Riwayat versi slide`.
 
 #### Changed
 
@@ -30,9 +33,11 @@ pada 2026-11-10.
   ditambahkan; baris “Revisi akhir dan persiapan seminar” dipindah ke
   Jan--Feb agar sama dengan tabel 4.1 submitted. Script jadwal juga
   disesuaikan. Build 20 halaman, 0 error, 0 overfull box, 0 underfull box.
-- `presentation/proposal/main.tex`: nomor halaman `n/20` ditambahkan di
-  kanan bawah melalui background konten; halaman judul dan quote tetap
-  tanpa nomor. Build 20 halaman, 0 error, 0 overfull box, 0 underfull box.
+- `presentation/proposal/main.tex`: nomor halaman ditambahkan di kanan bawah
+  melalui background konten; halaman judul dan quote tetap tanpa nomor.
+  Build 20 halaman, 0 error, 0 overfull box, 0 underfull box.
+- Format nomor diubah menjadi angka saja (tanpa `/20`) sesuai permintaan.
+  Build tetap 20 halaman, 0 error, 0 overfull box, 0 underfull box.
 
 ### 2026-12-13
 
