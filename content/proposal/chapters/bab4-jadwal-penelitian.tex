@@ -5,39 +5,31 @@
 
 \section{Jadwal Penelitian}
 
-Jadwal penelitian dirangkum pada Tabel~\ref{tab:jadwal}.
+Rencana jadwal penyelesaian penelitian dirangkum pada Tabel~\ref{tab:jadwal}. Jadwal ini mencakup pelaksanaan \emph{batch} acak terintegrasi 715 sesi yang menggantikan rancangan lama agar seluruh perbandingan (konflik R4/R5/R1, tugas normal, kontrol peringkasan C0$'$, dan ablasi C3h) berada dalam satu lingkungan yang konsisten.
 
 \begin{table}[H]
 \centering
-\caption{Rencana jadwal penelitian November 2026--Februari 2027}
+\caption{Rencana jadwal penelitian Desember 2026--Maret 2027}
 \label{tab:jadwal}
 {\small
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}L{6.4cm}*{4}{>{\centering\arraybackslash}p{1.35cm}}@{}}
+\begin{tabular}{@{}L{6.6cm}*{4}{>{\centering\arraybackslash}p{1.3cm}}@{}}
 \toprule
-Kegiatan & Nov & Des & Jan & Feb \\
+Kegiatan & Des & Jan & Feb & Mar \\
 \midrule
-Literatur, kerangka, dan pembekuan desain & \textbullet & & & \\
+Pembekuan \texttt{pi} 1.11.0, upgrade instrumen (\texttt{C3h}, token, \texttt{K2}/\texttt{T1}/\texttt{T2}), dan revisi proposal & \textbullet & & & \\
 \addlinespace
-Revisi instrumen: tugas konflik, \emph{handoff} aturan, \emph{rewrite} riwayat (simulasi \emph{compaction}), skor retensi & \textbullet & \textbullet & & \\
+\emph{Smoke test} dan verifikasi \emph{gate} tugas baru setelah kuota OpenCode Go aktif & \textbullet & \textbullet & & \\
 \addlinespace
-\emph{Pilot} pendahuluan 200 \emph{run}, \emph{pilot} 2$\times$4, dan kalibrasi manipulasi \emph{delivery} 60 \emph{run} & \textbullet & & & \\
+Pelaksanaan \emph{batch} acak terintegrasi 715 \emph{run} (540 konflik + 175 normal) & & \textbullet & \textbullet & \\
 \addlinespace
-Kalibrasi protokol baru (60--100 \emph{run}) & & \textbullet & & \\
+Penilaian otomatis, audit \emph{bypass}, dan validasi manual 20\% \emph{trace} (2 penilai) & & & \textbullet & \\
 \addlinespace
-Eksperimen utama 400 \emph{run} dan pengumpulan data & & \textbullet & \textbullet & \\
+Analisis estimasi E1--E5, tabel perbandingan hasil, dan penulisan Bab IV--V skripsi & & & \textbullet & \textbullet \\
 \addlinespace
-Sensitivitas C0$'$ 100 \emph{run} (\emph{rewrite} tanpa aturan) & & \textbullet & & \\
-\addlinespace
-Analisis $V_r$, $Y_r$, $S_r$, retensi, dan biaya & & & \textbullet & \\
-\addlinespace
-Penulisan dan konsultasi & \textbullet & \textbullet & \textbullet & \\
-\addlinespace
-Revisi akhir dan persiapan seminar hasil & & & \textbullet & \textbullet \\
+Revisi bersama pembimbing dan persiapan seminar hasil & & & & \textbullet \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-Pekerjaan pendahuluan mencakup literatur, kerangka, instrumen inti, \emph{gate}, dan \emph{pilot} yang sudah diselesaikan; revisi akhir instrumen mengikuti jadwal pada tabel. Studi utama 400 \emph{run}, sensitivitas C0$'$ 100 \emph{run}, analisis, dan validasi manual 20\% \emph{trace} direncanakan. Data dan hasil lengkap akan dilaporkan di skripsi, bukan di proposal ini. Proposal ini memuat rencana metode, instrumen, metrik, estimasi, dan jadwal.
-
-Tabel ini mencakup penulisan laporan akhir; struktur akhir akan dicocokkan dengan pedoman DIKE sebelum penulisan. Proposal ini memuat Bab I--IV. \emph{Pilot} pendahuluan 200 \emph{run}, \emph{pilot} 2$\times$4, dan kalibrasi 60 \emph{run} sudah diselesaikan sebagai pekerjaan pendahuluan; jumlah percobaan eksperimen utama ditetapkan 400 (10 ulangan), ditambah kalibrasi 60--100 \emph{run} dan sensitivitas C0$'$ 100 \emph{run}. E4 (bundel risiko/biaya C3) dilaporkan sebagai estimasi deskriptif; E5 adalah interaksi \emph{delivery}; retensi ringkasan diukur sebagai \emph{manipulation check}; tidak ada margin non-inferioritas dan tidak ada penambahan jumlah percobaan. Perubahan status estimasi harus diputuskan sebelum eksperimen utama dan akan mengubah jadwal. Aturan, audit, dan \emph{hidden test} tidak dipangkas. Tanggal seminar hasil menentukan kompresi jadwal; jika seminar hasil dimajukan, kalibrasi dan studi utama tidak boleh diparalelkan tanpa pembekuan protokol.
+Pekerjaan yang telah selesai saat proposal revisi ini disusun mencakup penyesuaian naskah berdasarkan masukan penguji, pembekuan salinan lokal \texttt{pi 1.11.0}, penambahan tugas konflik R5 dan R1, penambahan kondisi C3h serta pencatatan token asli, dan validasi \emph{runner} 715 sesi. Pelaksanaan \emph{smoke test} berbayar, pengumpulan 715 \emph{run} utama, validasi manual 20\% \emph{trace} oleh dua penilai, serta analisis hasil lengkap merupakan pekerjaan berikutnya yang akan dilaporkan pada naskah skripsi.

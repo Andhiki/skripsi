@@ -54,6 +54,7 @@ v3 pada `966581f`; v4 pada `496dabd`; v5 pada `86ead4a`; v6 pada `688c625`; v7 p
 
 | Versi | Tanggal | PDF | Catatan |
 | --- | --- | --- | --- |
+| v3 | 2026-12-22 | [proposal-v3-20261222.pdf](docs/manuscripts/proposal-v3-20261222.pdf) | Revisi pasca-Sempro (Penguji 1 & 2), desain terintegrasi 715 run (R4/R5/R1 + B1--B5 + C0' + C3h + token), `pi` 1.11.0 beku; 56 halaman |
 | v2 | 2026-12-07 | [proposal-v2-20261207.pdf](docs/manuscripts/proposal-v2-20261207.pdf) | Revisi pedoman DIKE 2025; 67 halaman |
 | v1 | 2026-12-06 | [proposal-v1-20261206.pdf](docs/manuscripts/proposal-v1-20261206.pdf) | Sebelum revisi pedoman; 69 halaman |
 

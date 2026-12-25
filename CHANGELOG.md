@@ -9,6 +9,63 @@ pada 2026-11-10.
 
 ## Unreleased
 
+### 2026-12-22
+
+#### Added
+
+- `docs/manuscripts/proposal-v3-20261222.pdf`: arsip proposal revisi
+  pasca-Sempro v3 (56 halaman), hasil branch `revisi/sempro-v2`.
+- `content/proposal/chapters/bab3-metodologi.tex`: tabel spesifikasi
+  lingkungan pengujian dan konfigurasi baseline (CPU, RAM, OS WSL2, Node,
+  npm, `bubblewrap`, TypeScript, Vitest, salinan beku `pi 1.11.0` beserta
+  SHA-256 `cli.js`/katalog/`guard.mjs`, isolasi `sandbox`), skema tabel
+  perbandingan hasil antar panel/kondisi untuk Bab IV skripsi, justifikasi
+  presisi ukuran sampel ($n=10$ Panel A, $n=5$ Panel B), dan protokol
+  validasi manual 20% *trace* oleh dua penilai (Cohen's $\kappa$).
+- `content/proposal/chapters/glosarium.tex`: entri `C3h` dan
+  `Panel A / Panel B`.
+
+#### Changed
+
+- `content/proposal/chapters/bab1-pendahuluan.tex`: menindaklanjuti catatan
+  Penguji 1 (rumusan masalah diringkas menjadi 1 paragraf pernyataan
+  deklaratif tanpa simbol mentah) dan Penguji 2 (pembuka berbasis analogi
+  nyata, istilah bahasa Indonesia didahulukan, kepadatan jargon miring
+  dikurangi). Cakupan dan tujuan diselaraskan dengan desain baru 715 *run*.
+- `content/proposal/chapters/bab2-penelitian-terkait.tex`: hapus residu
+  protokol `build--compact--request`, perbarui versi `pi` ke `1.11.0` beku,
+  dan selaraskan posisi penelitian dengan desain dua panel (R4/R5/R1 +
+  B1--B5) serta ablasi `C3h`.
+- `content/proposal/chapters/bab3-metodologi.tex`: perbarui desain menjadi
+  satu *batch* acak terintegrasi **715 *run*** (Panel A 6 tugas konflik
+  `M1, M3` [R4], `K1, K2` [R5], `T1, T2` [R1], 540 *run* termasuk `C0`,
+  `C0'`, dan ablasi `C3h`; Panel B 5 tugas normal `B1--B5`, 175 *run*),
+  pencatatan *token usage* asli (`message_usage`/`run_usage`), tafsir ganda
+  *recovery rate* ($R$ sehat di Panel B vs sinyal *bypass* di Panel A),
+  tafsir jujur E5 (degradasi C1 di jalur riwayat), perilaku `ctx.compact()`
+  `pi 1.11.0` (`await this.abort()` sesuai desain API), aturan *retry*
+  kegagalan teknis, dan status pekerjaan pendahuluan (jujur prospektif).
+- `content/proposal/chapters/bab4-jadwal-penelitian.tex`,
+  `content/proposal/chapters/lampiran.tex`, dan `content/proposal/main.tex`:
+  selaraskan intisari, abstract, jadwal Desember 2026--Maret 2027, matriks
+  enam kondisi (`C0, C0', C1, C2, C3, C3h`), contoh tugas (`M1, K2, T1,
+  B1`), struktur direktori, dan skema JSON skor.
+
+- `content/proposal/main.tex`: kurangi jarak sebelum `Kata kunci`/`Keywords`
+  dari `1.0cm` menjadi `0.4cm` agar `INTISARI` muat satu halaman dan tidak
+  mencetak halaman `vii` kosong; bungkus `tableofcontents`/intisari/abstract
+  dengan `\pagestyle{chapterheading}` lalu kembalikan `\pagestyle{myheadings}`
+  agar halaman Romawi `v` berada di bawah tengah sesuai pedoman DIKE 2025
+  §1.6.6 butir 1.a.
+
+**Build 22 Desember 2026 (`make rebuild`):** 56 halaman, 0 error, 0 overfull
+box, 27 underfull box, 0 undefined reference/citation.
+
+**Catatan:** perubahan ini memperbarui rancangan eksperimen dan cakupan
+penelitian (400 *run* R4 lama menjadi 715 *run* dua panel terintegrasi pada
+`pi 1.11.0`). Laporan progres dan `content/skripsi/` perlu disesuaikan
+terpisah setelah *batch* 715 *run* selesai dijalankan.
+
 ### 2026-12-14
 
 #### Added
