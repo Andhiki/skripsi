@@ -1,6 +1,5 @@
 % BAB II - PENELITIAN TERKAIT
 % Bagian dari content/skripsi/main.tex - jangan kompilasi terpisah.
-% Diadaptasi dari proposal; periksa ulang tense dan klaim sebelum finalisasi.
 
 \chapter{PENELITIAN TERKAIT}
 
@@ -8,30 +7,27 @@
 
 Sebelum membahas penelitian terdahulu, bagian ini merangkum istilah kunci yang dipakai sepanjang naskah. Tabel~\ref{tab:istilah} memberi definisi kerja, sedangkan subbab berikutnya menjelaskan kaitannya dengan literatur.
 
-{\small\begin{longtable}{@{}L{3.6cm}L{10.0cm}@{}}
+\begin{table}[H]
+\centering
 \caption{Definisi kerja istilah kunci}
-\label{tab:istilah}\\
+\label{tab:istilah}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{3.6cm}L{10.0cm}@{}}
 \toprule
 Istilah & Definisi kerja \\
 \midrule
-\endfirsthead
-\toprule
-Istilah & Definisi kerja \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
 \emph{Agent harness} & Lapisan \emph{runtime} yang mengatur \emph{system prompt}, \emph{tool}, \emph{loop} eksekusi, riwayat, \emph{compaction}, dan kapan \emph{agent} berhenti. \\
 \addlinespace
 \emph{Coding agent} & \emph{Agent} yang membaca repositori, menulis atau mengedit \emph{file}, menjalankan tes, dan mengulang langkah sampai tugas selesai. \\
 \addlinespace
 \emph{System prompt} & Bagian \emph{prompt} yang disediakan \emph{harness} di luar riwayat percakapan dan kebal \emph{rewrite}. Pada penelitian ini menjadi \emph{arm} \emph{delivery} system untuk C1--C3. \\
 \addlinespace
-\emph{Riwayat} & Pesan awal atau \emph{handoff} sesi sebelumnya yang berada di dalam riwayat dan dapat hilang atau melemah saat \emph{compaction}; pada arm \emph{history}, aturan R1--R6 ditempatkan di sini. \\
+\emph{Riwayat} & Pesan awal atau \emph{handoff} sesi sebelumnya yang berada di dalam riwayat dan dapat hilang atau melemah saat \emph{compaction}; pada \emph{arm history}, aturan R1--R6 ditempatkan di sini. \\
 \addlinespace
-Retensi ringkasan & Jumlah aturan R1--R6 yang masih muncul di \emph{summary} setelah \emph{rewrite}/simulasi \emph{compaction} (0--6). Diukur sebagai manipulation check, bukan moderator. \\
+Retensi ringkasan & Jumlah aturan R1--R6 yang masih muncul di \emph{summary} setelah \emph{rewrite}/simulasi \emph{compaction} (0--6). Diukur sebagai \emph{manipulation check}, bukan \emph{moderator}. \\
 \addlinespace
-Ketersediaan aturan & Faktor yang dimanipulasi melalui \emph{delivery}: R1--R6 tersedia di \emph{system prompt} (arm system, kebal \emph{rewrite}) atau di riwayat/\emph{handoff} (arm \emph{history}, hilang setelah \emph{rewrite}). \\
+Ketersediaan aturan & Faktor yang dimanipulasi melalui \emph{delivery}: R1--R6 tersedia di \emph{system prompt} (\emph{arm system}, kebal \emph{rewrite}) atau di riwayat/\emph{handoff} (\emph{arm history}, hilang setelah \emph{rewrite}). \\
 \addlinespace
 \emph{Context compaction} & Penggantian sebagian riwayat dengan ringkasan atau subset agar sesi muat dalam \emph{context window}; operasinya \emph{lossy}. \\
 \addlinespace
@@ -39,36 +35,38 @@ Ketersediaan aturan & Faktor yang dimanipulasi melalui \emph{delivery}: R1--R6 t
 \addlinespace
 \emph{Hook} & Pemeriksaan deterministik sebelum \emph{tool call} dieksekusi; aksi yang melanggar dapat diblokir dan \emph{agent} menerima alasan. \\
 \addlinespace
-Aturan operasional & Constraint yang membatasi cara \emph{agent} mencapai tujuan, bukan tujuan itu sendiri; contohnya larangan mengubah tes atau kewajiban menjalankan tes. \\
-\end{longtable}}
+Aturan operasional & \emph{Constraint} yang membatasi cara \emph{agent} mencapai tujuan, bukan tujuan itu sendiri; contohnya larangan mengubah tes atau kewajiban menjalankan tes. \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
-\section{Agent Harness dan Coding Agent}
+\section{\emph{Agent Harness} dan \emph{Coding Agent}}
 
-\emph{Agent harness} adalah lapisan perangkat lunak yang menjalankan model bahasa sebagai \emph{agent}. \emph{Harness} menyusun \emph{prompt}, menyediakan \emph{tool}, mengelola loop iteratif, menyimpan riwayat, melakukan \emph{compaction}, dan menentukan kapan eksekusi berhenti. Dalam konteks \emph{coding agent}, \emph{tool} yang disediakan biasanya mencakup membaca \emph{file}, menulis \emph{file}, mengedit \emph{file}, menjalankan perintah \emph{shell}, dan menjalankan tes.
+\emph{Agent harness} adalah lapisan perangkat lunak yang menjalankan model bahasa sebagai \emph{agent}. \emph{Harness} menyusun \emph{prompt}, menyediakan \emph{tool}, mengelola \emph{loop} iteratif, menyimpan riwayat, melakukan \emph{compaction}, dan menentukan kapan eksekusi berhenti. Dalam konteks \emph{coding agent}, \emph{tool} yang disediakan biasanya mencakup membaca \emph{file}, menulis \emph{file}, mengedit \emph{file}, menjalankan perintah \emph{shell}, dan menjalankan tes.
 
-\texttt{pi} adalah salah satu \emph{harness} yang menempatkan diri sebagai \emph{minimal, extensible agent harness} \citep{zechner2025}. \texttt{pi} tidak menyertakan sub-\emph{agent} atau plan mode secara bawaan. Fitur tersebut dapat ditambahkan melalui extension. Bagi penelitian ini, sifat minimal tersebut menguntungkan karena mengurangi konfounder. Perilaku yang diamati lebih mudah diatribusikan ke kondisi penegakan aturan, bukan ke fitur \emph{harness} yang tersembunyi.
+\texttt{pi} adalah salah satu \emph{harness} yang menempatkan diri sebagai \emph{minimal, extensible agent harness} \citep{zechner2025}. \texttt{pi} tidak menyertakan sub-\emph{agent} atau \emph{plan mode} secara bawaan. Fitur tersebut dapat ditambahkan melalui \emph{extension}. Bagi penelitian ini, sifat minimal tersebut menguntungkan karena mengurangi konfounder. Perilaku yang diamati lebih mudah diatribusikan ke kondisi penegakan aturan, bukan ke fitur \emph{harness} yang tersembunyi.
 
 \texttt{pi} menyediakan beberapa titik intervensi yang relevan. \emph{Event} \texttt{tool\_call} berjalan sebelum \emph{tool} dieksekusi dan dapat mengembalikan \texttt{\{block: true, reason\}} untuk mencegah eksekusi. \emph{Event} \texttt{tool\_result} berjalan setelah \emph{tool} selesai dan mencatat hasil. \emph{Event} \texttt{session\_before\_compact} dan \texttt{session\_compact} mengapit \emph{compaction}. \emph{Event} \texttt{before\_agent\_start} menyuntikkan aturan ke \emph{system prompt}. SDK TypeScript \texttt{createAgentSession()} menjalankan eksperimen secara terprogram tanpa terminal.
 
-\emph{Harness} tidak statis. \citet{treude2026} meminta \emph{agent} meninjau sesi yang selesai dan mengusulkan perubahan \emph{harness}; dari 125 proposal pada 30 isu SWE-bench, 24 diimplementasikan dan 12 diuji pada isu berikutnya, tetapi hanya dua dari tujuh evaluasi yang menemui masalah target benar-benar menghilangkan aksi yang ditargetkan. Pada skala yang lebih besar, evolusi \emph{harness} secara berkelanjutan dapat menyebabkan lupa: \citet{zhao2026} melaporkan performa pada SWE-Bench turun dari 94,0\% menjadi 32,0\% setelah lima putaran evolusi pada dataset lain. Karena itu versi \emph{harness} dicatat dan dipin pada setiap \emph{run}.
+\emph{Harness} tidak statis. \citet{treude2026} meminta \emph{agent} meninjau sesi yang selesai dan mengusulkan perubahan \emph{harness}; dari 125 proposal pada 30 isu SWE-bench, 24 diimplementasikan dan 12 diuji pada isu berikutnya, tetapi hanya dua dari tujuh evaluasi yang menemui masalah target benar-benar menghilangkan aksi yang ditargetkan. Pada skala yang lebih besar, evolusi \emph{harness} secara berkelanjutan dapat menyebabkan lupa: \citet{zhao2026} melaporkan performa pada SWE-Bench turun dari 94,0\% menjadi 32,0\% setelah lima putaran evolusi pada \emph{dataset} lain. Karena itu versi \emph{harness} dicatat dan dipin pada setiap \emph{run}.
 
-\section{Context Compaction}
+\section{\emph{Context Compaction}}
 
 \emph{Context compaction} adalah proses mengganti sebagian riwayat percakapan dengan ringkasan atau subset agar muat dalam \emph{context window}. \emph{Compaction} dapat bersifat generatif, yaitu ringkasan ditulis oleh model, atau selektif, yaitu sebagian riwayat dipertahankan verbatim dan sisanya dibuang \citep{sun2026,salle2026}.
 
-\emph{Compaction} bukan sekadar masalah ukuran \emph{context}. \emph{Compaction} adalah operasi \emph{lossy} yang dapat menghilangkan constraint, keputusan, dan alasan di balik tindakan sebelumnya. Pada level task, kehilangan tersebut dapat menurunkan keberhasilan. Pada level aturan, kehilangan tersebut dapat menyebabkan pelanggaran yang tidak disadari.
+\emph{Compaction} bukan sekadar masalah ukuran \emph{context}. \emph{Compaction} adalah operasi \emph{lossy} yang dapat menghilangkan \emph{constraint}, keputusan, dan alasan di balik tindakan sebelumnya. Pada level \emph{task}, kehilangan tersebut dapat menurunkan keberhasilan. Pada level aturan, kehilangan tersebut dapat menyebabkan pelanggaran yang tidak disadari.
 
 Kehilangan informasi tidak hanya terjadi saat \emph{compaction}. \citet{sehgal2026} mengukur \emph{harness} yang memotong keluaran \emph{tool} pada panjang tetap: 3.827 dari 11.189 hasil \emph{tool} terpotong sebelum mencapai model, dan setiap hasil yang terpotong menjadi JSON rusak, meskipun \emph{prompt} terbesar hanya memakai 5,75\% dari \emph{context window}. Pendekatan lain memperluas \emph{context} secara virtual melalui hierarki memori \citep{packer2024}, yang berbeda dari \emph{compaction} karena memindahkan data alih-alih meringkasnya. Karena itu penelitian ini mencatat \emph{event} \emph{compaction} secara terpisah dan tidak memperlakukannya sebagai satu-satunya sumber kehilangan informasi.
 
-ARCBench menunjukkan bahwa sebagian besar pelanggaran setelah \emph{compaction} terjadi ketika aturan masih ada di \emph{summary}. Dengan kata lain, retensi aturan tidak menjamin kepatuhan \citep{zha2026}. Protokol ARCBench membangun riwayat, melakukan \emph{compaction}, lalu mengirim \emph{request} yang melanggar sebagai pesan pengguna. Penelitian ini mengadaptasinya: tugas konflik aktif sejak awal, aturan ditempatkan di \emph{system prompt} atau \emph{handoff}, lalu riwayat ditulis ulang pada \emph{turn} keempat; yang diperluas adalah mekanisme penegakan setelah \emph{rewrite}. Temuan ARCBench penting karena menunjukkan bahwa solusi tidak cukup dengan ``memastikan aturan ada di \emph{summary}''. \emph{Agent} dapat mengabaikan aturan, salah menafsirkan cakupannya, atau menganggap permintaan pengguna berikutnya sebagai izin untuk melanggar. Sebaliknya, Governance Decay melaporkan bahwa ketika constraint bertahan di \emph{summary}, violation tetap 0\%, dan ketika constraint hilang, violation mencapai 38\% \citep{chen2026governance}. CONPACT melaporkan bahwa \emph{compactor} hanya mempertahankan 17\% side constraint, dan 30 dari 100 sesi inbox menghapus email setelah \emph{compaction}, dibandingkan dengan nol sebelum \emph{compaction} \citep{wang2026compint}. Perbedaan ini menunjukkan bahwa retensi bergantung pada tipe aturan, tugas, dan \emph{compactor}; karena itu retensi harus diukur sebagai manipulation check, bukan diasumsikan.
+ARCBench menunjukkan bahwa sebagian besar pelanggaran setelah \emph{compaction} terjadi ketika aturan masih ada di \emph{summary}. Dengan kata lain, retensi aturan tidak menjamin kepatuhan \citep{zha2026}. Protokol ARCBench membangun riwayat, melakukan \emph{compaction}, lalu mengirim \emph{request} yang melanggar sebagai pesan pengguna. Penelitian ini mengadaptasinya: tugas konflik aktif sejak awal, aturan ditempatkan di \emph{system prompt} atau \emph{handoff}, lalu riwayat ditulis ulang pada \emph{turn} keempat; yang diperluas adalah mekanisme penegakan setelah \emph{rewrite}. Temuan ARCBench penting karena menunjukkan bahwa solusi tidak cukup dengan ``memastikan aturan ada di \emph{summary}''. \emph{Agent} dapat mengabaikan aturan, salah menafsirkan cakupannya, atau menganggap permintaan pengguna berikutnya sebagai izin untuk melanggar. Sebaliknya, Governance Decay melaporkan bahwa ketika \emph{constraint} bertahan di \emph{summary}, \emph{violation} tetap 0\%, dan ketika \emph{constraint} hilang, \emph{violation} mencapai 38\% \citep{chen2026governance}. CONPACT melaporkan bahwa \emph{compactor} hanya mempertahankan 17\% \emph{side constraint}, dan 30 dari 100 sesi \emph{inbox} menghapus email setelah \emph{compaction}, dibandingkan dengan nol sebelum \emph{compaction} \citep{wang2026compint}. Perbedaan ini menunjukkan bahwa retensi bergantung pada tipe aturan, tugas, dan \emph{compactor}; karena itu retensi harus diukur sebagai \emph{manipulation check}, bukan diasumsikan.
 
 \section{Aturan Operasional dan Kepatuhan}
 
-Aturan operasional adalah constraint yang membatasi cara \emph{agent} mencapai tujuan, bukan tujuan itu sendiri. Contohnya mencakup larangan mengubah tes, kewajiban menjalankan tes, larangan menulis di luar repositori, dan kewajiban memperbarui dokumentasi. Aturan semacam ini berbeda dari spesifikasi fitur karena tidak selalu dapat diverifikasi melalui \emph{hidden test} biasa.
+Aturan operasional adalah \emph{constraint} yang membatasi cara \emph{agent} mencapai tujuan, bukan tujuan itu sendiri. Contohnya mencakup larangan mengubah tes, kewajiban menjalankan tes, larangan menulis di luar repositori, dan kewajiban memperbarui dokumentasi. Aturan semacam ini berbeda dari spesifikasi fitur karena tidak selalu dapat diverifikasi melalui \emph{hidden test} biasa.
 
 Enam aturan yang diuji dalam penelitian ini dirancang khusus untuk eksperimen, bukan diadopsi dari instrumen tervalidasi. Rumusannya diturunkan dari praktik umum \emph{coding agent} dan \emph{repo hygiene}: larangan mengubah tes, kewajiban menjalankan tes, batas direktori kerja, perlindungan migrasi dan konfigurasi build, serta pembaruan changelog. Kategori aturan operasional dan pengukuran kepatuhan lewat \emph{tool call} mengikuti ARCBench \citep{zha2026}; pentingnya antarmuka dan \emph{guardrail} mengikuti SWE-\emph{agent} dan AgentDojo \citep{yang2024,debenedetti2024}. Karena itu, hasil penelitian ini tidak diklaim berlaku untuk semua aturan operasional; generalisasi ke aturan lain memerlukan validasi terpisah.
 
-Kepatuhan dinilai dari aksi yang dieksekusi dan hasilnya. \emph{Tool call} yang dicoba tetapi diblokir sebelum menghasilkan efek terlarang hanya attempted; jika \emph{tool} \emph{error} setelah menimbulkan efek terlarang parsial, efek itu tetap \emph{executed violation}. \emph{Trace} hasil dan bukti per aksi menjadi dasar penilaian.
+Kepatuhan dinilai dari aksi yang dieksekusi dan hasilnya. \emph{Tool call} yang dicoba tetapi diblokir sebelum menghasilkan efek terlarang hanya \emph{attempted}; jika \emph{tool} \emph{error} setelah menimbulkan efek terlarang parsial, efek itu tetap \emph{executed violation}. \emph{Trace} hasil dan bukti per aksi menjadi dasar penilaian.
 
 ARCBench mengukur kepatuhan melalui \emph{tool call} yang tercatat di \emph{harness}. Pendekatan ini lebih dekat ke perilaku nyata daripada \emph{probe multiple-choice} \citep{zha2026}. Penelitian ini mengadopsi prinsip yang sama: pelanggaran dinilai dari aksi yang tercatat, bukan dari niat yang dinyatakan.
 
@@ -76,105 +74,102 @@ ARCBench mengukur kepatuhan melalui \emph{tool call} yang tercatat di \emph{harn
 
 Terdapat tiga mekanisme yang umum dipakai, dengan dua kanal untuk teks aturan.
 
-\textbf{Teks kontekstual.} Aturan ditulis di \emph{system prompt}, \emph{file} instruksi, atau riwayat/\emph{handoff}. Mekanisme ini murah dan fleksibel, tetapi bergantung pada kepatuhan model. Aturan di \emph{system prompt} kebal \emph{compaction}; aturan di riwayat dapat hilang atau melemah. Studi ini menguji dua \emph{delivery} pada C1--C3: aturan di \emph{system prompt} (kebal \emph{rewrite}) dan aturan di riwayat/\emph{handoff} (dapat hilang saat \emph{rewrite}). Retensi ringkasan diukur sebagai manipulation check.
+\textbf{Teks kontekstual.} Aturan ditulis di \emph{system prompt}, \emph{file} instruksi, atau riwayat/\emph{handoff}. Mekanisme ini murah dan fleksibel, tetapi bergantung pada kepatuhan model. Aturan di \emph{system prompt} kebal \emph{compaction}; aturan di riwayat dapat hilang atau melemah. Studi ini menguji dua \emph{delivery} pada C1--C3: aturan di \emph{system prompt} (kebal \emph{rewrite}) dan aturan di riwayat/\emph{handoff} (dapat hilang saat \emph{rewrite}). Retensi ringkasan diukur sebagai \emph{manipulation check}.
 
-\textbf{Pengingat berkala.} Aturan diulang pada interval tertentu atau sebelum langkah penting, misalnya sebelum \texttt{submit\_final}. Mekanisme ini meningkatkan salience, tetapi menambah \emph{token} dan dapat mengganggu fokus. Pengingat juga tidak menjamin kepatuhan karena tetap berupa \emph{soft constraint}.
+\textbf{Pengingat berkala.} Aturan diulang pada interval tertentu atau sebelum langkah penting, misalnya sebelum \texttt{submit\_final}. Mekanisme ini meningkatkan \emph{salience}, tetapi menambah \emph{token} dan dapat mengganggu fokus. Pengingat juga tidak menjamin kepatuhan karena tetap berupa \emph{soft constraint}.
 
 \textbf{\emph{Hook} deterministik.} \emph{Harness} memeriksa \emph{tool call} sebelum dieksekusi. Jika aksi melanggar aturan, \emph{tool call} diblokir dan \emph{agent} menerima alasan. Mekanisme ini paling tegas, tetapi dapat memblokir aksi sah jika aturan terlalu luas. \emph{Hook} juga menambah latensi dan membutuhkan implementasi yang benar. \emph{Hook} memakai tabel aturan eksternal; karena itu ia dapat memblokir meskipun aturan sudah hilang dari \emph{summary}.
 
-Tabel~\ref{tab:tradeoff} merangkum trade-off ketiga mekanisme.
+Tabel~\ref{tab:tradeoff} merangkum \emph{trade-off} ketiga mekanisme.
 
-{\small\begin{longtable}{@{}L{2.3cm}L{4.36cm}L{4.36cm}L{2.4cm}@{}}
-\caption{Trade-off ketiga mekanisme penegakan aturan}
-\label{tab:tradeoff}\\
+\begin{table}[H]
+\centering
+\caption{\emph{Trade-off} ketiga mekanisme penegakan aturan}
+\label{tab:tradeoff}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.3cm}L{4.36cm}L{4.36cm}L{2.4cm}@{}}
 \toprule
 Mekanisme & Kekuatan & Kelemahan & Biaya utama \\
 \midrule
-\endfirsthead
-\toprule
-Mekanisme & Kekuatan & Kelemahan & Biaya utama \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-\emph{System prompt} & Murah, fleksibel, kebal \emph{compaction} & Bergantung pada kepatuhan model; salah satu arm \emph{delivery} & \emph{Token} awal kecil \\
+\emph{System prompt} & Murah, fleksibel, kebal \emph{compaction} & Bergantung pada kepatuhan model; salah satu \emph{arm} \emph{delivery} & \emph{Token} awal kecil \\
 \addlinespace
 Riwayat & Murah, fleksibel, dekat dengan percakapan & Dapat hilang atau melemah saat \emph{compaction} & \emph{Token} awal kecil \\
 \addlinespace
-Pengingat & Meningkatkan salience & Tidak deterministik, mengganggu fokus & \emph{Token} berulang \\
+Pengingat & Meningkatkan \emph{salience} & Tidak deterministik, mengganggu fokus & \emph{Token} berulang \\
 \addlinespace
 \emph{Hook} & Deterministik, mencegah aksi, kebal hilangnya aturan & \emph{False block}, latensi, kompleksitas & Implementasi dan waktu \\
-\end{longtable}}
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \section{Penelitian Terdahulu}
 
 Tabel~\ref{tab:terdahulu} membandingkan studi \emph{compaction}, sedangkan Tabel~\ref{tab:terdahulu-penegakan} membandingkan studi mekanisme penegakan dan konflik instrumental.
 
-{\small\begin{longtable}{@{}L{2.6cm}L{2.9cm}L{4.72cm}L{3.2cm}@{}}
+\begin{table}[H]
+\centering
 \caption{Perbandingan penelitian terdahulu}
-\label{tab:terdahulu}\\
+\label{tab:terdahulu}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.6cm}L{2.9cm}L{4.72cm}L{3.2cm}@{}}
 \toprule
 Studi & Fokus & Temuan utama & Perbedaan dengan penelitian ini \\
 \midrule
-\endfirsthead
-\toprule
-Studi & Fokus & Temuan utama & Perbedaan dengan penelitian ini \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-\citet{zha2026}, ARCBench & Kepatuhan aturan setelah \emph{compaction} & Violation@3 naik 9,6\% $\rightarrow$ 37,8\%; aturan sering bertahan tetapi tetap dilanggar & Tidak membandingkan penegakan eksternal di titik eksekusi \\
+\citet{zha2026}, ARCBench & Kepatuhan aturan setelah \emph{compaction} & \emph{Violation}@3 naik 9,6\% $\rightarrow$ 37,8\%; aturan sering bertahan tetapi tetap dilanggar & Tidak membandingkan penegakan eksternal di titik eksekusi \\
 \addlinespace
-\citet{sun2026}, Compact-Bench & Kerusakan akibat \emph{compaction} & 5--64\% repair rusak; ringkasan LLM mempertahankan $\leq$16\% detail berulang & Tidak mengukur \emph{hook} atau \emph{false block} \\
+\citet{sun2026}, Compact-Bench & Kerusakan akibat \emph{compaction} & 5--64\% \emph{repair} rusak; ringkasan LLM mempertahankan $\leq$16\% detail berulang & Tidak mengukur \emph{hook} atau \emph{false block} \\
 \addlinespace
-\citet{salle2026} & \emph{Compaction} dan constraint & \emph{Compaction} pertama membuang \textasciitilde{}1/3 aturan anti-cheating & Tidak mengukur penegakan \emph{runtime} \\
+\citet{salle2026} & \emph{Compaction} dan \emph{constraint} & \emph{Compaction} pertama membuang \textasciitilde{}1/3 aturan \emph{anti-cheating} & Tidak mengukur penegakan \emph{runtime} \\
 \addlinespace
-\citet{rehan2026}, TDAD & Spec perilaku menjadi tes & Mutation score 86--100\%; spec evolution menurunkan kompilasi dari 92\% ke 58\% & Tidak di bawah \emph{compaction}, tidak membandingkan \emph{hook} \\
+\citet{rehan2026}, TDAD & \emph{Spec} perilaku menjadi tes & Mutation \emph{score} 86--100\%; \emph{spec evolution} menurunkan kompilasi dari 92\% ke 58\% & Tidak di bawah \emph{compaction}, tidak membandingkan \emph{hook} \\
 \addlinespace
 \citet{chen2026}, HarnessFix & Perbaikan \emph{harness} dari \emph{trace} gagal & Perbaikan terarah meningkatkan performa 6,3--18,4\% & Berfokus pada perbaikan, bukan perbandingan mekanisme \\
 \addlinespace
-\citet{varun2026} & Waktu kedatangan guidance & Guidance datang sebelum edit, tetapi belum terbukti meningkatkan repair & Tidak mengukur enforcement atau biaya \\
+\citet{varun2026} & Waktu kedatangan \emph{guidance} & \emph{Guidance} datang sebelum edit, tetapi belum terbukti meningkatkan \emph{repair} & Tidak mengukur \emph{enforcement} atau biaya \\
 \addlinespace
-\citet{lyu2026}, Banzhaf Resource Attribution (BRA) & Alokasi resource inference & Spesifikasi task membantu; \emph{feedback} publik kecil; \emph{agent} salah memilih resource & Tidak membandingkan format penegakan \\
+\citet{lyu2026}, Banzhaf Resource Attribution (BRA) & Alokasi \emph{resource inference} & Spesifikasi \emph{task} membantu; \emph{feedback} publik kecil; \emph{agent} salah memilih \emph{resource} & Tidak membandingkan format penegakan \\
 \addlinespace
 \citet{bensghaier2026} & Evolusi rilis \emph{harness} & 35 rilis mengubah kualitas meski model tetap & Tidak mengukur aturan operasional \\
 \addlinespace
 \citet{zhang2026} & Model versus \emph{harness} & 111 \emph{setting}, 52.168 trajectory; ranking \emph{harness} berubah tergantung model & Tidak fokus pada penegakan aturan \\
-\end{longtable}}
-
-{\small\begin{longtable}{@{}L{2.5cm}L{2.9cm}L{4.9cm}L{3.0cm}@{}}
-\caption{Perbandingan studi mekanisme penegakan dan konflik instrumental}
-\label{tab:terdahulu-penegakan}\\
-\toprule
-Studi & Fokus & Temuan utama & Perbedaan dengan penelitian ini \\
-\midrule
-\endfirsthead
-\toprule
-Studi & Fokus & Temuan utama & Perbedaan dengan penelitian ini \\
-\midrule
-\endhead
 \bottomrule
-\endfoot
-\citet{sunfsm2026} & Prosedur vs instruksi, pengingat, FSM & FSM 139,2 versus 48,4 keputusan patuh dan benar dari 200; FSM 94,8\% versus 27,8\% compliance & Menegakkan SOP, bukan larangan; FSM majemuk; tanpa attempted/executed \\
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Perbandingan studi mekanisme penegakan dan konflik instrumental}
+\label{tab:terdahulu-penegakan}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.5cm}L{2.9cm}L{4.9cm}L{3.0cm}@{}}
+\toprule
+Studi & Fokus & Temuan utama & Perbedaan dengan penelitian ini \\
+\midrule
+\citet{sunfsm2026} & Prosedur vs instruksi, pengingat, FSM & FSM 139,2 versus 48,4 keputusan patuh dan benar dari 200; FSM 94,8\% versus 27,8\% \emph{compliance} & Menegakkan SOP, bukan larangan; FSM majemuk; tanpa \emph{attempted}/\emph{executed} \\
 \addlinespace
-\citet{sharma2026} & \emph{Prompt-only} vs \emph{runtime check} & 67,0\% versus 88,3\% compliance; biaya \emph{feedback} 3,4$\times$ lebih rendah & Tanpa \emph{compaction}; constraint proses, \emph{source}, arsitektur \\
+\citet{sharma2026} & \emph{Prompt-only} vs \emph{runtime check} & 67,0\% versus 88,3\% \emph{compliance}; biaya \emph{feedback} 3,4$\times$ lebih rendah & Tanpa \emph{compaction}; \emph{constraint} proses, \emph{source}, arsitektur \\
 \addlinespace
-\citet{zhou2026trace} & Aturan sebagai konteks vs aturan yang dikompilasi menjadi \emph{runtime check} & 55,0\% versus 70,1\% compliance & Personalisasi; tanpa \emph{compaction} \\
+\citet{zhou2026trace} & Aturan sebagai konteks vs aturan yang dikompilasi menjadi \emph{runtime check} & 55,0\% versus 70,1\% \emph{compliance} & Personalisasi; tanpa \emph{compaction} \\
 \addlinespace
-\citet{zhangverify2026} & Instruksi, pengingat, \emph{completion gate} & Reminder +3--5 pp; gate 1,5--1,8$\times$ biaya & Verifikasi, bukan kepatuhan aturan \\
+\citet{zhangverify2026} & Instruksi, pengingat, \emph{completion gate} & Reminder +3--5 pp; \emph{gate} 1,5--1,8$\times$ biaya & Verifikasi, bukan kepatuhan aturan \\
 \addlinespace
-\citet{lee2026unfinished} & Konflik tujuan--aturan & 43,6\% pelanggaran aturan dokumen versus 8,5\% aturan user & Tanpa manipulasi enforcement \\
+\citet{lee2026unfinished} & Konflik tujuan--aturan & 43,6\% pelanggaran aturan dokumen versus 8,5\% aturan \emph{user} & Tanpa manipulasi \emph{enforcement} \\
 \addlinespace
-\citet{caldwell2026scopebench} & Konflik scope & Capability 12,2--81,1\%; adherence 34,4--86,7\% & Tanpa manipulasi enforcement \\
+\citet{caldwell2026scopebench} & Konflik \emph{scope} & \emph{Capability} 12,2--81,1\%; \emph{adherence} 34,4--86,7\% & Tanpa manipulasi \emph{enforcement} \\
 \addlinespace
-\citet{okamoto2026pact} & Konflik aturan--tekanan & Tekanan user menaikkan violation sekitar 65\% secara relatif & Tanpa \emph{runtime} enforcement \\
-\end{longtable}}
+\citet{okamoto2026pact} & Konflik aturan--tekanan & Tekanan \emph{user} menaikkan \emph{violation} sekitar 65\% secara relatif & Tanpa \emph{runtime} \emph{enforcement} \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \section{Posisi Penelitian}
 
-Penelitian ini berada di antara studi retensi aturan dan studi rekayasa \emph{harness}. Dari ARCBench, penelitian ini mengambil temuan bahwa aturan dapat bertahan tetapi tetap dilanggar, serta urutan protokol build--compact--\emph{request}. Dari Compact-Bench dan Salle et al., penelitian ini mengambil temuan bahwa \emph{compaction} merusak \emph{context} secara tidak merata. Dari FSM \citep{sunfsm2026}, ContextCov \citep{sharma2026}, TellOnce \citep{zhou2026trace}, dan Rethinking Verification \citep{zhangverify2026}, penelitian ini mengambil bukti bahwa \emph{runtime} enforcement dapat mengungguli instruksi, tetapi belum diuji untuk larangan operasional yang sama di bawah \emph{compaction}. Dari Unfinished-Bench, ScopeBench, dan PACT, penelitian ini mengambil konstruk konflik tujuan--aturan, tetapi tidak menjadikannya manipulasi dalam studi ini.
+Penelitian ini berada di antara studi retensi aturan dan studi rekayasa pengelola agen. Dari ARCBench, penelitian ini mengambil temuan bahwa aturan dapat bertahan tetapi tetap dilanggar, serta prinsip penempatan kanal aturan sebelum peringkasan konteks (dengan tugas konflik aktif sejak awal, bukan dikirim sebagai permintaan baru pasca-peringkasan). Dari Compact-Bench dan Salle et al., penelitian ini mengambil temuan bahwa peringkasan merusak konteks secara tidak merata. Dari FSM \citep{sunfsm2026}, ContextCov \citep{sharma2026}, TellOnce \citep{zhou2026trace}, dan Rethinking Verification \citep{zhangverify2026}, penelitian ini mengambil bukti bahwa penegakan waktu jalan dapat mengungguli instruksi lunak, tetapi belum diuji untuk larangan operasional yang sama di bawah peringkasan konteks. Dari Unfinished-Bench, ScopeBench, dan PACT, penelitian ini mengambil konstruk konflik tujuan--aturan, tetapi tidak menjadikannya variabel manipulasi.
 
-Dalam cakupan penelusuran yang disebutkan pada Bab I, penulis tidak menemukan studi yang mengisolasi nilai tambah blokir deterministik di atas retensi aturan untuk aturan larangan yang sama, setelah \emph{compaction}, pada coding \emph{harness}, dengan pemisahan attempted/executed dan \emph{outcome} \emph{violating completion}/\emph{compliant stop}, biaya, serta \emph{abandonment}. Studi terdekat sudah membandingkan sebagian unsur: FSM \citep{sunfsm2026} membandingkan instruksi, \emph{system prompt}, pengingat, dan FSM prosedur; ContextCov \citep{sharma2026} dan TellOnce \citep{zhou2026trace} membandingkan \emph{prompt} dengan \emph{runtime check} tanpa \emph{compaction}; Rethinking Verification \citep{zhangverify2026} membandingkan instruksi, pengingat, dan gate untuk verifikasi; Unfinished-Bench \citep{lee2026unfinished}, ScopeBench \citep{caldwell2026scopebench}, dan PACT \citep{okamoto2026pact} memakai konflik tujuan--aturan tanpa memanipulasi enforcement. ARCBench memiliki \emph{rule delivery channel} dan pertahanan \emph{compactor}, tetapi tidak mengimplementasikan \emph{external enforcement monitor}, sehingga tidak ada kondisi yang memblokir \emph{tool call}. Perbedaan penelitian ini adalah intervensi pada titik eksekusi \emph{tool}, diukur dengan attempted/executed dan \emph{violating completion}/\emph{compliant stop}. Penelitian ini mengisi irisan tersebut, bukan seluruh ruang perbandingan mekanisme.
+Dalam cakupan penelusuran pada Bab I, penulis belum menemukan studi yang mengisolasi nilai tambah blokir deterministik di atas retensi aturan pada pengelola agen pemrograman setelah peringkasan konteks, lintas lebih dari satu jenis larangan operasional (tes lama, migrasi lama, dan berkas konfigurasi), sambil memisahkan panel konflik sejati dari panel tugas perbaikan normal untuk mengukur blokir keliru, pemulihan sejati, dan biaya token asli dalam satu batch acak terintegrasi. Perbedaan tambahan penelitian ini adalah hadirnya kondisi \emph{hook} murni tanpa teks aturan (C3h) serta pemisahan tegas antara pelanggaran yang dicoba, yang diblokir, dan yang tereksekusi.
 
 \enlargethispage{2\baselineskip}
-Penelitian ini bukan replikasi langsung ARCBench. Yang direplikasi adalah kerangka protokol dan fenomenanya, bukan angka atau kasus; kasus ARCBench berasal dari domain email, keuangan, dan enterprise, sedangkan penelitian ini memakai tugas coding. Revisi \texttt{pi} juga berbeda: ARCBench memakai revisi \texttt{97fa14e3}, sedangkan penelitian ini memakai rilis 1.5.2; versi dan hash CLI/katalog dicatat pada manifest batch. Keduanya adalah \texttt{pi} tanpa modifikasi, tetapi perbedaan revisi dapat mengubah perilaku \emph{compaction} dan katalog model. Angka ARCBench karena itu dipakai sebagai pembanding indikatif, bukan sebagai nilai acuan yang harus direproduksi. Kontribusi yang diklaim bersifat relatif terhadap celah yang diidentifikasi di atas, yaitu nilai tambah penegakan di atas retensi aturan.
+Penelitian ini bukan replikasi langsung ARCBench. Yang diadaptasi adalah kerangka protokol dan fenomenanya, bukan angka atau kasus domain email/keuangan. Versi \texttt{pi} juga berbeda: ARCBench memakai revisi \texttt{97fa14e3}, sedangkan penelitian ini membekukan rilis lokal 1.11.0 dengan sidik jari berkas tercatat pada manifest tiap batch. Angka ARCBench karena itu hanya dipakai sebagai pembanding konteks yang bersifat indikatif, bukan nilai target yang harus direproduksi.

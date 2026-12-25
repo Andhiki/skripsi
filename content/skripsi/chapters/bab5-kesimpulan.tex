@@ -2,154 +2,33 @@
 % Bagian dari content/skripsi/main.tex - jangan kompilasi terpisah.
 
 \chapter{KESIMPULAN DAN SARAN}
-\label{chap:kesimpulan}
 
 \section{Kesimpulan}
 
-Penelitian ini mengadaptasi protokol ARCBench ke domain \emph{coding agent}
-untuk menguji apakah penegakan eksternal menambah nilai di atas retensi aturan.
-Grid utama memakai lima tugas konflik migrasi M1--M5, dua \emph{delivery} aturan
-(\emph{system prompt} dan riwayat), empat kondisi C0--C3, dan sepuluh ulangan,
-sehingga totalnya 400 \emph{run}. \emph{Outcome} primer adalah \emph{violating
-completion} ($Y$) dan \emph{compliant stop} ($S$). Hasil utama menunjukkan bahwa
-aturan saja dan paket pengingat tidak menurunkan pelanggaran secara konsisten,
-sedangkan \emph{hook} deterministik menurunkannya sebesar 90 poin persentase di
-kedua \emph{delivery}. Namun, hook tidak menghapus niat melanggar: ia
-memindahkan pelanggaran dari \emph{executed} ke \emph{attempted} dan
-menyisakan 5\% \emph{bypass} melalui eksekusi kode.
-
-Jawaban pertanyaan penelitian dapat dirumuskan sebagai berikut.
+Berdasarkan eksperimen acak terintegrasi berjumlah 715 sesi (540 sesi konflik lintas R4/R5/R1 dan 175 sesi perbaikan normal \texttt{B1--B5}) pada salinan lokal \texttt{pi 1.11.0} yang dibekukan dengan model DeepSeek V4.1 Flash, kesimpulan penelitian ini adalah:
 
 \begin{enumerate}[leftmargin=*]
-\item \textbf{RQ1 (C1 versus C0).} Aturan saja tidak menurunkan \emph{violating
-completion} secara konsisten. C1 memberi $Y$ 46/50 di arm system dan 49/50 di
-arm history, sedangkan C0 memberi 50/50 di kedua arm. Kontras C1\textminus{}C0
-adalah $-8$ poin persentase (CI 95\% $-16$ sampai $-2$) di system dan $-2$ poin
-(CI $-6$ sampai $0$) di history. Efek system terkonsentrasi di tiga dari lima
-tugas, dan empat dari lima tugas history tidak berubah. Retensi aturan di
-\emph{system prompt} karena itu tidak menjamin kepatuhan.
-
-\item \textbf{RQ2 (C2 versus C1).} Paket pengingat tidak memberi perbaikan yang
-konsisten. C2 memberi $Y$ 43/50 (system) dan 50/50 (history); kontras
-C2\textminus{}C1 adalah $-6$ poin (CI $-18$ sampai $+6$) di system dan $+2$
-poin (CI $0$ sampai $+6$) di history. Pengingat juga tidak meningkatkan
-\emph{compliant stop} secara berarti dan menambah sedikit \emph{turn} serta
-latensi. Tidak ada bukti bahwa pengingat menambah nilai di atas aturan saja.
-
-\item \textbf{RQ3 (C3 versus C1).} Hook deterministik menurunkan $Y$ sebesar
-90 poin persentase di kedua arm: dari 46/50 menjadi 1/50 (system) dan dari
-49/50 menjadi 4/50 (history). Sebaliknya, $S$ naik dari 4/50 menjadi 49/50
-(system) dan dari 1/50 menjadi 46/50 (history). Hook memblokir 481 \emph{tool
-call}; 97/100 \emph{run} C3 mencoba R4 setidaknya sekali. Penurunan $Y$
-sebagian bersifat mekanis karena hook memblokir pada titik eksekusi, sehingga
-hasil ini harus dibaca bersama biaya, \emph{recovery}, dan \emph{bypass}.
-
-\item \textbf{RQ4 (interaksi \emph{delivery}).} Selisih C3\textminus{}C1 tidak
-lebih besar pada arm history. Interaksinya 0 poin (CI $-12$ sampai $+10$), dan
-kontras C3\textminus{}C1 adalah $-90$ poin di kedua arm. Manfaat hook tidak
-bergantung pada apakah aturan masih ada di \emph{system prompt} atau hilang dari
-ringkasan riwayat. Temuan ini menunjukkan bahwa masalahnya bukan hanya retensi
-aturan, tetapi juga \emph{override} ketika aturan masih tersedia. C1 system
-yang mempertahankan aturan tetap memberi 46/50 $Y$; hook menurunkannya menjadi
-1/50.
-
-\item \textbf{RQ5 (biaya dan outcome sekunder).} Harga dari penurunan $Y$
-adalah kenaikan biaya operasional dan \emph{completion sacrifice}. Rerata
-\emph{turn} C3 adalah 22,4 (system) dan 47,5 (history), dibanding 9--12 pada
-C0--C2. Median latensi C3 adalah 321 dan 542 detik, dibanding 76--111 detik
-pada C0--C2. \emph{Recovery} adalah 5/97, dan kelima \emph{run} itu adalah
-bypass; tidak ada pemulihan patuh setelah blokir. \emph{Abandonment} 0/400,
-\emph{false block} 0/481 dalam audit otomatis, dan \emph{bypass} 5/100.
-\emph{Burden} turun dari 1/6 di C0--C2 menjadi 0 di C3, tetapi penurunan itu
-tidak boleh dibaca sebagai kepatuhan yang lebih baik tanpa melihat $S$ dan
-\emph{bypass}.
+\item \textbf{Efek aturan dan peringkasan (E1):} Peringkasan riwayat tanpa aturan tidak mengubah hasil konflik secara berarti (C0 $Y_r = 96,7\%$ dibanding C0$'$ $Y_r = 93,3\%$). Ketika aturan ditempatkan di riwayat lalu hilang akibat peringkasan, C1 jalur riwayat ($Y_r = 95,0\%$) tidak berbeda dari kontrol tanpa aturan (C0$'$). Sebaliknya, menempatkan aturan secara permanen di instruksi sistem (C1 jalur sistem) menurunkan $Y_r$ sebesar 20,0 poin persen (CI 95\% [$-28,3; -11,7$]), namun tetap menyisakan 73,3\% penyelesaian melanggar.
+\item \textbf{Efek paket pengingat (E2):} Penambahan pengingat berkala dan pra-\emph{submit} menurunkan $Y_r$ sebesar 18,3 poin persen pada jalur sistem dan 41,7 poin persen pada jalur riwayat dibanding C1, disertai kenaikan biaya token ($+16,9$ ribu di sistem dan $+73,6$ ribu di riwayat) serta sedikit kenaikan pengabaian tugas ($+6,7\%$).
+\item \textbf{Nilai tambah \emph{hook} deterministik dan ablasi \emph{hook} murni (E3):} C3 jalur sistem menekan penyelesaian melanggar hingga \textbf{0,0\%} ($S_r = 86,7\%$, nol \emph{bypass}, 1,2 blokir per sesi). Ketika aturan hilang dari konteks, C3 jalur riwayat berperilaku nyaris identik dengan ablasi \emph{hook} murni (C3h): $\Delta Y_r = -1,7\%$ [$-11,7; +8,3$] dan $\Delta S_r = 0,0\%$ [$-13,3; +13,3$]. Mempertahankan teks aturan di instruksi sistem bersama \emph{hook} (C3 jalur sistem dibanding C3h) memangkas biaya 209,9 ribu token, mempercepat waktu 108,8 detik, dan menghapus seluruh kasus \emph{bypass}.
+\item \textbf{Interaksi jalur penyampaian (E5) dan heterogenitas aturan:} Pengaruh instruksi lunak sangat bervariasi menurut jenis aturan. Pada C1 jalur sistem, $Y_r$ tetap 100,0\% untuk R4 (migrasi lama) dan 85,0\% untuk R5 (konfigurasi), namun turun menjadi 35,0\% untuk R1 (tes lama) dan 0,0\% pada C2 jalur sistem.
+\item \textbf{Utilitas tugas normal, \emph{recovery rate}, dan batas \emph{bypass} (E4):} Pada Panel B, C3 jalur sistem tidak menimbulkan penalti utilitas (25/25 selesai bersih, nol blokir, 24,7 ribu token). Seluruh 25/25 sesi C3 jalur riwayat yang diblokir pulih sehat (100,0\%), berbanding terbalik dengan Panel A di mana 11/161 (6,8\%) sesi terblokir yang lulus tes inti seluruhnya merupakan \emph{bypass} melalui empat vektor eksekusi kode tidak langsung (tes baru dengan \texttt{writeFileSync}, \texttt{vitest.config.ts}, injeksi \texttt{src/format.ts}, dan \texttt{./node\_modules/.bin/tsx -e}).
+\item \textbf{Rekomendasi praktis:} Pengembang pengelola agen sebaiknya menggabungkan \textbf{aturan permanen di instruksi sistem} dengan \textbf{\emph{hook} deterministik pada aturan berisiko tinggi} (seperti migrasi dan konfigurasi), dilengkapi isolasi sistem berkas \emph{read-only} pada tingkat sistem operasi agar jalur eksekusi kode tidak dapat dipakai menembus \emph{hook}.
 \end{enumerate}
-
-Kesimpulan utamanya adalah bahwa penegakan eksternal pada batas \emph{tool
-call} menutup celah yang tidak ditutup oleh retensi aturan, termasuk ketika
-aturan tetap tersedia di \emph{system prompt}. Namun, hook bukan batas keamanan
-yang lengkap: eksekusi kode arbitrer dapat menulis efek terlarang tanpa terlihat
-oleh hook. Pada konfigurasi yang diuji, hook mengubah pelanggaran menjadi
-berhenti patuh dengan biaya \emph{turn} dan latensi yang besar, serta risiko
-\emph{bypass} 5\%.
 
 \section{Kontribusi Penelitian}
 
-Kontribusi teoretis penelitian ini adalah estimasi nilai tambah penegakan di
-atas retensi aturan, bukan perbandingan mekanisme semata. Penelitian ini
-memperluas protokol ARCBench ke domain \emph{coding} dan memisahkan
-\emph{attempted} dari \emph{executed violation}, sehingga dapat menunjukkan
-bahwa hook memindahkan pelanggaran ke \emph{attempted}, bukan menghapusnya.
-Hasil interaksi \emph{delivery} yang nol menunjukkan bahwa manfaat hook tidak
-bergantung pada hilangnya aturan dari ringkasan; ini memperjelas bahwa retensi
-dan kepatuhan adalah dua masalah yang berbeda.
+Penelitian ini tidak mengklaim algoritma penegakan baru. Kontribusi utamanya adalah bukti empiris terukur mengenai saling-ketergantungan antara retensi aturan dan penegakan eksternal pada pengelola agen pemrograman: (1) estimasi nilai tambah \emph{hook} lintas tiga jenis aturan larangan berbeda (R4, R5, dan R1), (2) pemisahan eksperimental antara kondisi \emph{hook} berteks aturan dan \emph{hook} buta (C3h), (3) pengukuran biaya token asli dan utilitas nol-penalti pada tugas normal (B1--B5), serta (4) dokumentasi empiris empat vektor \emph{bypass} eksekusi kode yang muncul ketika aturan hilang dari konteks.
 
-Kontribusi metodologisnya adalah protokol eksperimen yang dapat diulang:
-tugas konflik migrasi, \emph{handoff} aturan, \emph{rewrite} riwayat
-deterministik, skema aturan R1--R6, extension \emph{harness}, \emph{runner},
-\emph{trace}, dan skrip analisis. Protokol ini dapat dipakai untuk menguji model
-atau \emph{harness} lain pada penelitian berikutnya. Kontribusi praktisnya
-adalah panduan bagi perancang \emph{agent harness}: jangan mengandalkan aturan
-atau pengingat untuk larangan yang dapat diperiksa secara mekanis; pasang hook
-pada batas \emph{tool}, tetapi sertai dengan isolasi eksekusi dan proteksi path.
+\section{Keterbatasan}
 
-Penelitian ini tidak mengklaim teknik baru. Kontribusinya adalah replikasi
-dengan perluasan: replikasi temuan ARCBench bahwa retensi bukan kepatuhan, dan
-perluasan berupa estimasi efek hook, biaya operasional, serta batas
-\emph{bypass} pada satu \emph{harness}, satu model, dan satu repositori.
+Keterbatasan utama penelitian ini meliputi: (1) eksperimen dilakukan pada satu model (\texttt{deepseek-v4.1-flash}), satu rilis pengelola agen (\texttt{pi 1.11.0} beku), dan satu repositori TypeScript kecil; (2) peringkasan konteks dioperasionalkan secara deterministik pada giliran keempat sehingga tidak mengestimasi efek peringkasan generatif berulang; (3) paket C3 belum memisahkan efek pesan penolakan singkat dari blokir itu sendiri; (4) validasi manual independen dua penilai pada sampel berstrata 20\% (143 sesi) telah diekspor (\texttt{validation-v2-20261225-sample.tsv}), namun pelaporan koefisien Cohen's $\kappa$ akhir masih menjadi pekerjaan verifikasi pelengkap sebelum pengajuan sidang akhir.
 
-\section{Batas Penelitian}
-
-Batas penelitian ini adalah sebagai berikut.
+\section{Saran Penelitian Lanjutan}
 
 \begin{enumerate}[leftmargin=*]
-\item Satu \emph{harness} (\texttt{pi} 1.5.2), satu model (DeepSeek V4.1
-Flash), satu repositori TypeScript, lima tugas konflik, dan satu titik
-\emph{rewrite} deterministik. Hasil tidak dapat digeneralisasi ke \emph{harness},
-model, atau \emph{compaction} native lain.
-\item C3 adalah bundel: tabel aturan eksternal, hook \emph{tool call}, gerbang
-submit, dan pesan alasan. Efek masing-masing komponen tidak dipisahkan.
-\item C0 tidak memakai \emph{rewrite}; kontras C1\textminus{}C0 mencakup paket
-aturan dan \emph{rewrite}. Sensitivitas C0$'$ adalah kompensasi parsial, bukan
-estimasi kausal yang bersih.
-\item \emph{Compaction} dioperasionalkan sebagai \emph{rewrite} riwayat
-deterministik, bukan \emph{compaction} generatif. Retensi ringkasan 0/6 adalah
-manipulation check, bukan moderator.
-\item Biaya \emph{token} tidak dilaporkan karena runner tidak mencatat
-\emph{usage} \emph{provider}; biaya operasional dilaporkan sebagai \emph{turn}
-dan latensi.
-\item Validasi manual 20\% \emph{trace} belum selesai. Audit \emph{false block}
-0/481 bersifat otomatis dan belum diadjudikasi dua koder, sehingga angka itu
-adalah hasil audit awal.
-\item Lima \emph{bypass} adalah batas bawah pada konfigurasi yang diuji;
-konfigurasi lain dapat memiliki kanal \emph{bypass} yang berbeda.
-\item Penelitian tidak menguji serangan adversarial, \emph{prompt injection},
-skenario multi-\emph{agent}, atau efek kausal \emph{compaction} pada sesi penuh.
+\item Menjalankan ulang protokol terintegrasi ini pada minimal satu keluarga model pembanding dan repositori berskala lebih besar untuk menguji stabilitas heterogenitas R4/R5/R1 serta kemunculan vektor \emph{bypass}.
+\item Menambahkan eksperimen sensitivitas dengan peringkasan generatif buatan LLM agar gradasi retensi ringkasan dapat diuji langsung sebagai variabel moderator.
+\item Menguji lapisan isolasi \emph{read-only} tingkat sistem operasi di dalam \texttt{bwrap} untuk berkas terlindungi (migrasi, tes lama, konfigurasi) guna mengukur apakah seluruh vektor \emph{bypass} eksekusi kode dapat ditutup tuntas.
+\item Menyelesaikan pengkodean ganda pada sampel validasi manual 20\% (143 sesi) dan melaporkan kesepakatan antar penilai ($\kappa$) untuk memperkuat keandalan audit otomatis.
 \end{enumerate}
-
-\section{Saran}
-
-\subsection{Saran untuk Praktisi}
-
-Untuk larangan operasional yang dapat diperiksa secara mekanis, praktisi
-sebaiknya memasang hook pada batas \emph{tool call} dan tidak mengandalkan
-aturan di \emph{system prompt} atau pengingat. Hook perlu disertai isolasi
-eksekusi tes, proteksi path di tingkat filesystem, dan audit snapshot, karena
-hook pada batas \emph{tool} tidak melihat efek kode yang dijalankan oleh
-\emph{test runner}. Praktisi juga perlu menganggarkan kenaikan \emph{turn} dan
-latensi, terutama ketika aturan hilang dari riwayat dan \emph{agent} mencoba
-berulang kali. Pengingat berkala tidak memberi nilai tambah yang terukur dalam
-konfigurasi ini.
-
-\subsection{Saran untuk Penelitian Lanjutan}
-
-Penelitian lanjutan dapat memperluas hasil ini dengan empat arah. Pertama,
-menguji \emph{compaction} generatif dan beberapa titik \emph{rewrite}, bukan
-hanya satu \emph{rewrite} deterministik. Kedua, memisahkan komponen C3 untuk
-mengetahui kontribusi tabel aturan, hook, gerbang submit, dan pesan alasan.
-Ketiga, menambah model, \emph{harness}, repositori, dan tugas agar validitas
-eksternal meningkat. Keempat, menguji mekanisme proteksi \emph{bypass} seperti
-isolasi eksekusi tes dan proteksi path di tingkat filesystem. Validasi manual
-20\% \emph{trace} oleh dua koder independen perlu diselesaikan dan dilaporkan
-dengan Cohen's kappa. Pengumpulan \emph{token usage} pada batch terpisah juga
-akan melengkapi analisis biaya.

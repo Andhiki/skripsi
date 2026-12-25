@@ -9,6 +9,42 @@ pada 2026-11-10.
 
 ## Unreleased
 
+### 2026-12-25
+
+#### Added
+
+- `docs/manuscripts/skripsi-v2-20261225.pdf`: arsip naskah skripsi v2
+  (70 halaman) pada branch `skripsi/v2-715run` berisi hasil penuh *batch*
+  terintegrasi 715 *run* (`runs/v2-batch-main-20261225`, commit instrumen
+  `ea353f2`).
+
+#### Changed
+
+- `content/skripsi/main.tex` dan `content/skripsi/chapters/kata-pengantar.tex`:
+  paket `caption` tebal/simetris, pembungkus `\pagestyle{chapterheading}`
+  untuk seluruh bagian awal (`iv--xii`) sesuai pedoman DIKE 2025 §1.6.6,
+  intisari dan abstract diperbarui dengan temuan 715 *run* (tanpa halaman
+  kosong).
+- `content/skripsi/chapters/bab1-pendahuluan.tex`, `bab2-penelitian-terkait.tex`,
+  `glosarium.tex`, `daftar-pustaka.tex`, `lampiran.tex`: disinkronkan dari
+  proposal v3 (Penguji 1 & 2, nol *em dash*, URL arXiv dan disambiguasi
+  `Sun`/`Zhang 2026a/b`).
+- `content/skripsi/chapters/bab3-metodologi.tex`: diselaraskan ke bentuk
+  laporan selesai untuk desain dua panel 715 *run* pada `pi 1.11.0` beku,
+  dengan subbagian Ancaman Validitas disertakan.
+- `content/skripsi/chapters/bab4-hasil-pembahasan.tex`: ditulis ulang penuh
+  dengan hasil terverifikasi 715 *run* (integritas & *manipulation check*,
+  Panel A 540 *run*, heterogenitas R4/R5/R1, *bootstrap* berstrata 95% CI
+  E1--E5, temuan `C3/history ≈ C3h`, audit 11 *bypass* dalam 4 vektor
+  eksekusi kode, Panel B normal `B1--B5`, pembuktian tafsir *recovery rate*,
+  dan biaya token asli 73,2 juta token / \$4,4576).
+- `content/skripsi/chapters/bab5-kesimpulan.tex`: kesimpulan per estimand,
+  kontribusi empiris, keterbatasan (termasuk status pengkodean ganda 20%
+  sampel validasi yang telah diekspor), dan saran penelitian lanjutan.
+
+**Build 25 Desember 2026 (`make skripsi`):** 70 halaman, 0 error, 0 overfull
+box, 38 underfull box, 0 undefined reference/citation, 0 halaman kosong.
+
 ### 2026-12-22
 
 #### Added

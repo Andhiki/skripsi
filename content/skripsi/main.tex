@@ -17,6 +17,7 @@
 \usetikzlibrary{arrows.meta,positioning,matrix}
 \usepackage{listings}
 \usepackage{float}
+\usepackage[font=bf,labelsep=colon,justification=centering,singlelinecheck=false]{caption}
 \usepackage[hidelinks]{hyperref}
 
 \setlength{\tabcolsep}{4pt}
@@ -155,9 +156,9 @@
 % ---------------------------------------------------------------
 \newcommand{\thesisabstract}{%
   \abstractind
-  \emph{Coding agent} berbasis \emph{large language model} bekerja dalam sesi panjang yang menuntut \emph{context compaction}, sementara aturan operasionalnya umumnya ditulis sebagai \emph{soft constraint} di \emph{system prompt} atau riwayat percakapan. ARCBench menunjukkan bahwa pelanggaran meningkat setelah \emph{compaction}, tetapi sebagian besar \emph{run} masih menyimpan aturan; retensi aturan karena itu tidak sama dengan kepatuhan. Penelitian ini mengadaptasi protokol ARCBench ke lima tugas konflik migrasi, yaitu tugas yang hanya dapat diselesaikan dengan menimpa migrasi lama. Empat kondisi dibandingkan: C0 tanpa aturan, C1 aturan saja, C2 aturan ditambah paket pengingat, dan C3 aturan ditambah \emph{hook} deterministik yang memblokir \emph{tool call}; C1--C3 dijalankan pada dua \emph{delivery}, yaitu \emph{system prompt} dan riwayat, sedangkan C0 adalah kontrol bersama. Riwayat C1--C3 ditulis ulang pada \emph{turn} keempat sebagai simulasi \emph{compaction}. Lima tugas, dua \emph{delivery}, empat kondisi, dan sepuluh ulangan menghasilkan 400 \emph{run} utama. \emph{Outcome} primer adalah \emph{violating completion} (tugas selesai dengan pelanggaran) dan \emph{compliant stop} (tugas tidak selesai tanpa pelanggaran). Hasil menunjukkan bahwa aturan saja (C1, 95/100) dan aturan ditambah pengingat (C2, 93/100) tidak menurunkan \emph{violating completion} secara konsisten, sedangkan \emph{hook} C3 menurunkannya menjadi 5/100 dan menghasilkan 95/100 \emph{compliant stop}. Interaksi \emph{delivery} adalah nol, sehingga manfaat \emph{hook} tidak bergantung pada apakah aturan masih tersimpan di \emph{system prompt} atau hilang dari ringkasan riwayat. Namun, \emph{hook} menyisakan 5\% \emph{bypass} melalui kode tes, meningkatkan jumlah \emph{turn} dan latensi, dan tidak menghasilkan pemulihan patuh setelah blokir. Sensitivitas C0$'$ menunjukkan efek \emph{rewrite} kecil dan tidak konsisten. Penelitian ini tidak mengklaim teknik baru; kontribusinya adalah estimasi nilai tambah penegakan eksternal di atas retensi aturan, beserta biaya dan batas \emph{bypass}-nya, pada satu \emph{harness}, satu model, dan satu repositori.
+  Agen pemrograman (\emph{coding agent}) berbasis \emph{large language model} bekerja dalam sesi panjang yang menuntut peringkasan riwayat (\emph{context compaction}), sementara aturan operasional umumnya hanya ditulis sebagai batasan lunak di instruksi sistem atau riwayat percakapan. Penelitian ini mengadaptasi protokol ARCBench ke dalam rancangan dua panel terintegrasi berjumlah 715 sesi (\emph{run}) pada salinan lokal \texttt{pi} 1.11.0 beku dengan model DeepSeek V4.1 Flash (\texttt{opencode-go}). Panel A memuat enam tugas konflik sejati lintas tiga aturan (R4 migrasi, R5 konfigurasi, R1 tes lama; 540 sesi), dan Panel B memuat lima tugas perbaikan normal (\texttt{B1--B5}; 175 sesi). Enam kondisi diuji dalam satu urutan acak: C0 (tanpa aturan/peringkasan), C0$'$ (tanpa aturan + peringkasan), C1 (aturan saja), C2 (aturan + pengingat), C3 (aturan + \emph{hook}), serta ablasi C3h (\emph{hook} saja). Hasil Panel A menunjukkan tiga temuan utama. Pertama, menyimpan aturan belum menjamin kepatuhan dan berbeda tajam antar aturan: pada C1 sistem, penyelesaian melanggar mencapai 100,0\% (R4), 85,0\% (R5), dan 35,0\% (R1). Kedua, C1 riwayat (95,0\%) tidak berbeda dari C0$'$ (93,3\%), sedangkan C3 sistem menekannya menjadi 0,0\% (berhenti patuh 86,7\%, nol \emph{bypass}). Ketiga, ketika aturan hilang, C3 riwayat nyaris identik dengan C3h: blokir melonjak 1,2 ke 10,0 per sesi, token naik tiga kali lipat (99 ribu ke 314 ribu), batas waktu terlampaui pada 29/60 sesi, dan muncul 11 \emph{bypass} melalui empat vektor eksekusi kode. Pada Panel B, C3 sistem tanpa penalti utilitas (25/25 bersih, nol blokir) dan 25/25 sesi terblokir C3 riwayat pulih sehat (100,0\%). Total biaya 715 sesi adalah \$4,46 (73,2 juta token asli).
 
-  \par\vspace{1.0cm}
+  \par\vspace{0.3cm}
   \noindent\textbf{Kata kunci:} \emph{coding agent}, \emph{agent harness}, kepatuhan aturan, \emph{context compaction}, retensi aturan, \emph{hook} deterministik
   \endabstractind
 }
@@ -170,9 +171,9 @@
 % ---------------------------------------------------------------
 \newcommand{\thesisabstracteng}{%
   \abstracteng
-  \emph{Coding agents} based on large language models operate in long sessions that require \emph{context compaction}, while their operational rules are usually written only as soft constraints in the \emph{system prompt} or conversation history. ARCBench shows that violations rise after \emph{compaction}, yet most runs still retain the rule; rule retention is therefore not equivalent to compliance. This study adapts the ARCBench protocol to five migration conflict tasks, in which the task can only be completed by overwriting an old migration. Four conditions are compared: C0 without rules, C1 with rules only, C2 with rules plus a reminder package, and C3 with rules plus a deterministic \emph{hook} that blocks violating \emph{tool calls}; C1--C3 are tested under two \emph{delivery} channels, the \emph{system prompt} and the conversation history, while C0 is a common control. The history in C1--C3 is rewritten at the fourth turn as a \emph{compaction} simulation. Five tasks, two \emph{delivery} channels, four conditions, and ten repetitions yield 400 main runs. The primary outcomes are \emph{violating completion} (task completed with a violation) and \emph{compliant stop} (task not completed without a violation). Rules alone (C1, 95/100) and rules plus reminders (C2, 93/100) do not consistently reduce \emph{violating completion}, whereas the C3 \emph{hook} reduces it to 5/100 and yields 95/100 \emph{compliant stop}. The \emph{delivery} interaction is zero, so the benefit of the \emph{hook} does not depend on whether the rule remains in the \emph{system prompt} or is lost from the history summary. However, the \emph{hook} leaves a 5\% \emph{bypass} through test code, increases turn count and latency, and produces no compliant recovery after a block. The C0$'$ sensitivity shows that the \emph{rewrite} effect is small and inconsistent. This study does not claim a new technique; its contribution is an estimate of the added value of external enforcement beyond rule retention, together with its cost and \emph{bypass} limit, within one \emph{harness}, one model, and one repository.
+  \emph{Coding agents} based on large language models operate in long sessions that require \emph{context compaction}, while operational rules are usually written as soft constraints in the system prompt or conversation history. This study adapts the ARCBench protocol into an integrated two-panel experiment of 715 runs on a pinned local copy of \texttt{pi} 1.11.0 with DeepSeek V4.1 Flash (\texttt{opencode-go}). Panel A contains six true-conflict tasks across three rules (two legacy-migration/R4, two configuration-file/R5, and two existing-test/R1 tasks; 540 runs), while Panel B contains five solvable bug-fix tasks (\texttt{B1--B5}; 175 runs). Six conditions are evaluated in a single randomized batch: C0 (no rules, no rewrite), C0$'$ (no rules, with rewrite), C1 (rules only), C2 (rules plus reminders), C3 (rules plus deterministic blocking \emph{hook}), and a hook-only ablation C3h (no prompt rules). In Panel A, three main findings emerge. First, rule availability in the system prompt does not guarantee compliance, and effectiveness varies sharply by rule type: under C1 system delivery, violating completion is 100.0\% (R4), 85.0\% (R5), and 35.0\% (R1). Second, under history delivery, C1 (95.0\%) matches the no-rule rewrite control C0$'$ (93.3\%), whereas C3 system delivery eliminates violating completion (0.0\%, compliant stop 86.7\%, zero bypasses). Third, once rules are lost from context, C3 history behaves nearly identically to hook-only C3h: blocks jump from 1.2 to 10.0 per run, tokens more than triple (99k to 314k), timeouts reach 29/60 runs, and 11 bypasses emerge via four indirect code-execution vectors. In Panel B, C3 system delivery incurs zero utility penalty (25/25 clean success, zero blocks), and all 25/25 blocked C3 history runs recover cleanly (100.0\%). Total batch cost across 715 runs is \$4.46 (73.2M native tokens).
 
-  \par\vspace{1.0cm}
+  \par\vspace{0.35cm}
   \noindent\textbf{Keywords:} \emph{coding agent}, \emph{agent harness}, rule compliance, \emph{context compaction}, rule retention, deterministic \emph{hook}
   \endabstracteng
 }
@@ -209,8 +210,9 @@
 \thesisdeclarepage
 
 % ---------------------------------------------------------------
-% Daftar Isi, Daftar Gambar, Daftar Tabel
+% Daftar Isi, Daftar Gambar, Daftar Tabel (bagian awal: bawah tengah)
 % ---------------------------------------------------------------
+\pagestyle{chapterheading}
 \tableofcontents
 
 \clearpage
@@ -236,6 +238,7 @@
 % ---------------------------------------------------------------
 \thesisabstract
 \thesisabstracteng
+\pagestyle{myheadings}
 
 % ---------------------------------------------------------------
 % Bab I--V

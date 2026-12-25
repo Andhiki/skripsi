@@ -62,7 +62,8 @@ v3 pada `966581f`; v4 pada `496dabd`; v5 pada `86ead4a`; v6 pada `688c625`; v7 p
 
 | Versi | Tanggal | PDF | Catatan |
 | --- | --- | --- | --- |
-| v1 | 2026-12-03 | [skripsi-v1-20261203.pdf](docs/manuscripts/skripsi-v1-20261203.pdf) | Checkpoint Bab IV--V; 91 halaman |
+| v2 | 2026-12-25 | [skripsi-v2-20261225.pdf](docs/manuscripts/skripsi-v2-20261225.pdf) | Hasil lengkap 715 run terintegrasi (R4/R5/R1 + B1--B5 + C3h + token asli + 11 bypass), `pi 1.11.0` beku, format DIKE 2025; 70 halaman |
+| v1 | 2026-12-03 | [skripsi-v1-20261203.pdf](docs/manuscripts/skripsi-v1-20261203.pdf) | Checkpoint Bab IV--V (desain lama 400 run); 91 halaman |
 
 Sumber proposal v2 ada pada commit `2c7757b`; proposal v1 dan skripsi v1 pada
 `16e5225`. Arsip tidak ditimpa saat naskah diperbarui.
