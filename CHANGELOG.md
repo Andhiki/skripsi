@@ -9,6 +9,29 @@ pada 2026-11-10.
 
 ## Unreleased
 
+### 2026-12-26
+
+#### Added
+
+- `docs/slides/semhas-v3-20261226.pdf`: arsip deck Seminar Hasil v3
+  (17 halaman: 13 utama + 4 cadangan) berdasarkan data lengkap 715 *run*
+  (`runs/v2-batch-main-20261225/`, commit instrumen `ea353f2`).
+
+#### Changed
+
+- `presentation/skripsi/main.tex`: tambahkan nomor slide tanpa total di
+  kanan bawah (seragam dengan Sempro v17).
+- `presentation/skripsi/contents/slides.tex`: perbarui seluruh isi deck
+  Seminar Hasil dari desain lama 400 *run* menjadi hasil lengkap 715 *run*
+  (`pi 1.11.0` beku, Panel A 540 *run*, heterogenitas R4/R5/R1, kontras
+  *bootstrap* E1--E5, temuan `C3/history ≈ C3h`, audit 11 *bypass* dalam 4
+  vektor eksekusi kode, Panel B normal `B1--B5`, tafsir *recovery rate*,
+  biaya token asli 73,2 juta / \$4,46, serta slide cadangan integritas &
+  reproduksi).
+
+**Build 26 Desember 2026 (`make presentation`):** 17 halaman, 0 error,
+0 overfull box, 0 underfull box.
+
 ### 2026-12-25
 
 #### Added

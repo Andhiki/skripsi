@@ -113,6 +113,16 @@ Program Studi Ilmu Komputer, FMIPA UGM}
     \vspace*{0.10cm}%
 }
 
+\setbeamertemplate{footline}{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south east,
+              font=\fontsize{7pt}{8pt}\selectfont,
+              text=ugmblue!80!black]
+            at ([xshift=-0.45cm,yshift=0.35cm]current page.south east)
+            {\insertframenumber};
+    \end{tikzpicture}%
+}
+
 \tikzset{
     flowbox/.style={draw=ugmblue!40, fill=softblue, rounded corners=2pt, align=center, inner sep=4pt},
     flowarrow/.style={-{Latex[length=2.2mm]}, thick, draw=ugmblue!75},

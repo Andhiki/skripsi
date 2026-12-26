@@ -26,6 +26,7 @@ Workflow otomatis menambahkan `sidang-skripsi.pdf` begitu folder
 
 | Versi | Tanggal | Seminar Proposal | Seminar Hasil | Catatan |
 | --- | --- | --- | --- | --- |
+| v3 (Semhas) | 2026-12-26 | -- | [PDF](docs/slides/semhas-v3-20261226.pdf) | Hasil lengkap 715 run (R4/R5/R1, B1--B5, C3h, token asli, 11 bypass); 17 slide |
 | v17 | 2026-12-14 | [PDF](docs/slides/sempro-v17-20261214.pdf) | -- | Nomor halaman tanpa total; 20 slide |
 | v16 | 2026-12-14 | [PDF](docs/slides/sempro-v16-20261214.pdf) | -- | Nomor halaman; 20 slide |
 | v15 | 2026-12-14 | [PDF](docs/slides/sempro-v15-20261214.pdf) | -- | Jadwal Nov 2026--Feb 2027 sesuai tabel submitted; 20 slide |
